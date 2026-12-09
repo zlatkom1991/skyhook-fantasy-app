@@ -1,0 +1,335 @@
+{
+  "Login": {
+    "title": "Pridruži se SkyHook Fantasy-ju",
+    "subtitle": "Sastavljaj tim, trguj i takmiči se u fantazi Evroligi. Besplatno za igranje.",
+    "legal": "Nastavljanjem prihvataš Uslove korišćenja i Politiku privatnosti SkyHook Fantasy-ja.",
+    "oauth": {
+      "google": "Nastavi sa Google-om",
+      "discord": "Nastavi sa Discord-om"
+    }
+  },
+  "Auth": {
+    "errors": {
+      "oauth-failed": "Nešto je pošlo po zlu prilikom prijave. Pokušaj ponovo.",
+      "email-already-registered": "Taj email je već registrovan preko drugog načina prijave. Uloguj se preko originalnog, pa poveži ovaj iz podešavanja naloga.",
+      "already-linked": "Taj nalog je već povezan sa drugim SkyHook Fantasy korisnikom.",
+      "fallback": "Nešto je pošlo po zlu. Pokušaj ponovo."
+    }
+  },
+  "Onboarding": {
+    "title": "Izaberi korisničko ime",
+    "subtitle": "Ovako te drugi igrači vide u ligama i na tabelama.",
+    "usernameLabel": "Korisničko ime",
+    "submit": "Nastavi",
+    "genericError": "Nešto je pošlo po zlu. Pokušaj ponovo.",
+    "countryLabel": "Država",
+    "countryPlaceholder": "Pretraži državu",
+    "countryNotFound": "Nema država koje odgovaraju pretrazi.",
+    "validation": {
+      "minLength": "Mora imati najmanje 3 karaktera.",
+      "maxLength": "Mora imati najviše 20 karaktera.",
+      "invalidChars": "Samo slova, brojevi, donje crte i crtice.",
+      "countryRequired": "Izaberi državu."
+    },
+    "avatarLabel": "Profilna slika (nije obavezno)",
+    "avatarAdd": "Dodaj sliku",
+    "avatarChange": "Promeni sliku"
+  },
+  "Profile": {
+    "meta": {
+      "title": "{name} · Profil menadžera",
+      "description": "Fantasy EuroLeague profil menadžera {name}: {points} FPT u {seasons, plural, one {# sezoni} few {# sezone} other {# sezona}}, medalje, timovi i kako igra karte."
+    },
+    "header": {
+      "fan": "Navijač: {club}",
+      "since": "Igra od {date}",
+      "share": "Podeli",
+      "copied": "Link kopiran",
+      "customize": "Uredi"
+    },
+    "stats": {
+      "title": "Brojke menadžera",
+      "seasons": "Sezone",
+      "teams": "{count, plural, one {# tim} few {# tima} other {# timova}}",
+      "bestFinish": "Najbolji plasman",
+      "bestFinishNote": "{league} · od {count}",
+      "noFinish": "Još bez tabele",
+      "points": "Ukupno FPT",
+      "pointsNote": "{rounds, plural, one {# odigrano kolo} few {# odigrana kola} other {# odigranih kola}}",
+      "bestRound": "Najbolje kolo",
+      "bestRoundNote": "Kolo {round} · {team}",
+      "noRounds": "Još nema kola",
+      "captain": "Pogođeni kapiteni",
+      "captainNote": "Najbolji strelac u {hits} od {rounds} kola",
+      "average": "Po kolu",
+      "averageNote": "FPT u proseku"
+    },
+    "chart": {
+      "title": "Kolo po kolo",
+      "pickTeam": "Tim",
+      "empty": "Još nijedno kolo nije bodovano.",
+      "point": "Kolo {round}: {points} FPT · #{rank} od {teams}",
+      "aria": "{team}: mesto među svim timovima u svakom od {rounds} kola",
+      "top": "Vrh",
+      "topShare": "{share}%",
+      "round": "K{number}"
+    },
+    "teams": {
+      "title": "Sezone i timovi",
+      "empty": "Još nema timova.",
+      "season": "Sezona",
+      "team": "Tim",
+      "mode": "Mod",
+      "points": "FPT",
+      "rank": "Mesto",
+      "formats": {
+        "points": "Classic",
+        "draft": "Draft",
+        "auction_draft": "Aukcija",
+        "superstar": "Superstar"
+      }
+    },
+    "cards": {
+      "traits": "Trait karte",
+      "traitLine": "{used}× · {points} poena · {hits} velikih",
+      "boosters": "Boost karte",
+      "noBoosters": "Još nijedna boost karta nije odigrana.",
+      "rounds": "Kola {rounds}"
+    },
+    "coach": {
+      "title": "Trener",
+      "points": "Poeni trenera",
+      "tacticPoints": "Poeni taktike",
+      "mastermind": "Mastermind pobede",
+      "tactic": "Omiljena taktika",
+      "best": "Najbolji trener:"
+    },
+    "favorites": {
+      "title": "Favoriti",
+      "mostBought": "Najviše kupovan",
+      "mostCaptained": "Najčešće kapiten",
+      "mostUsed": "U najviše postava",
+      "formation": "Formacija",
+      "bought": "{times}× kupljen",
+      "captained": "{times}× kapiten",
+      "used": "{times}× korišćena"
+    },
+    "box": {
+      "title": "Tvoj red u ligama",
+      "hint": "Kako drugi vide tvoj red u tabelama i duelima",
+      "noTeam": "Još nema tima"
+    },
+    "trophies": {
+      "title": "Achievements",
+      "earned": "Osvojeno {earned} od {total}",
+      "showcase": "Izloženo",
+      "pickHint": "Izaberi do 5 medalja: vide se pored tvog imena u svakoj tabeli lige.",
+      "shownHint": "Vide se pored imena ovog menadžera u tabelama liga.",
+      "full": "Najviše {max} medalja. Prvo skloni jednu.",
+      "saveFailed": "Izbor nije sačuvan. Pokušaj ponovo.",
+      "shown": "Izloženo",
+      "show": "Izloži",
+      "maxed": "{count} · zlato osvojeno",
+      "progress": "{count} / {next} za {tier} · +{reward} Swish",
+      "tierNames": {
+        "none": "—",
+        "bronze": "bronzu",
+        "silver": "srebro",
+        "gold": "zlato"
+      },
+      "showAll": "Prikaži svih {count}",
+      "showFewer": "Prikaži manje"
+    },
+    "achievements": {
+      "tiers": {
+        "none": "nije osvojeno",
+        "bronze": "Bronza",
+        "silver": "Srebro",
+        "gold": "Zlato"
+      },
+      "captain_hits": {
+        "name": "Pravi kapiten",
+        "description": "Kola u kojima je kapiten bio najbolji strelac postave"
+      },
+      "big_round": {
+        "name": "Veliko kolo",
+        "description": "Kola sa 200+ FPT"
+      },
+      "rounds_played": {
+        "name": "Uvek tu",
+        "description": "Kola u kojima je tvoj tim bodovan"
+      },
+      "total_points": {
+        "name": "Mašina za poene",
+        "description": "FPT kroz sve timove i sezone"
+      },
+      "trait_hits": {
+        "name": "Majstor karata",
+        "description": "Trait karte koje su donele 10+ poena"
+      },
+      "boosters": {
+        "name": "Power play",
+        "description": "Odigrane boost karte"
+      },
+      "mastermind": {
+        "name": "Mastermind",
+        "description": "Mastermind pobede tvog trenera"
+      },
+      "leagues": {
+        "name": "Društvenjak",
+        "description": "Privatne lige u koje si ušao"
+      },
+      "round_top": {
+        "name": "Elita",
+        "description": "Kola u kojima je tvoj tim bio u top 1%"
+      },
+      "round_winner": {
+        "name": "Kralj kola",
+        "description": "Kola u kojima je tvoj tim bio najbolji od svih"
+      },
+      "h2h_wins": {
+        "name": "Duelista",
+        "description": "Pobede u Head-to-Head mečevima"
+      },
+      "sixth_man": {
+        "name": "Džoker sa klupe",
+        "description": "Kola u kojima je šesti igrač imao 20+ PIR"
+      },
+      "tactician": {
+        "name": "Taktičar",
+        "description": "Trenerske taktike koje su donele +15 ili više"
+      },
+      "perfect_cards": {
+        "name": "Full house",
+        "description": "Kola u kojima je svih šest trait karti donelo 10+ poena"
+      },
+      "profit_sales": {
+        "name": "Berzanski mag",
+        "description": "Igrači prodati skuplje nego što su kupljeni"
+      },
+      "drafts": {
+        "name": "Dan drafta",
+        "description": "Završeni Draft Classic draftovi"
+      },
+      "gifts": {
+        "name": "Darežljiv",
+        "description": "Pokloni poslati drugim menadžerima"
+      },
+      "collector": {
+        "name": "Kolekcionar",
+        "description": "Predmeti iz prodavnice u tvojoj kolekciji, kupljeni ili dobijeni"
+      },
+      "challenges": {
+        "name": "Izazivač",
+        "description": "Ispunjeni izazovi kola"
+      },
+      "duel_wins": {
+        "name": "Gladijator",
+        "description": "Dobijeni dueli"
+      },
+      "duel_streak": {
+        "name": "Nezaustavljiv",
+        "description": "Dobijeni dueli zaredom"
+      },
+      "cup_wins": {
+        "name": "Kup ratnik",
+        "description": "Dobijeni mečevi u Kupu"
+      },
+      "mini_league_wins": {
+        "name": "Gazda grupe",
+        "description": "Osvojene mini lige"
+      },
+      "referrals": {
+        "name": "Regruter",
+        "description": "Pozvani prijatelji koji igraju"
+      },
+      "rookie": {
+        "name": "Rookie",
+        "description": "Završen tutorijal, pa prvi koraci"
+      }
+    },
+    "edit": {
+      "title": "Uredi profil",
+      "clubHint": "Klub za koji navijaš. Njegove boje su naslovna traka profila. Medalje biraš u vitrini.",
+      "noClub": "Bez omiljenog kluba",
+      "saved": "Profil sačuvan",
+      "failed": "Nije sačuvano. Pokušaj ponovo."
+    },
+    "image": {
+      "upload": "Otpremi novu sliku",
+      "remove": "Ukloni",
+      "changeAvatar": "Promeni sliku",
+      "addCover": "Dodaj naslovnu",
+      "changeCover": "Promeni naslovnu",
+      "errors": {
+        "type": "Izaberi JPG, PNG ili WebP sliku.",
+        "size": "Ova slika ne može dovoljno da se smanji. Probaj neku drugu.",
+        "generic": "Slika nije sačuvana. Pokušaj ponovo."
+      }
+    },
+    "card": {
+      "fan": "Navija za {club}",
+      "points": "Poeni",
+      "average": "Po kolu",
+      "bestRound": "Najbolje kolo",
+      "leagues": "Lige",
+      "viewProfile": "Pogledaj profil"
+    },
+    "trophyRoom": {
+      "title": "Trophy room",
+      "meta": "{total} osvojeno · {kinds, plural, one {# vrsta} few {# vrste} other {# vrsta}}",
+      "none": "Još ništa osvojeno",
+      "toWin": "Tek treba osvojiti",
+      "round": "{number}. kolo",
+      "points": "{points} FPT",
+      "entrants": "{count} menadžera",
+      "miniLeague": "Mini liga #{number}",
+      "times": "{count, plural, one {Osvojeno jednom} few {Osvojeno # puta} other {Osvojeno # puta}}",
+      "kinds": {
+        "cup_champion": "Pobednik kupa",
+        "cup_finalist": "Finalista kupa",
+        "cup_final_four": "Final Four kupa",
+        "league_champion": "Prvak lige",
+        "league_second": "Drugo mesto u ligi",
+        "league_third": "Treće mesto u ligi",
+        "monthly_winner": "Pobednik meseca",
+        "mini_league_champion": "Pobednik mini lige",
+        "round_king": "Kralj kola",
+        "vip_round_first": "Pobednik VIP kola",
+        "vip_round_second": "Drugi u VIP kolu",
+        "vip_round_third": "Treći u VIP kolu",
+        "duel_legend": "Dueli: Legenda",
+        "duel_diamond": "Dueli: Dijamant",
+        "duel_platinum": "Dueli: Platina",
+        "duel_gold": "Dueli: Zlato"
+      }
+    }
+  },
+  "App": {
+    "tabs": {
+      "home": "Početna",
+      "more": "Više"
+    },
+    "home": {
+      "greeting": "Zdravo, {name}",
+      "teams": "Moji timovi",
+      "noTeams": "Još nemaš timove. Za sada ih napravi na sajtu.",
+      "season": "Sezona",
+      "round": "Kolo {number}",
+      "points": "{points} FPT"
+    },
+    "more": {
+      "language": "Jezik",
+      "signOut": "Odjavi se",
+      "account": "Nalog"
+    },
+    "offline": {
+      "title": "SkyHook nije dostupan",
+      "text": "Proveri vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "signIn": {
+      "tagline": "Fantazi Evroliga"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "App": {
+    "tabs": {
+      "home": "Početna",
+      "more": "Više"
+    },
+    "home": {
+      "greeting": "Zdravo, {name}",
+      "teams": "Moji timovi",
+      "noTeams": "Još nemaš timove. Za sada ih napravi na sajtu.",
+      "season": "Sezona",
+      "round": "Kolo {number}",
+      "points": "{points} FPT"
+    },
+    "more": {
+      "language": "Jezik",
+      "signOut": "Odjavi se",
+      "account": "Nalog"
+    },
+    "offline": {
+      "title": "SkyHook nije dostupan",
+      "text": "Proveri vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "signIn": {
+      "tagline": "Fantazi Evroliga"
+    }
+  }
+}

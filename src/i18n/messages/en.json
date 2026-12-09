@@ -1,0 +1,335 @@
+{
+  "Login": {
+    "title": "Join SkyHook Fantasy",
+    "subtitle": "Draft, trade, and compete in fantasy EuroLeague. Free to play.",
+    "legal": "By continuing, you agree to SkyHook Fantasy's Terms of Service and Privacy Policy.",
+    "oauth": {
+      "google": "Continue with Google",
+      "discord": "Continue with Discord"
+    }
+  },
+  "Auth": {
+    "errors": {
+      "oauth-failed": "Something went wrong signing you in. Please try again.",
+      "email-already-registered": "That email is already registered through a different sign-in method. Log in with the original one, then link this one from your account settings.",
+      "already-linked": "That account is already linked to a different SkyHook Fantasy user.",
+      "fallback": "Something went wrong. Please try again."
+    }
+  },
+  "Onboarding": {
+    "title": "Pick a username",
+    "subtitle": "This is how other players see you in leagues and leaderboards.",
+    "usernameLabel": "Username",
+    "submit": "Continue",
+    "genericError": "Something went wrong. Try again.",
+    "countryLabel": "Country",
+    "countryPlaceholder": "Search for a country",
+    "countryNotFound": "No countries match your search.",
+    "validation": {
+      "minLength": "Must be at least 3 characters.",
+      "maxLength": "Must be at most 20 characters.",
+      "invalidChars": "Only letters, numbers, underscores and dashes.",
+      "countryRequired": "Pick your country."
+    },
+    "avatarLabel": "Profile picture (optional)",
+    "avatarAdd": "Add a picture",
+    "avatarChange": "Change the picture"
+  },
+  "Profile": {
+    "meta": {
+      "title": "{name} · Manager profile",
+      "description": "{name}'s fantasy EuroLeague profile: {points} FPT over {seasons, plural, one {# season} other {# seasons}}, medals, teams and how they play their cards."
+    },
+    "header": {
+      "fan": "{club} fan",
+      "since": "Playing since {date}",
+      "share": "Share",
+      "copied": "Link copied",
+      "customize": "Customize"
+    },
+    "stats": {
+      "title": "Manager numbers",
+      "seasons": "Seasons",
+      "teams": "{count, plural, one {# team} other {# teams}}",
+      "bestFinish": "Best place",
+      "bestFinishNote": "{league} · of {count}",
+      "noFinish": "No table yet",
+      "points": "Total FPT",
+      "pointsNote": "{rounds, plural, one {# round} other {# rounds}} scored",
+      "bestRound": "Best round",
+      "bestRoundNote": "Round {round} · {team}",
+      "noRounds": "No rounds yet",
+      "captain": "Captain hits",
+      "captainNote": "Top scorer in {hits} of {rounds} rounds",
+      "average": "Per round",
+      "averageNote": "FPT on average"
+    },
+    "chart": {
+      "title": "Round by round",
+      "pickTeam": "Team",
+      "empty": "No rounds scored yet.",
+      "point": "Round {round}: {points} FPT · #{rank} of {teams}",
+      "aria": "{team}: place among all teams in each of {rounds} rounds",
+      "top": "Top",
+      "topShare": "{share}%",
+      "round": "R{number}"
+    },
+    "teams": {
+      "title": "Seasons & teams",
+      "empty": "No teams yet.",
+      "season": "Season",
+      "team": "Team",
+      "mode": "Mode",
+      "points": "FPT",
+      "rank": "Place",
+      "formats": {
+        "points": "Classic",
+        "draft": "Draft",
+        "auction_draft": "Auction",
+        "superstar": "Superstar"
+      }
+    },
+    "cards": {
+      "traits": "Trait cards",
+      "traitLine": "{used}× · {points} pts · {hits} big",
+      "boosters": "Boost cards",
+      "noBoosters": "No boost card played yet.",
+      "rounds": "Rounds {rounds}"
+    },
+    "coach": {
+      "title": "Head coach",
+      "points": "Coach points",
+      "tacticPoints": "Tactic points",
+      "mastermind": "Mastermind wins",
+      "tactic": "Favourite tactic",
+      "best": "Best coach:"
+    },
+    "favorites": {
+      "title": "Favourites",
+      "mostBought": "Bought most",
+      "mostCaptained": "Captained most",
+      "mostUsed": "In most lineups",
+      "formation": "Formation",
+      "bought": "{times}× bought",
+      "captained": "{times}× captain",
+      "used": "{times}× used"
+    },
+    "box": {
+      "title": "Your box in leagues",
+      "hint": "How your row looks to others in tables and duels",
+      "noTeam": "No team yet"
+    },
+    "trophies": {
+      "title": "Achievements",
+      "earned": "{earned} of {total} earned",
+      "showcase": "Showcase",
+      "pickHint": "Pick up to 5 medals: they show next to your name in every league table.",
+      "shownHint": "Shown next to this manager's name in league tables.",
+      "full": "Up to {max} medals. Remove one first.",
+      "saveFailed": "Couldn't save your showcase. Try again.",
+      "shown": "Shown",
+      "show": "Show",
+      "maxed": "{count} · gold reached",
+      "progress": "{count} / {next} for {tier} · +{reward} Swish",
+      "tierNames": {
+        "none": "—",
+        "bronze": "bronze",
+        "silver": "silver",
+        "gold": "gold"
+      },
+      "showAll": "Show all {count}",
+      "showFewer": "Show fewer"
+    },
+    "achievements": {
+      "tiers": {
+        "none": "not earned",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold"
+      },
+      "captain_hits": {
+        "name": "Captain's call",
+        "description": "Rounds your captain was your lineup's top scorer"
+      },
+      "big_round": {
+        "name": "Big round",
+        "description": "Rounds with 200+ FPT"
+      },
+      "rounds_played": {
+        "name": "Ever-present",
+        "description": "Rounds a team of yours was scored in"
+      },
+      "total_points": {
+        "name": "Point machine",
+        "description": "FPT over all your teams and seasons"
+      },
+      "trait_hits": {
+        "name": "Card shark",
+        "description": "Trait cards that brought 10+ points"
+      },
+      "boosters": {
+        "name": "Power play",
+        "description": "Boost cards played"
+      },
+      "mastermind": {
+        "name": "Mastermind",
+        "description": "Mastermind wins by your coach"
+      },
+      "leagues": {
+        "name": "Socialite",
+        "description": "Private leagues joined"
+      },
+      "round_top": {
+        "name": "Elite",
+        "description": "Rounds a team of yours finished in the top 1%"
+      },
+      "round_winner": {
+        "name": "Round king",
+        "description": "Rounds a team of yours was the best of all"
+      },
+      "h2h_wins": {
+        "name": "Duelist",
+        "description": "Head-to-Head matchups won"
+      },
+      "sixth_man": {
+        "name": "Super sub",
+        "description": "Rounds your sixth man had 20+ PIR"
+      },
+      "tactician": {
+        "name": "Tactician",
+        "description": "Coach tactics that paid +15 or more"
+      },
+      "perfect_cards": {
+        "name": "Full house",
+        "description": "Rounds all six trait cards brought 10+ points"
+      },
+      "profit_sales": {
+        "name": "Market wizard",
+        "description": "Players sold for more than they cost"
+      },
+      "drafts": {
+        "name": "Draft day",
+        "description": "Draft Classic drafts finished"
+      },
+      "gifts": {
+        "name": "Generous",
+        "description": "Gifts sent to other managers"
+      },
+      "collector": {
+        "name": "Collector",
+        "description": "Shop items in your collection, bought or received"
+      },
+      "challenges": {
+        "name": "Challenger",
+        "description": "Round challenges done"
+      },
+      "duel_wins": {
+        "name": "Gladiator",
+        "description": "Duels won"
+      },
+      "duel_streak": {
+        "name": "Unstoppable",
+        "description": "Duels won in a row"
+      },
+      "cup_wins": {
+        "name": "Cup Warrior",
+        "description": "Cup ties won"
+      },
+      "mini_league_wins": {
+        "name": "Group Boss",
+        "description": "Mini leagues won"
+      },
+      "referrals": {
+        "name": "Recruiter",
+        "description": "Friends invited who played"
+      },
+      "rookie": {
+        "name": "Rookie",
+        "description": "The tutorial finished, then the first steps"
+      }
+    },
+    "edit": {
+      "title": "Customize profile",
+      "clubHint": "The club you root for. Its colors make your profile banner. Medals are picked in the trophy case.",
+      "noClub": "No favourite club",
+      "saved": "Profile saved",
+      "failed": "Couldn't save. Try again."
+    },
+    "image": {
+      "upload": "Upload a new photo",
+      "remove": "Remove",
+      "changeAvatar": "Change your picture",
+      "addCover": "Add a cover",
+      "changeCover": "Change the cover",
+      "errors": {
+        "type": "Pick a JPG, PNG or WebP photo.",
+        "size": "This photo couldn’t be made small enough. Try another one.",
+        "generic": "The photo couldn’t be saved. Try again."
+      }
+    },
+    "card": {
+      "fan": "Roots for {club}",
+      "points": "Points",
+      "average": "Per round",
+      "bestRound": "Best round",
+      "leagues": "Leagues",
+      "viewProfile": "View profile"
+    },
+    "trophyRoom": {
+      "title": "Trophy room",
+      "meta": "{total} won · {kinds, plural, one {# kind} other {# kinds}}",
+      "none": "Nothing won yet",
+      "toWin": "Still to win",
+      "round": "Round {number}",
+      "points": "{points} FPT",
+      "entrants": "{count} managers",
+      "miniLeague": "Mini league #{number}",
+      "times": "{count, plural, one {Won once} other {Won # times}}",
+      "kinds": {
+        "cup_champion": "Cup champion",
+        "cup_finalist": "Cup finalist",
+        "cup_final_four": "Cup Final Four",
+        "league_champion": "League champion",
+        "league_second": "League runner-up",
+        "league_third": "League third place",
+        "monthly_winner": "Monthly winner",
+        "mini_league_champion": "Mini league winner",
+        "round_king": "Round king",
+        "vip_round_first": "VIP round winner",
+        "vip_round_second": "VIP round second",
+        "vip_round_third": "VIP round third",
+        "duel_legend": "Duels Legend",
+        "duel_diamond": "Duels Diamond",
+        "duel_platinum": "Duels Platinum",
+        "duel_gold": "Duels Gold"
+      }
+    }
+  },
+  "App": {
+    "tabs": {
+      "home": "Home",
+      "more": "More"
+    },
+    "home": {
+      "greeting": "Hi, {name}",
+      "teams": "My teams",
+      "noTeams": "You have no teams yet. Make one on the website for now.",
+      "season": "Season",
+      "round": "Round {number}",
+      "points": "{points} FPT"
+    },
+    "more": {
+      "language": "Language",
+      "signOut": "Sign out",
+      "account": "Account"
+    },
+    "offline": {
+      "title": "Can't reach SkyHook",
+      "text": "Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "signIn": {
+      "tagline": "Fantasy EuroLeague"
+    }
+  }
+}

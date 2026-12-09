@@ -1,0 +1,29 @@
+{
+  "App": {
+    "tabs": {
+      "home": "Home",
+      "more": "More"
+    },
+    "home": {
+      "greeting": "Hi, {name}",
+      "teams": "My teams",
+      "noTeams": "You have no teams yet. Make one on the website for now.",
+      "season": "Season",
+      "round": "Round {number}",
+      "points": "{points} FPT"
+    },
+    "more": {
+      "language": "Language",
+      "signOut": "Sign out",
+      "account": "Account"
+    },
+    "offline": {
+      "title": "Can't reach SkyHook",
+      "text": "Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "signIn": {
+      "tagline": "Fantasy EuroLeague"
+    }
+  }
+}
