@@ -2,7 +2,7 @@
 
 The iOS and Android app for SkyHook Fantasy, built with Expo (SDK 58) and
 Expo Router. It talks to the same Laravel API as the site
-(`hoop-draft-api`), signed in with a Sanctum token. The plan is in
+(`skyhook-fantasy-api`), signed in with a Sanctum token. The plan is in
 `docs/PLAN.md` of the API and web repos ("Mobilna aplikacija").
 
 ## Run locally
@@ -20,7 +20,7 @@ Android emulator needs `EXPO_PUBLIC_API_URL`, for example
 
 ## Copy
 
-Shared copy comes from `hoop-draft-web/messages`. Run `npm run messages`
+Shared copy comes from `skyhook-fantasy-web/messages`. Run `npm run messages`
 after it changes. The app's own copy is in `messages/`.
 
 ## Checks

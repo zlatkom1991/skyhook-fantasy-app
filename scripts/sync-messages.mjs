@@ -1,5 +1,5 @@
 // Builds the app's message files: the namespaces it shares with the site
-// (copied from hoop-draft-web/messages, the one source of that copy) plus
+// (copied from skyhook-fantasy-web/messages, the one source of that copy) plus
 // the app's own (messages/<locale>.json). Run after the site's copy
 // changes: npm run messages
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const web = resolve(root, process.env.WEB_DIR ?? '../hoop-draft-web', 'messages');
+const web = resolve(root, process.env.WEB_DIR ?? '../skyhook-fantasy-web', 'messages');
 const SHARED = ['Login', 'Auth', 'Onboarding', 'Profile'];
 
 for (const locale of ['en', 'sr']) {

@@ -1,4 +1,4 @@
-// The site's dark look (hoop-draft-web globals.css, the .dark palette).
+// The site's dark look (skyhook-fantasy-web globals.css, the .dark palette).
 export const colors = {
   background: '#08080b',
   foreground: '#ffffff',
