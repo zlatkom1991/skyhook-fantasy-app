@@ -14,6 +14,7 @@ import type { Coach, RosterPlayer, RoundGame } from '@/shared/features/roster/ty
 import { ART } from '@/shared/art';
 import { pitchTraitEntry, type PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
 import type { DraftSlot } from '@/shared/features/lineup/draft';
+import type { PointsSplit } from '@/shared/features/round-history/points-split';
 import { colors, radius } from '@/lib/theme';
 
 /**
@@ -35,6 +36,9 @@ export const PlayerCard = memo(function PlayerCard({
   size,
   slot,
   state,
+  split,
+  playing = false,
+  played = false,
 }: {
   player: RosterPlayer;
   jersey: Jersey;
@@ -42,7 +46,14 @@ export const PlayerCard = memo(function PlayerCard({
   // His spot in the lineup: the picks he holds.
   slot: DraftSlot;
   state: CardState;
+  // A round's view: his points split (PIR, his pick's, total) once he has played.
+  split?: PointsSplit | null;
+  // His game is on right now (a red "live" pill).
+  playing?: boolean;
+  // A round's view where his game is over (or on): no points means he didn't play.
+  played?: boolean;
 }) {
+  const t = useTranslations('TeamLineup');
   const compact = size.width < 90;
   return (
     <View
@@ -56,6 +67,13 @@ export const PlayerCard = memo(function PlayerCard({
           number={player.player.jersey_number}
         />
         <Picks slot={slot} size={compact ? 20 : 24} />
+        {playing ? (
+          <View style={[styles.live, { bottom: jerseyTuck(size.jersey) - 2 }]}>
+            <AppText weight="bold" size={8} style={{ letterSpacing: 1 }}>
+              {t('history.playingNow').toUpperCase()}
+            </AppText>
+          </View>
+        ) : null}
       </View>
       <View
         style={[
@@ -71,17 +89,70 @@ export const PlayerCard = memo(function PlayerCard({
           </AppText>
         </View>
         <View style={[styles.strip, { height: size.strip }]}>
-          <Status
-            points={player.round_points}
-            credits={player.credits ?? player.purchase_price}
-            game={player.round_game ?? null}
-            compact={compact}
-          />
+          {split ? (
+            <Split split={split} compact={compact} />
+          ) : played && player.round_points === null ? (
+            <AppText weight="bold" size={compact ? 11 : 12} numberOfLines={1} style={{ textAlign: 'center' }}>
+              {playing ? t('history.notInYet') : t('history.didNotPlay')}
+            </AppText>
+          ) : (
+            <Status
+              points={player.round_points}
+              credits={player.credits ?? player.purchase_price}
+              game={player.round_game ?? null}
+              compact={compact}
+            />
+          )}
         </View>
       </View>
     </View>
   );
 });
+
+/**
+ * A played card's points in three: his PIR as it counts, what his pick (or,
+ * a coach's, his tactic) added, and the total.
+ */
+export function Split({ split, compact, coach = false }: { split: PointsSplit; compact: boolean; coach?: boolean }) {
+  const t = useTranslations('TeamLineup.history.split');
+  return (
+    <View style={styles.split}>
+      <SplitCell label={t(coach ? 'coach' : 'pir')} value={String(split.pir)} compact={compact} />
+      <SplitCell
+        label={t(coach ? 'tactic' : 'trait')}
+        value={split.pick === null ? '—' : `+${split.pick}`}
+        compact={compact}
+        divider
+      />
+      <SplitCell label={t('total')} value={String(split.total)} compact={compact} divider strong />
+    </View>
+  );
+}
+
+function SplitCell({
+  label,
+  value,
+  compact,
+  divider,
+  strong,
+}: {
+  label: string;
+  value: string;
+  compact: boolean;
+  divider?: boolean;
+  strong?: boolean;
+}) {
+  return (
+    <View style={[styles.splitCell, divider && styles.splitDivider, strong && { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+      <AppText weight="bold" size={compact ? 11 : strong ? 13 : 12} numberOfLines={1}>
+        {value}
+      </AppText>
+      <AppText size={7} numberOfLines={1} style={{ color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase' }}>
+        {label}
+      </AppText>
+    </View>
+  );
+}
 
 /** The picks a player holds, as their art beside his jersey (as the site's cards). */
 export function picksOf(slot: DraftSlot): PitchTraitKey[] {
@@ -175,11 +246,14 @@ export const CoachCard = memo(function CoachCard({
   jersey,
   suit,
   size,
+  split,
 }: {
   coach: NonNullable<Coach>;
   jersey: Jersey;
   suit?: CoachSuit | null;
   size: Size;
+  // A round's view: his points and his tactic's.
+  split?: PointsSplit | null;
 }) {
   const t = useTranslations('TeamLineup.editor');
   const compact = size.width < 90;
@@ -204,12 +278,16 @@ export const CoachCard = memo(function CoachCard({
           </AppText>
         </View>
         <View style={[styles.strip, { height: size.strip }]}>
+          {split ? (
+            <Split split={split} compact={compact} coach />
+          ) : (
           <Status
             points={coach.round_points}
             credits={coach.credits ?? coach.price ?? coach.purchase_price}
             game={coach.round_game ?? null}
             compact={compact}
           />
+          )}
         </View>
       </View>
     </View>
@@ -265,6 +343,18 @@ const styles = StyleSheet.create({
   target: { borderColor: '#4ade80', borderWidth: 2 },
   hovered: { borderColor: '#4ade80', borderWidth: 3, backgroundColor: 'rgba(74, 222, 128, 0.35)' },
   picks: { position: 'absolute', top: -2, right: -14, gap: 2 },
+  live: {
+    position: 'absolute',
+    alignSelf: 'center',
+    zIndex: 2,
+    backgroundColor: '#dc2626',
+    borderRadius: 999,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+  },
+  split: { flexDirection: 'row', height: '100%' },
+  splitCell: { flex: 1, alignItems: 'center', justifyContent: 'center', minWidth: 0 },
+  splitDivider: { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.1)' },
   empty: {
     borderRadius: radius.sm,
     borderWidth: 1,

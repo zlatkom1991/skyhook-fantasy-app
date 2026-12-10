@@ -134,18 +134,33 @@ export function BoosterSheet({
  * and (while it can still change) a button to take it off.
  */
 export function ActiveBooster({ editor, canChange }: { editor: Editor; canChange: boolean }) {
+  return (
+    <BoosterBanner
+      card={editor.draft.boostCardActivated}
+      onDeactivate={canChange ? () => editor.setBooster(null) : undefined}
+    />
+  );
+}
+
+/** A round's booster, edged in its color ("played" for a round's view). */
+export function BoosterBanner({
+  card,
+  played = false,
+  onDeactivate,
+}: {
+  card: BoostCard | null;
+  played?: boolean;
+  onDeactivate?: () => void;
+}) {
   const t = useTranslations('TeamLineup');
-  const card = editor.draft.boostCardActivated;
   const entry = card ? boosterEntry(card) : undefined;
   if (!entry) return null;
   return (
-    <View
-      accessibilityRole="summary"
-      style={[styles.active, { borderColor: entry.color, shadowColor: entry.color }]}>
+    <View accessibilityRole="summary" style={[styles.active, { borderColor: entry.color, shadowColor: entry.color }]}>
       <Image source={ART[entry.image]} style={{ width: 44, height: 44 }} contentFit="contain" />
       <View style={{ flex: 1, minWidth: 0 }}>
         <AppText weight="semibold" size={9} style={{ color: entry.color, textTransform: 'uppercase', letterSpacing: 2 }}>
-          {t('boosterFrame.active')}
+          {t(played ? 'boosterFrame.played' : 'boosterFrame.active')}
         </AppText>
         <AppText weight="bold" size={15} numberOfLines={1} style={{ textTransform: 'uppercase' }}>
           {t(entry.nameKey)}
@@ -154,11 +169,11 @@ export function ActiveBooster({ editor, canChange }: { editor: Editor; canChange
           {t(entry.taglineKey)}
         </AppText>
       </View>
-      {canChange ? (
+      {onDeactivate ? (
         <Button
           label={t('boosterFrame.deactivate')}
           variant="secondary"
-          onPress={() => editor.setBooster(null)}
+          onPress={onDeactivate}
           style={{ minHeight: 34, paddingHorizontal: 12 }}
         />
       ) : null}

@@ -16,10 +16,71 @@ const PHASE: Record<RoundStatus, { dot: string; text: string }> = {
   finalized: { dot: '#a1a1aa', text: '#d4d4d8' },
 };
 
+/** One of the bar's lower cells. */
+export type BarCell = { value: string; label: string; tone?: string };
+
 /**
- * The site's status bar over the lineup: the round and its phase, with
- * the clock to its lock (or, once it's on, to the next tip-off), then the
- * round's and the season's points, the budget left and the transfers.
+ * The site's status bar: the round (a tap picks another, when there are
+ * others) and its phase with a clock, over a row of numbers.
+ */
+export function RoundBar({
+  roundNumber,
+  onPickRound,
+  phase,
+  cells,
+}: {
+  roundNumber: number;
+  onPickRound?: () => void;
+  phase: { status: RoundStatus; label?: string; clock?: string };
+  cells: BarCell[];
+}) {
+  const t = useTranslations('TeamLineup.statusBar');
+  const colors_ = PHASE[phase.status];
+  return (
+    <View style={styles.bar}>
+      <View style={[styles.row, styles.top]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={onPickRound ? t('round', { number: roundNumber }) : undefined}
+          disabled={!onPickRound}
+          onPress={onPickRound}
+          style={[styles.half, { flexDirection: 'row', gap: 4 }]}>
+          <AppText weight="bold" size={13}>
+            {t('round', { number: roundNumber })}
+          </AppText>
+          {onPickRound ? (
+            <AppText size={9} tone="muted">
+              ▼
+            </AppText>
+          ) : null}
+        </Pressable>
+        <View style={[styles.half, styles.divider, { flexDirection: 'row', gap: 6 }]}>
+          <View style={[styles.dot, { backgroundColor: colors_.dot }]} />
+          <AppText
+            weight="semibold"
+            size={11}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
+            style={{ color: colors_.text, flexShrink: 1 }}>
+            {phase.label ?? t(`phase.${phase.status}`)}
+          </AppText>
+          {phase.clock ? <Countdown to={phase.clock} /> : null}
+        </View>
+      </View>
+      <View style={styles.row}>
+        {cells.map((cell, index) => (
+          <Cell key={cell.label} value={cell.value} label={cell.label} divider={index > 0} tone={cell.tone} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/**
+ * The lineup's status bar: the round and its phase, with the clock to its
+ * lock (or, between game days, none), then the round's and the season's
+ * points, the budget left and the transfers.
  */
 export function StatusBar({
   roundNumber,
@@ -30,6 +91,7 @@ export function StatusBar({
   seasonPoints,
   budget,
   transfers,
+  onPickRound,
 }: {
   roundNumber: number;
   status: RoundStatus;
@@ -40,54 +102,35 @@ export function StatusBar({
   // Classic: what's left as if saved now (null: no budget shown).
   budget: number | null;
   transfers: { used: number; limit: number | null } | null;
+  onPickRound?: () => void;
 }) {
   const t = useTranslations('TeamLineup.statusBar');
-  const phase = PHASE[status];
   const clock = status === 'finalized' ? undefined : lineupClock(locksAt, games);
-
+  const cells: BarCell[] = [
+    { value: roundPoints === null ? '—' : String(roundPoints), label: t('stats.roundPoints') },
+    { value: seasonPoints === null ? '—' : String(seasonPoints), label: t('stats.seasonPoints') },
+  ];
+  if (budget !== null && Number.isFinite(budget)) {
+    cells.push({
+      value: formatCredits(budget),
+      label: t('stats.budget'),
+      tone: budget < 0 ? colors.destructive : undefined,
+    });
+  }
+  if (transfers) {
+    cells.push({
+      value: `${transfers.used}/${transfers.limit ?? '∞'}`,
+      label: t('stats.transfers'),
+      tone: transfers.limit !== null && transfers.used > transfers.limit ? colors.destructive : undefined,
+    });
+  }
   return (
-    <View style={styles.bar}>
-      <View style={[styles.row, styles.top]}>
-        <View style={styles.half}>
-          <AppText weight="bold" size={13}>
-            {t('round', { number: roundNumber })}
-          </AppText>
-        </View>
-        <View style={[styles.half, styles.divider, { flexDirection: 'row', gap: 6 }]}>
-          <View style={[styles.dot, { backgroundColor: phase.dot }]} />
-          <AppText
-            weight="semibold"
-            size={11}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.85}
-            style={{ color: phase.text, flexShrink: 1 }}>
-            {t(`phase.${status}`)}
-          </AppText>
-          {clock && status !== 'locked' ? <Countdown to={clock} /> : null}
-        </View>
-      </View>
-      <View style={styles.row}>
-        <Cell value={roundPoints === null ? '—' : String(roundPoints)} label={t('stats.roundPoints')} />
-        <Cell value={seasonPoints === null ? '—' : String(seasonPoints)} label={t('stats.seasonPoints')} divider />
-        {budget !== null && Number.isFinite(budget) ? (
-          <Cell
-            value={formatCredits(budget)}
-            label={t('stats.budget')}
-            divider
-            tone={budget < 0 ? colors.destructive : undefined}
-          />
-        ) : null}
-        {transfers ? (
-          <Cell
-            value={`${transfers.used}/${transfers.limit ?? '∞'}`}
-            label={t('stats.transfers')}
-            divider
-            tone={transfers.limit !== null && transfers.used > transfers.limit ? colors.destructive : undefined}
-          />
-        ) : null}
-      </View>
-    </View>
+    <RoundBar
+      roundNumber={roundNumber}
+      onPickRound={onPickRound}
+      phase={{ status, clock: status === 'locked' ? undefined : clock }}
+      cells={cells}
+    />
   );
 }
 

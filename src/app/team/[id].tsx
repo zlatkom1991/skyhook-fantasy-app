@@ -7,6 +7,8 @@ import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
 import { benchCardSize, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { RoundPicker } from '@/components/lineup/round-picker';
+import { RoundView } from '@/components/lineup/round-view';
 import { CourtHeader, StatusBar } from '@/components/lineup/status-bar';
 import { ActiveBooster, BoosterGrid, BoosterSheet } from '@/components/lineup/boosters';
 import { PickArt, TacticSheet, TraitRail, TraitSheet } from '@/components/lineup/picks';
@@ -143,6 +145,11 @@ function Editor({
   // While a game is on the lineup holds. Between game days it opens again
   // for whoever hasn't played (the shared rules keep the rest in place).
   const readOnly = !round || round.status === 'finalized' || live;
+  // Another round looked back at (null: the current one: the editor, or
+  // the round's live view while a game is on).
+  const [pastRound, setPastRound] = useState<number | null>(null);
+  const [roundsOpen, setRoundsOpen] = useState(false);
+  const shownRound = pastRound ?? (live ? lineup.round_id : null);
   // Boosters can't change once the round is under way (picks can, between
   // game days, for whoever hasn't played).
   const roundLocked = round?.status === 'locked';
@@ -197,6 +204,20 @@ function Editor({
         contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
         contentInsetAdjustmentBehavior="automatic"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} />}>
+        {shownRound !== null ? (
+          <RoundView
+            teamId={team.id}
+            roundId={shownRound}
+            live={pastRound === null && live}
+            jersey={team.jersey}
+            suit={team.coach_suit}
+            court={team.court}
+            width={width}
+            onPickRound={() => setRoundsOpen(true)}
+          />
+        ) : null}
+        {/* Kept mounted while another round is shown, so unsaved edits stay. */}
+        <View style={shownRound !== null ? { display: 'none' } : undefined}>
         {round ? (
           <View style={[styles.pad, { paddingTop: 8 }]}>
             <StatusBar
@@ -208,6 +229,7 @@ function Editor({
               seasonPoints={team.season_points}
               budget={canBuy ? editor.budget : null}
               transfers={canBuy ? editor.transfers : null}
+              onPickRound={() => setRoundsOpen(true)}
             />
             {/* Between game days: who may still move. */}
             {round.status === 'locked' && !readOnly ? (
@@ -285,6 +307,7 @@ function Editor({
             </AppText>
           ) : null}
         </View>
+        </View>
       </ScrollView>
 
       {dragged && draggedSlot ? (
@@ -313,6 +336,17 @@ function Editor({
         roundId={lineup.round_id}
         jersey={team.jersey}
         onClose={() => setBuyInto(null)}
+      />
+      <RoundPicker
+        open={roundsOpen}
+        teamId={team.id}
+        currentId={lineup.round_id}
+        shownId={shownRound ?? lineup.round_id}
+        onPick={(id) => {
+          setRoundsOpen(false);
+          setPastRound(id === lineup.round_id ? null : id);
+        }}
+        onClose={() => setRoundsOpen(false)}
       />
       <TraitSheet editor={editor} pick={openPick} readOnly={readOnly} onClose={() => setOpenPick(null)} />
       <CoachSheet

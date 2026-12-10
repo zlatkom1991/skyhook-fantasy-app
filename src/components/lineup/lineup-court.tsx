@@ -1,15 +1,17 @@
 import { Image } from 'expo-image';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
 import { CoachCard, EmptyCard, PlayerCard, type CardState } from '@/components/lineup/player-card';
 import { AppText } from '@/components/ui';
-import { CARD, cardHeight, COURT_RATIO, courtSpots } from '@/features/lineup/court-layout';
+import { CARD, cardHeight, COURT_RATIO, courtSpots, type CourtSpot } from '@/features/lineup/court-layout';
 import { Draggable, type LineupDrag } from '@/components/lineup/drag';
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import type { CoachSuit, Jersey } from '@/features/teams/types';
 import type { Coach } from '@/shared/features/roster/types';
 import { BENCH_SIZE, type SlotTarget } from '@/shared/features/lineup/draft';
+import type { Formation } from '@/shared/features/lineup/types';
 import { COURTS, DEFAULT_COURT } from '@/shared/courts';
 import { radius } from '@/lib/theme';
 
@@ -38,34 +40,55 @@ export function LineupCourt({
   readOnly: boolean;
 }) {
   const t = useTranslations('TeamLineup');
-  const artwork = COURTS[court] ?? COURTS[DEFAULT_COURT];
-  const spots = courtSpots(editor.draft.formation, width);
+  return (
+    <CourtFrame
+      formation={editor.draft.formation}
+      court={court}
+      width={width}
+      renderSpot={(spot) => (
+        <Spot
+          editor={editor}
+          drag={drag}
+          spotKey={`${spot.position}${spot.index}`}
+          onBuy={onBuy}
+          target={{ type: 'starter', position: spot.position, index: spot.index }}
+          jersey={jersey}
+          size={STARTER_SIZE}
+          height={STARTER_HEIGHT}
+          emptyLabel={t(`positions.${spot.position}`)}
+          readOnly={readOnly}
+        />
+      )}
+    />
+  );
+}
 
+/** The court's artwork, edge to edge, with a card on each starter's spot of the formation. */
+export function CourtFrame({
+  formation,
+  court,
+  width,
+  renderSpot,
+}: {
+  formation: Formation;
+  court: string;
+  width: number;
+  renderSpot: (spot: CourtSpot) => ReactNode;
+}) {
+  const artwork = COURTS[court] ?? COURTS[DEFAULT_COURT];
   return (
     <View style={{ width, height: width / COURT_RATIO, backgroundColor: artwork.color }}>
       <Image source={artwork.image} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} />
-      {spots.map((spot) => {
-        const target: SlotTarget = { type: 'starter', position: spot.position, index: spot.index };
-        return (
-          <View key={`${spot.position}${spot.index}`} style={{ position: 'absolute', left: spot.left, top: spot.top }}>
-            <Spot
-              editor={editor}
-              drag={drag}
-              spotKey={`${spot.position}${spot.index}`}
-              onBuy={onBuy}
-              target={target}
-              jersey={jersey}
-              size={STARTER_SIZE}
-              height={STARTER_HEIGHT}
-              emptyLabel={t(`positions.${spot.position}`)}
-              readOnly={readOnly}
-            />
-          </View>
-        );
-      })}
+      {courtSpots(formation, width).map((spot) => (
+        <View key={`${spot.position}${spot.index}`} style={{ position: 'absolute', left: spot.left, top: spot.top }}>
+          {renderSpot(spot)}
+        </View>
+      ))}
     </View>
   );
 }
+
+export { STARTER_HEIGHT, STARTER_SIZE };
 
 const GAP = 8;
 const PANEL_PADDING = 8;
@@ -104,11 +127,9 @@ export function LineupBench({
   width: number;
   readOnly: boolean;
 }) {
-  const t = useTranslations('TeamLineup.benchSection');
   const size = benchCardSize(width);
   const height = cardHeight(size.jersey, size.nameRow, size.strip);
   const reserves = editor.draft.slots.filter((slot) => slot.slot === 'reserve');
-  const pair = { width: size.width * 2 + GAP };
 
   const spot = (target: SlotTarget, key: string) => (
     <Spot
@@ -127,36 +148,65 @@ export function LineupBench({
   );
 
   return (
-    <View style={styles.bench}>
-      <View style={[styles.column, { width: size.width }]}>
-        <GroupLabel>{t('sixthMan')}</GroupLabel>
-        {spot({ type: 'sixth_man' }, 'sixth')}
-        {coach ? (
+    <BenchLayout
+      width={width}
+      sixth={spot({ type: 'sixth_man' }, 'sixth')}
+      coach={
+        coach ? (
           <Pressable
             accessibilityRole="button"
             disabled={editor.dragging !== null || editor.draggingTrait !== null}
-            onPress={coach.onPress}
-            style={{ marginTop: 4 }}>
+            onPress={coach.onPress}>
             {coach.coach ? (
               <CoachCard coach={coach.coach} jersey={jersey} suit={coach.suit} size={size} />
             ) : (
               <EmptyCard size={size} height={height} label="+" state="idle" />
             )}
           </Pressable>
-        ) : null}
+        ) : undefined
+      }
+      bench={Array.from({ length: BENCH_SIZE }, (_, index) => spot({ type: 'bench', index }, `bench${index}`))}
+      reserves={reserves.map((slot) => spot({ type: 'reserve', index: slot.slotIndex }, `reserve${slot.slotIndex}`))}
+    />
+  );
+}
+
+/**
+ * Under the court, as on the site: the 6th man (full points) with the
+ * head coach under him, the bench (half points) two by two in its panel,
+ * and the reserves (if any) in theirs.
+ */
+export function BenchLayout({
+  width,
+  sixth,
+  coach,
+  bench,
+  reserves = [],
+}: {
+  width: number;
+  sixth: ReactNode;
+  coach?: ReactNode;
+  bench: ReactNode[];
+  reserves?: ReactNode[];
+}) {
+  const t = useTranslations('TeamLineup.benchSection');
+  const size = benchCardSize(width);
+  const pair = { width: size.width * 2 + GAP };
+  return (
+    <View style={styles.bench}>
+      <View style={[styles.column, { width: size.width }]}>
+        <GroupLabel>{t('sixthMan')}</GroupLabel>
+        {sixth}
+        {coach ? <View style={{ marginTop: 4 }}>{coach}</View> : null}
       </View>
       <View style={[styles.column, styles.panel]}>
         <GroupLabel>{t('bench')}</GroupLabel>
-        <View style={[styles.grid, pair]}>
-          {Array.from({ length: BENCH_SIZE }, (_, index) => spot({ type: 'bench', index }, `bench${index}`))}
-        </View>
+        <View style={[styles.grid, pair]}>{bench}</View>
       </View>
       {reserves.length > 0 ? (
         <View style={[styles.column, styles.panel, styles.reserves]}>
           <GroupLabel>{t('reserves')}</GroupLabel>
-          <View style={[styles.grid, pair]}>
-            {reserves.map((slot) => spot({ type: 'reserve', index: slot.slotIndex }, `reserve${slot.slotIndex}`))}
-          </View>
+          <View style={[styles.grid, pair]}>{reserves}</View>
         </View>
       ) : null}
     </View>
