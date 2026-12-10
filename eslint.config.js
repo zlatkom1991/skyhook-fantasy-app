@@ -5,6 +5,7 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    // src/shared is the site's code, copied as is (npm run shared).
+    ignores: ['dist/*', 'src/shared/*'],
   },
 ]);

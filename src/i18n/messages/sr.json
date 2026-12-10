@@ -1069,13 +1069,10 @@
     "team": {
       "discard": "Poništi",
       "notSaved": "Postava još nije sačuvana. Sačuvaj je da bi igrala u ovom kolu.",
-      "locked": "Kolo je u toku. Postava se ne menja dok se utakmice ne završe.",
-      "locksIn": "Zaključava se za {days}d {hours}h",
       "noRound": "Trenutno nema kola za igranje.",
       "error": "Tim nije mogao da se učita.",
       "retry": "Pokušaj ponovo",
       "betweenDays": "Pauza između dana kola. Igrači koji još nisu igrali mogu da se menjaju.",
-      "over": "Kolo je završeno.",
       "dragHint": "Drži igrača pa ga prevuci na drugo mesto. Trait prevuci na igrača ili ga tapni da izabereš ko ga nosi.",
       "unsavedText": "Izmene u postavi nisu sačuvane. Ako sada izađeš, biće izgubljene.",
       "saveAndLeave": "Sačuvaj i izađi",
@@ -1084,13 +1081,11 @@
       "removePick": "Skini",
       "tactic": "Taktika",
       "sellFor": "Prodaj za {amount}",
-      "budget": "Budžet {amount} CR",
-      "transfers": "Transferi {used}/{limit}",
-      "transfersUnlimited": "Transferi {used}/∞",
       "rosterIncomplete": "Popuni sva mesta (4 beka, 4 krila, 2 centra) da bi sačuvao.",
       "overBudget": "Prešao si budžet. Prodaj nekog ili izaberi jeftinijeg igrača.",
       "close": "Zatvori",
-      "buyFor": "Kupi za {amount}"
+      "buyFor": "Kupi za {amount}",
+      "budget": "Budžet {amount} CR"
     }
   }
 }

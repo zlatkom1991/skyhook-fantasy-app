@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
-import { benchCardSize, FormationPicker, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { benchCardSize, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { CourtHeader, StatusBar } from '@/components/lineup/status-bar';
 import { ActiveBooster, BoosterGrid, BoosterSheet } from '@/components/lineup/boosters';
 import { PickArt, TacticSheet, TraitRail, TraitSheet } from '@/components/lineup/picks';
 import { PlayerCard } from '@/components/lineup/player-card';
@@ -196,22 +197,26 @@ function Editor({
         contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
         contentInsetAdjustmentBehavior="automatic"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} />}>
-        <View style={styles.head}>
-          <AppText weight="semibold" size={17}>
-            {round ? tLineup('roundSubtitle', { number: round.round_number }) : ''}
-          </AppText>
-          {round ? <LockLine round={round} live={live} /> : null}
-          {canBuy ? <MarketStatus editor={editor} /> : null}
-        </View>
-
-        <View style={styles.pad}>
-          <FormationPicker editor={editor} disabled={readOnly} />
-          {editor.blocked ? (
-            <AppText size={13} style={{ color: colors.destructive }}>
-              {tLineup('editor.formationBlocked')}
-            </AppText>
-          ) : null}
-        </View>
+        {round ? (
+          <View style={[styles.pad, { paddingTop: 8 }]}>
+            <StatusBar
+              roundNumber={round.round_number}
+              status={round.status}
+              locksAt={round.locks_at}
+              games={roster.map((player) => player.round_game)}
+              roundPoints={team.current_round_points}
+              seasonPoints={team.season_points}
+              budget={canBuy ? editor.budget : null}
+              transfers={canBuy ? editor.transfers : null}
+            />
+            {/* Between game days: who may still move. */}
+            {round.status === 'locked' && !readOnly ? (
+              <AppText tone="muted" size={12}>
+                {t('betweenDays')}
+              </AppText>
+            ) : null}
+          </View>
+        ) : null}
 
         <View style={styles.pad}>
           <View style={styles.tabs}>
@@ -245,6 +250,15 @@ function Editor({
 
         <View style={[styles.pad, { paddingBottom: editor.draft.boostCardActivated ? 8 : 0 }]}>
           <ActiveBooster editor={editor} canChange={!readOnly && !roundLocked} />
+        </View>
+
+        <View style={[styles.pad, { gap: 4 }]}>
+          <CourtHeader formation={editor.draft.formation} disabled={readOnly} onChange={editor.changeFormation} />
+          {editor.blocked ? (
+            <AppText size={13} style={{ color: colors.destructive }}>
+              {tLineup('editor.formationBlocked')}
+            </AppText>
+          ) : null}
         </View>
 
         <LineupCourt editor={editor} drag={drag} onBuy={canBuy ? setBuyInto : undefined} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
@@ -400,49 +414,6 @@ function Editor({
   );
 }
 
-/** A Classic team's budget left (as if saved now) and this round's transfers. */
-function MarketStatus({ editor }: { editor: ReturnType<typeof useLineupEditor> }) {
-  const t = useTranslations('App.team');
-  const transfers = editor.transfers;
-  const over = transfers !== null && transfers.limit !== null && transfers.used > transfers.limit;
-  return (
-    <View style={styles.status}>
-      {Number.isFinite(editor.budget) ? (
-        <AppText size={13} weight="semibold" style={editor.overBudget ? { color: colors.destructive } : undefined}>
-          {t('budget', { amount: formatCredits(editor.budget) })}
-        </AppText>
-      ) : null}
-      {transfers ? (
-        <AppText size={13} tone={over ? 'default' : 'muted'} style={over ? { color: colors.destructive } : undefined}>
-          {transfers.limit === null
-            ? t('transfersUnlimited', { used: transfers.used })
-            : t('transfers', { used: transfers.used, limit: transfers.limit })}
-        </AppText>
-      ) : null}
-    </View>
-  );
-}
-
-/** "Locks in 1d 4h", or that it's on. */
-function LockLine({ round, live }: { round: Round; live: boolean }) {
-  const t = useTranslations('App.team');
-  const now = useNow();
-  if (round.status !== 'upcoming' || live) {
-    return (
-      <AppText tone="muted" size={13}>
-        {t(live ? 'locked' : round.status === 'finalized' ? 'over' : 'betweenDays')}
-      </AppText>
-    );
-  }
-  const ms = new Date(round.locks_at).getTime() - now;
-  const hours = Math.max(0, Math.floor(ms / 3_600_000));
-  return (
-    <AppText tone="muted" size={13}>
-      {t('locksIn', { days: Math.floor(hours / 24), hours: hours % 24 })}
-    </AppText>
-  );
-}
-
 type Round = NonNullable<TeamDetail['season']['current_round']>;
 
 /** A game of the round is on: the API says so, or its first tip-off has passed. */
@@ -473,7 +444,6 @@ function apiMessage(error: unknown): string | null {
 }
 
 const styles = StyleSheet.create({
-  head: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, gap: 2 },
   pad: { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   bar: {
@@ -491,7 +461,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   actions: { flexDirection: 'row', gap: 10 },
-  status: { flexDirection: 'row', gap: 14, marginTop: 4 },
   tabs: { flexDirection: 'row', backgroundColor: colors.row, borderRadius: radius.sm, padding: 3 },
   tab: { flex: 1, height: 30, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm - 2 },
   tabActive: { backgroundColor: colors.surface },

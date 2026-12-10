@@ -28,6 +28,7 @@ const FILES = [
   'features/lineup/roster-composition.ts',
   'features/lineup/position-composition.ts',
   'features/lineup/transfers.ts',
+  'features/lineup/round-countdown.ts',
   'features/players/buy-state.ts',
   'features/players/types.ts',
   'features/players/positions.ts',

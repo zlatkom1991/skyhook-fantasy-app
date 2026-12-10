@@ -10,38 +10,13 @@ import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import type { CoachSuit, Jersey } from '@/features/teams/types';
 import type { Coach } from '@/shared/features/roster/types';
 import { BENCH_SIZE, type SlotTarget } from '@/shared/features/lineup/draft';
-import type { Formation } from '@/shared/features/lineup/types';
 import { COURTS, DEFAULT_COURT } from '@/shared/courts';
-import { colors, radius } from '@/lib/theme';
+import { radius } from '@/lib/theme';
 
 type Editor = ReturnType<typeof useLineupEditor>;
 
-const FORMATIONS: Formation[] = ['1-2-2', '1-3-1', '2-1-2', '2-2-1', '3-1-1'];
-
 const STARTER_SIZE = CARD;
 const STARTER_HEIGHT = cardHeight(CARD.jersey, CARD.nameRow, CARD.strip);
-
-/** The formation chips: a tap rearranges the starters. */
-export function FormationPicker({ editor, disabled }: { editor: Editor; disabled: boolean }) {
-  return (
-    <View style={styles.formations}>
-      {FORMATIONS.map((formation) => {
-        const active = editor.draft.formation === formation;
-        return (
-          <Pressable
-            key={formation}
-            disabled={disabled || active}
-            onPress={() => editor.changeFormation(formation)}
-            style={[styles.chip, active && styles.chipActive, disabled && !active && { opacity: 0.5 }]}>
-            <AppText weight="semibold" size={13} style={active ? { color: colors.background } : undefined}>
-              {formation}
-            </AppText>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
 
 /** The court with the five starters, edge to edge. */
 export function LineupCourt({
@@ -265,16 +240,6 @@ function Spot({
 }
 
 const styles = StyleSheet.create({
-  formations: { flexDirection: 'row', gap: 6 },
-  chip: {
-    flex: 1,
-    height: 34,
-    borderRadius: radius.sm,
-    backgroundColor: colors.row,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chipActive: { backgroundColor: colors.foreground },
   bench: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start', gap: GAP },
   column: { alignItems: 'center', gap: GAP },
   panel: { borderRadius: radius.md, backgroundColor: 'rgba(255, 255, 255, 0.05)', padding: PANEL_PADDING },
