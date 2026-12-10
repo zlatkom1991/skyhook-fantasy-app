@@ -35,9 +35,13 @@
       "retry": "Try again",
       "betweenDays": "Between game days. Players who haven't played yet can still move.",
       "over": "The round is over.",
-      "dragHint": "Hold a player, then drag him to another spot. Tap him to make him captain.",
+      "dragHint": "Hold a player and drag him to another spot. Drag a trait onto a player, or tap it to choose who holds it.",
       "unsavedText": "Your lineup changes haven't been saved. If you leave now, they'll be lost.",
-      "saveAndLeave": "Save and leave"
+      "saveAndLeave": "Save and leave",
+      "givePick": "Give",
+      "tradePick": "Swap for {pick}",
+      "removePick": "Take off",
+      "tactic": "Tactic"
     }
   }
 }

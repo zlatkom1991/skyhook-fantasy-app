@@ -496,6 +496,7 @@
       "postponedAssignToast": "This player's game was postponed, so captain and trait cards can't be assigned to them this round.",
       "traitIneligibleSlotToast": "Captain and trait cards can only go to a player in your lineup.",
       "traitAlreadyHeldToast": "This player already holds two traits: take one off him first.",
+      "captainLockedToast": "He has played this round already, so the captaincy stays with him.",
       "traitsMissing": "Assign before saving: {traits}.",
       "tooManyTraits": "A player can hold two traits at most (the captaincy and a card, or two cards). Move one away from: {players}.",
       "undo": "Undo",
@@ -972,9 +973,13 @@
       "retry": "Try again",
       "betweenDays": "Between game days. Players who haven't played yet can still move.",
       "over": "The round is over.",
-      "dragHint": "Hold a player, then drag him to another spot. Tap him to make him captain.",
+      "dragHint": "Hold a player and drag him to another spot. Drag a trait onto a player, or tap it to choose who holds it.",
       "unsavedText": "Your lineup changes haven't been saved. If you leave now, they'll be lost.",
-      "saveAndLeave": "Save and leave"
+      "saveAndLeave": "Save and leave",
+      "givePick": "Give",
+      "tradePick": "Swap for {pick}",
+      "removePick": "Take off",
+      "tactic": "Tactic"
     }
   }
 }

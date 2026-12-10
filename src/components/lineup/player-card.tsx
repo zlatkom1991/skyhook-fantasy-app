@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
@@ -10,6 +11,9 @@ import type { CoachSuit, Jersey } from '@/features/teams/types';
 import { formatCredits } from '@/shared/features/players/credits';
 import { shortClubName, shortPlayerName } from '@/shared/features/players/player-name';
 import type { Coach, RosterPlayer, RoundGame } from '@/shared/features/roster/types';
+import { ART } from '@/shared/art';
+import { pitchTraitEntry, type PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
+import type { DraftSlot } from '@/shared/features/lineup/draft';
 import { colors, radius } from '@/lib/theme';
 
 /**
@@ -29,13 +33,14 @@ export const PlayerCard = memo(function PlayerCard({
   player,
   jersey,
   size,
-  captain,
+  slot,
   state,
 }: {
   player: RosterPlayer;
   jersey: Jersey;
   size: Size;
-  captain: boolean;
+  // His spot in the lineup: the picks he holds.
+  slot: DraftSlot;
   state: CardState;
 }) {
   const compact = size.width < 90;
@@ -43,20 +48,14 @@ export const PlayerCard = memo(function PlayerCard({
     <View
       accessibilityLabel={player.player.name}
       style={[{ width: size.width, alignItems: 'center' }, fade(state)]}>
-      <View style={{ marginBottom: -jerseyTuck(size.jersey), opacity: player.locked ? 0.75 : 1 }}>
+      <View style={{ marginBottom: -jerseyTuck(size.jersey) }}>
         <JerseyBack
           jersey={jersey}
           size={size.jersey}
           code={player.player.euroleague_team.code}
           number={player.player.jersey_number}
         />
-        {captain ? (
-          <View style={styles.captain}>
-            <AppText weight="bold" size={11} style={{ color: colors.background }}>
-              C
-            </AppText>
-          </View>
-        ) : null}
+        <Picks slot={slot} size={compact ? 20 : 24} />
       </View>
       <View
         style={[
@@ -71,7 +70,7 @@ export const PlayerCard = memo(function PlayerCard({
             {shortPlayerName(player.player.name)}
           </AppText>
         </View>
-        <View style={{ height: size.strip, justifyContent: 'center' }}>
+        <View style={[styles.strip, { height: size.strip }]}>
           <Status
             points={player.round_points}
             credits={player.credits ?? player.purchase_price}
@@ -83,6 +82,30 @@ export const PlayerCard = memo(function PlayerCard({
     </View>
   );
 });
+
+/** The picks a player holds, as their art beside his jersey (as the site's cards). */
+export function picksOf(slot: DraftSlot): PitchTraitKey[] {
+  return [
+    ...(slot.isCaptain ? (['captain'] as const) : []),
+    ...(slot.isExtraCaptain ? (['extra_captain'] as const) : []),
+    ...slot.traitCards,
+  ];
+}
+
+function Picks({ slot, size }: { slot: DraftSlot; size: number }) {
+  const picks = picksOf(slot);
+  if (picks.length === 0) return null;
+  return (
+    <View style={styles.picks} pointerEvents="none">
+      {picks.map((key) => {
+        const entry = pitchTraitEntry(key);
+        return entry ? (
+          <Image key={key} source={ART[entry.image]} style={{ width: size, height: size }} contentFit="contain" />
+        ) : null;
+      })}
+    </View>
+  );
+}
 
 // The lifted player's own spot shows faintly; one he can't go to dims.
 function fade(state: CardState) {
@@ -165,7 +188,7 @@ export const CoachCard = memo(function CoachCard({
     : shortClubName({ code: coach.code ?? '', name: coach.name });
   return (
     <View accessibilityLabel={t('headCoachLabel')} style={{ width: size.width, alignItems: 'center' }}>
-      <View style={{ marginBottom: -jerseyTuck(size.jersey), opacity: coach.locked ? 0.75 : 1 }}>
+      <View style={{ marginBottom: -jerseyTuck(size.jersey) }}>
         <CoachJacket jersey={jersey} suit={suit} size={size.jersey} />
       </View>
       <View style={[styles.box, { width: size.width }]}>
@@ -180,7 +203,7 @@ export const CoachCard = memo(function CoachCard({
             {name}
           </AppText>
         </View>
-        <View style={{ height: size.strip, justifyContent: 'center' }}>
+        <View style={[styles.strip, { height: size.strip }]}>
           <Status
             points={coach.round_points}
             credits={coach.credits ?? coach.price ?? coach.purchase_price}
@@ -223,34 +246,25 @@ export function EmptyCard({
 
 const styles = StyleSheet.create({
   box: {
-    backgroundColor: 'rgba(8, 8, 11, 0.85)',
     borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
   },
   name: {
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    // The site's player card: a solid name row over a step darker strip.
+    backgroundColor: '#34343b',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,
   },
+  strip: { backgroundColor: '#202024', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   coachName: { flexDirection: 'row', gap: 3 },
   selected: { borderColor: colors.foreground, borderWidth: 2 },
   target: { borderColor: '#4ade80', borderWidth: 2 },
   hovered: { borderColor: '#4ade80', borderWidth: 3, backgroundColor: 'rgba(74, 222, 128, 0.35)' },
-  captain: {
-    position: 'absolute',
-    top: 0,
-    right: -4,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: colors.vip,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  picks: { position: 'absolute', top: -2, right: -14, gap: 2 },
   empty: {
     borderRadius: radius.sm,
     borderWidth: 1,

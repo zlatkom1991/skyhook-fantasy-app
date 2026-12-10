@@ -11,11 +11,15 @@ import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 're
 
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import type { SlotTarget } from '@/shared/features/lineup/draft';
+import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
 
 type Editor = ReturnType<typeof useLineupEditor>;
 
 /** A mounted view, to measure. */
 export type ViewHandle = ComponentRef<typeof View>;
+
+/** What's being dragged: a player to another spot, or a pick onto a player. */
+export type DragPayload = { kind: 'player'; id: number } | { kind: 'trait'; key: PitchTraitKey };
 
 type Rect = { key: string; target: SlotTarget; x: number; y: number; width: number; height: number };
 
@@ -24,9 +28,10 @@ type Rect = { key: string; target: SlotTarget; x: number; y: number; width: numb
 const LIFT_AFTER_MS = 220;
 
 /**
- * Dragging players between spots: each spot registers its view, they're
- * measured when a card lifts, and the spot under the finger when it's let
- * go is where the player goes. The lifted card follows the finger in a
+ * Dragging players between spots, and picks onto players: each spot
+ * registers its view, they're measured when a card lifts, and the spot
+ * under the finger when it's let go is where the player (or the pick)
+ * goes. The lifted card follows the finger in a
  * layer over the whole editor (`DragLayer`), above the court and the bench.
  */
 export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>) {
@@ -39,6 +44,7 @@ export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>
   const y = useSharedValue(0);
   const origin = useRef({ x: 0, y: 0 });
   const [card, setCard] = useState({ width: 0, height: 0 });
+  const payload = useRef<DragPayload | null>(null);
 
   const register = useCallback(
     (key: string, target: SlotTarget) => (view: ViewHandle | null) => {
@@ -62,7 +68,7 @@ export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>
     y.value = absoluteY - origin.current.y;
   };
 
-  const start = (playerId: number, size: { width: number; height: number }, absoluteX: number, absoluteY: number) => {
+  const start = (lifted: DragPayload, size: { width: number; height: number }, absoluteX: number, absoluteY: number) => {
     // Spots are measured once, as the page can't scroll during a drag.
     rects.current = [];
     views.current.forEach(({ target, view }, key) =>
@@ -73,7 +79,9 @@ export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>
       follow(absoluteX, absoluteY);
     });
     setCard(size);
-    editor.startDrag(playerId);
+    payload.current = lifted;
+    if (lifted.kind === 'player') editor.startDrag(lifted.id);
+    else editor.startTraitDrag(lifted.key);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
   };
 
@@ -88,13 +96,21 @@ export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>
   };
 
   const end = (absoluteX: number, absoluteY: number) => {
-    editor.drop(hit(absoluteX, absoluteY)?.target ?? null);
+    const target = hit(absoluteX, absoluteY)?.target ?? null;
+    if (payload.current?.kind === 'trait') {
+      editor.dropTrait(target ? (editor.occupantOf(target)?.playerId ?? null) : null);
+    } else {
+      editor.drop(target);
+    }
+    payload.current = null;
     hoveredRef.current = null;
     setHovered(null);
   };
 
   const cancel = () => {
     editor.cancelDrag();
+    editor.cancelTraitDrag();
+    payload.current = null;
     hoveredRef.current = null;
     setHovered(null);
   };
@@ -105,19 +121,19 @@ export function useLineupDrag(editor: Editor, root: RefObject<ViewHandle | null>
 export type LineupDrag = ReturnType<typeof useLineupDrag>;
 
 /**
- * A card that lifts after a short press and follows the finger; a quick
- * tap opens its actions instead.
+ * A card (or a pick's icon) that lifts after a short press and follows the
+ * finger; a quick tap opens its actions instead.
  */
 export function Draggable({
   drag,
-  playerId,
+  payload,
   size,
   enabled,
   onTap,
   children,
 }: {
   drag: LineupDrag;
-  playerId: number;
+  payload: DragPayload;
   size: { width: number; height: number };
   enabled: boolean;
   onTap: () => void;
@@ -127,7 +143,7 @@ export function Draggable({
     enabled,
     runOnJS: true,
     activateAfterLongPress: LIFT_AFTER_MS,
-    onActivate: (event) => drag.start(playerId, size, event.absoluteX, event.absoluteY),
+    onActivate: (event) => drag.start(payload, size, event.absoluteX, event.absoluteY),
     onUpdate: (event) => drag.move(event.absoluteX, event.absoluteY),
     onDeactivate: (event) => (event.canceled ? drag.cancel() : drag.end(event.absoluteX, event.absoluteY)),
   });

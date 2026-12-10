@@ -1,20 +1,25 @@
 import { Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
 import { benchCardSize, FormationPicker, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
-import { PlayerCard } from '@/components/lineup/player-card';
+import { BoosterGrid, BoosterSheet } from '@/components/lineup/boosters';
+import { PickArt, TacticSheet, TraitRail, TraitSheet } from '@/components/lineup/picks';
+import { picksOf, PlayerCard } from '@/components/lineup/player-card';
 import { CARD } from '@/features/lineup/court-layout';
 import { AppText, Button } from '@/components/ui';
 import { useGetLineupQuery, useGetRosterQuery, useSaveLineupMutation } from '@/features/lineup/lineupApi';
 import { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import { useGetTeamQuery } from '@/features/teams/teamsApi';
 import type { TeamDetail } from '@/features/teams/types';
-import type { Lineup } from '@/shared/features/lineup/types';
+import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
+import { pitchTraitEntry } from '@/shared/features/lineup/pitch-trait-catalog';
+import { canRemoveTrait } from '@/shared/features/lineup/trait-swap';
+import type { BoostCard, Lineup } from '@/shared/features/lineup/types';
 import type { Coach, RosterPlayer } from '@/shared/features/roster/types';
 import { colors, radius } from '@/lib/theme';
 
@@ -101,7 +106,13 @@ function Editor({
   const tLineup = useTranslations('TeamLineup');
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const editor = useLineupEditor(lineup, roster);
+  // A Classic team buys its own players (a draft team's come from its league).
+  const canBuy = team.format === 'points' || team.format === 'superstar';
+  const editor = useLineupEditor(lineup, roster, canBuy, coach);
+  const [tab, setTab] = useState<'traits' | 'boosters'>('traits');
+  const [openPick, setOpenPick] = useState<PitchTraitKey | null>(null);
+  const [openBooster, setOpenBooster] = useState<BoostCard | null>(null);
+  const [tacticOpen, setTacticOpen] = useState(false);
   const root = useRef<ViewHandle>(null);
   const drag = useLineupDrag(editor, root);
   const [save, saving] = useSaveLineupMutation();
@@ -112,9 +123,9 @@ function Editor({
   // While a game is on the lineup holds. Between game days it opens again
   // for whoever hasn't played (the shared rules keep the rest in place).
   const readOnly = !round || round.status === 'finalized' || live;
-  // A Draft Classic league may play without coaches (an older API says
-  // nothing: a Classic team's game has one).
-  const hasCoach = lineup.rules?.has_coach ?? team.format !== 'draft';
+  // Boosters can't change once the round is under way (picks can, between
+  // game days, for whoever hasn't played).
+  const roundLocked = round?.status === 'locked';
   const focused = editor.focused !== null ? editor.playersById.get(editor.focused) : undefined;
   const focusedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.focused);
   const dragged = editor.dragging !== null ? editor.playersById.get(editor.dragging) : undefined;
@@ -149,8 +160,8 @@ function Editor({
   return (
     <View ref={root} collapsable={false} style={{ flex: 1 }}>
       <ScrollView
-        // The page holds still while a player is dragged.
-        scrollEnabled={editor.dragging === null}
+        // The page holds still while a player or a pick is dragged.
+        scrollEnabled={editor.dragging === null && editor.draggingTrait === null}
         contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
         contentInsetAdjustmentBehavior="automatic"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} />}>
@@ -170,13 +181,43 @@ function Editor({
           ) : null}
         </View>
 
+        <View style={styles.pad}>
+          <View style={styles.tabs}>
+            {(['traits', 'boosters'] as const).map((key) => (
+              <Pressable
+                key={key}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: tab === key }}
+                onPress={() => setTab(key)}
+                style={[styles.tab, tab === key && styles.tabActive]}>
+                <AppText weight="semibold" size={13} tone={tab === key ? 'default' : 'muted'}>
+                  {tLineup(`editor.toolbarTabs.${key}`)}
+                </AppText>
+              </Pressable>
+            ))}
+          </View>
+          {tab === 'traits' ? (
+            <TraitRail
+              editor={editor}
+              drag={drag}
+              coach={coach}
+              width={width - 32}
+              readOnly={readOnly}
+              onOpen={setOpenPick}
+              onOpenTactic={() => setTacticOpen(true)}
+            />
+          ) : (
+            <BoosterGrid editor={editor} lineup={lineup} onOpen={setOpenBooster} />
+          )}
+        </View>
+
         <LineupCourt editor={editor} drag={drag} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
 
         <View style={[styles.pad, { paddingTop: 16 }]}>
           <LineupBench
             editor={editor}
             drag={drag}
-            coach={hasCoach ? { coach: coach ?? null, suit: team.coach_suit } : undefined}
+            coach={editor.hasCoach ? { coach: coach ?? null, suit: team.coach_suit } : undefined}
             jersey={team.jersey} width={width - 32} readOnly={readOnly} />
           {!readOnly ? (
             <AppText tone="muted" size={13}>
@@ -198,19 +239,66 @@ function Editor({
             jersey={team.jersey}
             // As big as where he was picked up from.
             size={draggedSlot.slot === 'bench' || draggedSlot.slot === 'reserve' ? benchCardSize(width - 32) : CARD}
-            captain={draggedSlot.isCaptain}
+            slot={draggedSlot}
             state="idle"
           />
         </DragLayer>
       ) : null}
+      {editor.draggingTrait ? (
+        <DragLayer drag={drag}>
+          <PickArt pick={editor.draggingTrait} />
+        </DragLayer>
+      ) : null}
 
-      {(focused && !readOnly) || editor.dirty || error ? (
+      <TraitSheet editor={editor} pick={openPick} readOnly={readOnly} onClose={() => setOpenPick(null)} />
+      <TacticSheet
+        editor={editor}
+        coach={coach}
+        open={tacticOpen}
+        readOnly={readOnly}
+        onClose={() => setTacticOpen(false)}
+      />
+      <BoosterSheet
+        editor={editor}
+        lineup={lineup}
+        card={openBooster}
+        roundLocked={roundLocked}
+        readOnly={readOnly}
+        onClose={() => setOpenBooster(null)}
+      />
+
+      {(focused && !readOnly) || editor.dirty || error || editor.refusal ? (
         <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
           {focused && focusedSlot && !readOnly ? (
             <>
               <AppText weight="semibold" numberOfLines={1}>
                 {focused.player.name}
               </AppText>
+              {/* His picks, each taken off with a tap (back to the rail). */}
+              {picksOf(focusedSlot).length > 0 ? (
+                <View style={styles.chips}>
+                  {picksOf(focusedSlot).map((key) => {
+                    const removable = canRemoveTrait(key, focused);
+                    return (
+                      <Pressable
+                        key={key}
+                        accessibilityRole="button"
+                        disabled={!removable}
+                        onPress={() => editor.removeTrait(key, focused.player.id)}
+                        style={[styles.chip, !removable && { opacity: 0.5 }]}>
+                        <AppText size={13} weight="semibold">
+                          {tLineup(pitchTraitEntry(key)?.nameKey ?? 'captain')}
+                        </AppText>
+                        {removable ? (
+                          <AppText size={13} tone="muted">
+                            ✕
+                          </AppText>
+                        ) : null}
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : null}
               <View style={styles.actions}>
                 {!focusedSlot.isCaptain && focusedSlot.slot !== 'reserve' ? (
                   <Button
@@ -230,15 +318,36 @@ function Editor({
             </>
           ) : (
             <>
-              {error ? (
+              {error || editor.refusal ? (
                 <AppText size={13} style={{ color: colors.destructive }}>
-                  {error}
+                  {error ?? tLineup(`editor.${editor.refusal}`)}
+                </AppText>
+              ) : null}
+              {/* What Save waits for: the picks still to place, a player holding too many. */}
+              {editor.dirty && editor.overloaded.length > 0 ? (
+                <AppText size={13} style={{ color: colors.destructive }}>
+                  {tLineup('editor.tooManyTraits', { players: editor.overloaded.join(', ') })}
+                </AppText>
+              ) : editor.dirty && (editor.missingTraits.length > 0 || editor.missingTactic) ? (
+                <AppText size={13} tone="muted">
+                  {tLineup('editor.traitsMissing', {
+                    traits: [
+                      ...editor.missingTraits.map((entry) => tLineup(entry.nameKey)),
+                      ...(editor.missingTactic ? [tLineup('coachTactic.title')] : []),
+                    ].join(', '),
+                  })}
                 </AppText>
               ) : null}
               {editor.dirty ? (
                 <View style={styles.actions}>
                   <Button label={t('discard')} variant="secondary" onPress={editor.discard} style={{ flex: 1 }} />
-                  <Button label={tLineup('editor.save')} onPress={onSave} loading={saving.isLoading} style={{ flex: 1 }} />
+                  <Button
+                    label={tLineup('editor.save')}
+                    onPress={onSave}
+                    loading={saving.isLoading}
+                    disabled={!editor.canSave}
+                    style={{ flex: 1 }}
+                  />
                 </View>
               ) : null}
             </>
@@ -317,4 +426,17 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   actions: { flexDirection: 'row', gap: 10 },
+  tabs: { flexDirection: 'row', backgroundColor: colors.row, borderRadius: radius.sm, padding: 3 },
+  tab: { flex: 1, height: 30, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm - 2 },
+  tabActive: { backgroundColor: colors.surface },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.row,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
 });

@@ -214,7 +214,11 @@ function Spot({
   const player = occupant ? editor.playersById.get(occupant.playerId) : undefined;
 
   let state: CardState = 'idle';
-  if (editor.dragging !== null) {
+  if (editor.draggingTrait !== null) {
+    // A pick goes to a player who may take it (or trade his own for it).
+    const fits = occupant !== undefined && editor.traitMove(editor.draggingTrait, occupant.playerId) !== null;
+    state = !fits ? 'dimmed' : drag.hovered === spotKey ? 'hovered' : 'target';
+  } else if (editor.dragging !== null) {
     if (occupant?.playerId === editor.dragging) state = 'lifted';
     else if (!editor.canGo(target)) state = 'dimmed';
     else state = drag.hovered === spotKey ? 'hovered' : 'target';
@@ -230,11 +234,11 @@ function Spot({
       ) : (
         <Draggable
           drag={drag}
-          playerId={player.player.id}
+          payload={{ kind: 'player', id: player.player.id }}
           size={{ width: size.width, height }}
           enabled={!readOnly}
           onTap={() => editor.setFocused(editor.focused === player.player.id ? null : player.player.id)}>
-          <PlayerCard player={player} jersey={jersey} size={size} captain={occupant.isCaptain} state={state} />
+          <PlayerCard player={player} jersey={jersey} size={size} slot={occupant} state={state} />
         </Draggable>
       )}
     </View>

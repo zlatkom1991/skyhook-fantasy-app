@@ -18,6 +18,13 @@ const FILES = [
   'features/lineup/roster-map.ts',
   'features/lineup/budget.ts',
   'features/lineup/coach-tactics.ts',
+  'features/lineup/trait-cards.ts',
+  'features/lineup/trait-card-images.ts',
+  'features/lineup/trait-assignment.ts',
+  'features/lineup/trait-swap.ts',
+  'features/lineup/pitch-trait-catalog.ts',
+  'features/lineup/booster-catalog.ts',
+  'features/lineup/editor-rules.ts',
   'features/players/types.ts',
   'features/players/positions.ts',
   'features/players/credits.ts',
@@ -65,4 +72,33 @@ writeFileSync(
     '\n};\n\nexport const DEFAULT_COURT = \'classic_maple\';\n',
 );
 
-console.log(`Shared: ${FILES.length} files, ${courts.length} courts (${readdirSync(courtDir).length} images).`);
+// The trait and booster art the shared catalogs name by the site's path
+// ('/traits/sniper.png'): copied here, with a map from that path to the
+// bundled image.
+const artPaths = [
+  ...new Set(
+    FILES.flatMap((file) => [
+      ...readFileSync(resolve(web, 'src', file), 'utf8').matchAll(/'(\/(?:traits|boosters)\/[^']+\.(?:png|svg))'/g),
+    ]).map(([, path]) => path),
+  ),
+].sort();
+const artDir = resolve(root, 'assets/art');
+rmSync(artDir, { recursive: true, force: true });
+const art = artPaths.map((path) => {
+  const target = resolve(artDir, path.replace(/^\//, ''));
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(resolve(web, 'public', path.replace(/^\//, '')), target);
+  return `  '${path}': require('@/assets/art${path}'),`;
+});
+writeFileSync(
+  resolve(root, 'src/shared/art.ts'),
+  HEADER +
+    "// The site's path of a trait's or booster's art => the bundled image.\n" +
+    'export const ART: Record<string, number> = {\n' +
+    art.join('\n') +
+    '\n};\n',
+);
+
+console.log(
+  `Shared: ${FILES.length} files, ${courts.length} courts (${readdirSync(courtDir).length} images), ${art.length} trait and booster images.`,
+);

@@ -496,6 +496,7 @@
       "postponedAssignToast": "Meč ovog igrača je odložen, pa mu se kapiten i trait kartice ne mogu dodeliti ovo kolo.",
       "traitIneligibleSlotToast": "Kapiten i trait kartice mogu samo nekom iz tvoje postave.",
       "traitAlreadyHeldToast": "Ovaj igrač već nosi dva trait-a: prvo mu skini jedan.",
+      "captainLockedToast": "Ovaj igrač je već igrao u ovom kolu, pa kapiten ostaje kod njega.",
       "traitsMissing": "Pre snimanja dodeli: {traits}.",
       "tooManyTraits": "Igrač može da nosi najviše dva trait-a (kapitena i karticu, ili dve kartice). Premesti jedan sa: {players}.",
       "undo": "Poništi",
@@ -972,9 +973,13 @@
       "retry": "Pokušaj ponovo",
       "betweenDays": "Pauza između dana kola. Igrači koji još nisu igrali mogu da se menjaju.",
       "over": "Kolo je završeno.",
-      "dragHint": "Drži igrača pa ga prevuci na drugo mesto. Tapni ga da ga postaviš za kapitena.",
+      "dragHint": "Drži igrača pa ga prevuci na drugo mesto. Trait prevuci na igrača ili ga tapni da izabereš ko ga nosi.",
       "unsavedText": "Izmene u postavi nisu sačuvane. Ako sada izađeš, biće izgubljene.",
-      "saveAndLeave": "Sačuvaj i izađi"
+      "saveAndLeave": "Sačuvaj i izađi",
+      "givePick": "Dodeli",
+      "tradePick": "Zameni za {pick}",
+      "removePick": "Skini",
+      "tactic": "Taktika"
     }
   }
 }

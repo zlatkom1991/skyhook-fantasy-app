@@ -37,6 +37,8 @@ export type EuroleagueTeam = {
 // the opponent (and their power rank), and the multipliers applied to
 // the coach's points for a win and a loss.
 export type CoachOutlook = {
+  // Which day of the round the game is on (missing from an older API).
+  day?: number;
   is_home: boolean;
   opponent: {
     id: number;

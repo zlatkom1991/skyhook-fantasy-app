@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b303b"/>
+      <stop offset="1" stop-color="#1b1e25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0" r="0.75">
+      <stop offset="0" stop-color="#f2a27c" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#f2a27c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="4" y="4" width="192" height="192" rx="22" fill="url(#bg)"/>
+  <rect x="4" y="4" width="192" height="192" rx="22" fill="url(#glow)"/>
+  <rect x="5" y="5" width="190" height="190" rx="21" fill="none" stroke="#f2a27c" stroke-opacity="0.7" stroke-width="2"/>
+  <g fill="none" stroke="#f2a27c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M100 38 C104 58 126 70 136 92 C146 116 138 146 116 156 C108 160 92 160 84 156 C62 146 54 118 64 94 C68 84 74 78 78 70 C82 80 86 86 92 88 C90 70 92 54 100 38 Z"/>
+  
+  <circle cx="100" cy="124" r="22"/>
+  <line x1="100" y1="102" x2="100" y2="146"/>
+  <line x1="78" y1="124" x2="122" y2="124"/>
+  <path d="M84.16 108.82 Q95.6 124 84.16 139.18"/>
+  <path d="M115.84 108.82 Q104.4 124 115.84 139.18"/>
+  </g>
+</svg>
