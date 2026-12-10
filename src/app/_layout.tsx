@@ -72,6 +72,16 @@ function Root() {
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
             <Stack.Protected guard={signedIn && !onboarding}>
               <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="team/[id]"
+                options={{
+                  headerShown: true,
+                  headerBackButtonDisplayMode: 'minimal',
+                  headerTintColor: colors.foreground,
+                  headerStyle: { backgroundColor: colors.background },
+                  headerTitleStyle: { fontFamily: 'Geist_600SemiBold' },
+                }}
+              />
             </Stack.Protected>
             <Stack.Protected guard={signedIn && onboarding}>
               <Stack.Screen name="onboarding" />

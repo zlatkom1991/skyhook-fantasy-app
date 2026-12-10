@@ -305,6 +305,637 @@
       }
     }
   },
+  "TeamLineup": {
+    "sections": {
+      "lineup": "Lineup",
+      "locksIn": "Locks in",
+      "budget": "Budget",
+      "transfers": "Transfers",
+      "season": "Season pts",
+      "market": "Market",
+      "schedule": "Schedule",
+      "look": "Look",
+      "nextGame": "Next game in",
+      "status": "Status",
+      "live": "Live",
+      "over": "Round over",
+      "roundPts": "Round pts",
+      "round": "Round",
+      "globalRank": "Global rank"
+    },
+    "notFound": "Team not found",
+    "roundSubtitle": "Round {number}",
+    "noActiveRound": "No active round right now.",
+    "empty": "No lineup set for this round yet.",
+    "formationLabel": "Formation {formation}",
+    "guards": "Guards",
+    "forwards": "Forwards",
+    "centers": "Centers",
+    "sixthManLabel": "6th Man",
+    "benchLabel": "Bench",
+    "captain": "Captain",
+    "priceLabel": "{amount} credits",
+    "pointsLabel": "{points}pts",
+    "positions": {
+      "guard": "Guard",
+      "forward": "Forward",
+      "center": "Center"
+    },
+    "traitCardsSectionTitle": "Trait Cards",
+    "traitCards": {
+      "sharpshooter": "Sniper",
+      "playmaker": "Maestro",
+      "glass_cleaner": "Rebounder",
+      "pickpocket": "Pickpocket",
+      "anchor": "Blocker",
+      "bucket_getter": "Finisher"
+    },
+    "managerInfo": {
+      "title": "Manager",
+      "medals": "{count, plural, one {# medal} other {# medals}}: open the profile",
+      "noMedals": "No medals yet",
+      "streak": "{count, plural, =0 {No challenge streak yet} other {#-round challenge streak}}",
+      "best": "best {count}"
+    },
+    "traitDragHint": "* Drag a trait straight onto a player to give it to him. Cards count in full, on the bench too.",
+    "traitNotPlaced": "Not placed yet",
+    "traitSummaries": {
+      "captain": "His points count double",
+      "extra_captain": "A second captain, ×2",
+      "sharpshooter": "Every three made: 3 pts",
+      "playmaker": "Every assist: 2.5 pts",
+      "glass_cleaner": "Every rebound: 2 pts",
+      "pickpocket": "Every steal: 5 pts",
+      "anchor": "Every block: 5 pts",
+      "bucket_getter": "Every point: +0.5"
+    },
+    "traitDescriptions": {
+      "captain": "Doubles this player's fantasy points for the round (or triples them if Triple Captain is active).",
+      "sharpshooter": "Every three-pointer this player makes this round is worth 3 points.",
+      "playmaker": "Every assist this player makes this round is worth 2.5 points.",
+      "glass_cleaner": "Every rebound this player grabs this round is worth 2 points.",
+      "pickpocket": "Every steal this player makes this round is worth 5 points.",
+      "anchor": "Every block this player makes this round is worth 5 points.",
+      "bucket_getter": "Every point this player scores this round is worth another 0.5.",
+      "extra_captain": "Extra Captain booster: this player also scores ×2 this round, alongside your captain."
+    },
+    "boostCardsSectionTitle": "Season Boosters",
+    "boostCards": {
+      "50": "Boost 50%",
+      "100": "Boost 100%",
+      "bench_boost": "Bench Boost",
+      "triple_captain": "Triple Captain",
+      "extra_captain": "Extra Captain",
+      "shield": "Shield",
+      "unlimited_transfers": "Unlimited Transfers",
+      "mastermind": "Mastermind"
+    },
+    "boostShortNames": {
+      "50": "Boost 50%",
+      "100": "Boost 100%",
+      "bench_boost": "Bench Boost",
+      "triple_captain": "Triple Cpt",
+      "extra_captain": "Extra Cpt",
+      "shield": "Shield",
+      "unlimited_transfers": "∞ Transfers",
+      "mastermind": "Mastermind"
+    },
+    "boostDescriptions": {
+      "50": "Boosts your team's total score this round:",
+      "100": "Boosts your team's total score this round:",
+      "bench_boost": "Your whole bench counts in full this round:",
+      "triple_captain": "Your captain scores triple this round:",
+      "extra_captain": "A second captain this round:",
+      "shield": "Protects your whole roster this round:",
+      "unlimited_transfers": "Make as many transfers as you like this round:",
+      "mastermind": "Your coach's points count double this round:"
+    },
+    "boostDetails": {
+      "50": {
+        "1": "+50% on your whole team's score",
+        "2": "Coach points are not included"
+      },
+      "100": {
+        "1": "+100% on your whole team's score",
+        "2": "Coach points are not included"
+      },
+      "bench_boost": {
+        "1": "Bench players score 100% instead of 50%",
+        "2": "The 6th man already scores in full"
+      },
+      "triple_captain": {
+        "1": "3× points instead of the usual 2×"
+      },
+      "extra_captain": {
+        "1": "Pick another player who also scores 2×",
+        "2": "Independent of your regular captain"
+      },
+      "shield": {
+        "1": "A player who scores less than his price in credits gets his price instead",
+        "2": "Applies to every player automatically"
+      },
+      "unlimited_transfers": {
+        "1": "No transfer limit this round",
+        "2": "Your budget still applies"
+      },
+      "mastermind": {
+        "1": "A +10 win becomes +20",
+        "2": "A −10 loss becomes −20, so losses count double too"
+      }
+    },
+    "activateBooster": "Activate",
+    "deactivateBooster": "Deactivate",
+    "boosterActiveLabel": "Active this round",
+    "boosterAlreadyUsed": "Already used this season",
+    "boostersLockedNotice": "Boosters can't be changed because this round is locked.",
+    "assignedToLabel": "Assigned to {name}",
+    "selectPlayerPlaceholder": "Select a player…",
+    "noEligiblePlayers": "No eligible players right now.",
+    "traitsLockedNotice": "Everyone who could take it has already played this round.",
+    "editor": {
+      "locked": "Locked",
+      "emptySlot": "Empty",
+      "swapTitle": "Swap player",
+      "swapEmpty": "No eligible players to swap with.",
+      "swapAction": "Swap",
+      "formationPickerLabel": "Formation",
+      "formationBlocked": "Can't switch formation: everyone who could fill it has already played this round.",
+      "save": "Save",
+      "saved": "Lineup saved.",
+      "genericError": "Something went wrong. Try again.",
+      "budget": "{amount} credits remaining",
+      "playerActionsTitle": "Manage {name}",
+      "quickRelease": "Remove {name} from your roster",
+      "releaseAction": "Release",
+      "confirmReleaseTitle": "Release this player?",
+      "confirmReleaseBody": "{name} will be removed from your roster and your budget will be refunded.",
+      "cancel": "Cancel",
+      "confirmRelease": "Release",
+      "released": "{name} was released.",
+      "releaseError": "Something went wrong. Try again.",
+      "rosterProgress": "Guards {guards}/{guardsNeeded} · Forwards {forwards}/{forwardsNeeded} · Centers {centers}/{centersNeeded}",
+      "coachSelectedLabel": "Coach: {name}",
+      "coachNotSelected": "No coach selected",
+      "headCoachLabel": "Head Coach",
+      "changeCoach": "Change",
+      "selectCoach": "Select coach",
+      "autoPick": "Auto-pick team",
+      "autoPicking": "Picking...",
+      "clearTeam": "Clear team",
+      "makeCaptain": "Make captain",
+      "removeCaptain": "Remove captain",
+      "assignTraitCard": "Assign trait card",
+      "removeTraitCard": "Remove trait card",
+      "traitCardDialogTitle": "Select a trait card",
+      "boostCardLabel": "No boost card selected",
+      "selectBoostCard": "Select boost card",
+      "changeBoostCard": "Change",
+      "customizeJersey": "Customize jersey and coach suit",
+      "changeCourt": "Change court",
+      "pickPlayedToast": "This player has already played this round. The captaincy and trait cards can only go to someone yet to play.",
+      "postponedAssignToast": "This player's game was postponed, so captain and trait cards can't be assigned to them this round.",
+      "traitIneligibleSlotToast": "Captain and trait cards can only go to a player in your lineup.",
+      "traitAlreadyHeldToast": "This player already holds two traits: take one off him first.",
+      "traitsMissing": "Assign before saving: {traits}.",
+      "tooManyTraits": "A player can hold two traits at most (the captaincy and a card, or two cards). Move one away from: {players}.",
+      "undo": "Undo",
+      "moreActions": "More actions",
+      "resetChanges": "Reset changes",
+      "confirmResetTitle": "Reset changes?",
+      "confirmResetBodySaved": "Every change since the start of the round, or since the last game tipped off, will be undone, including saved transfers, budget and lineup. Unsaved changes are discarded too.",
+      "confirmResetBodyUnsaved": "All your unsaved changes will be discarded.",
+      "confirmReset": "Reset",
+      "resetDone": "Your team was reset.",
+      "removeCoach": "Remove {name} as head coach",
+      "headCoachShort": "HC",
+      "openPlayers": "Players and coaches",
+      "openSchedule": "Schedule",
+      "toolbarTabs": {
+        "traits": "Traits",
+        "boosters": "Boosters"
+      },
+      "pitchSettings": "Team settings",
+      "railPlayers": "Players",
+      "railSchedule": "Schedule",
+      "railSkins": "Skins",
+      "skinsHint": "Team look: jersey, court and skins",
+      "overBudget": "Over budget by {amount}: sell someone or pick someone cheaper to save.",
+      "needsCoach": "Pick a coach to save.",
+      "needsPlayers": "Fill every spot of the roster to save.",
+      "autoFillTitle": "Start with a full team",
+      "autoFillText": "Auto-pick a balanced ten and a coach within the budget, then change anyone you like.",
+      "needsTactic": "Pick your coach's tactic before saving.",
+      "howItWorks": "How it works"
+    },
+    "benchSlotLabel": "Bench {number}",
+    "history": {
+      "pickRound": "Select round",
+      "currentRound": "Round {number} (current)",
+      "pastRound": "Round {number}",
+      "pastRoundWithPoints": "Round {number} · {points} pts",
+      "readOnly": "View only",
+      "noLineup": "You didn't set a lineup for this round.",
+      "didNotPlay": "DNP",
+      "loadError": "Couldn't load this round. Try again.",
+      "split": {
+        "pir": "PIR",
+        "trait": "Trait",
+        "total": "Total",
+        "coach": "Coach",
+        "tactic": "Tactic"
+      },
+      "playingNow": "Playing now",
+      "notInYet": "Not in yet",
+      "summary": {
+        "title": "Round summary",
+        "pointsTile": "Points",
+        "rankTile": "Place",
+        "maxTile": "Of max",
+        "ofTeams": "of {teams}",
+        "ofMax": "of {max}",
+        "global": "Global league",
+        "of": "#{rank} of {teams}",
+        "average": "Round average",
+        "aboveAverage": "{diff} above",
+        "belowAverage": "{diff} below",
+        "onAverage": "On average",
+        "benchLeft": "Left on the bench",
+        "transfers": "Transfers",
+        "noTransfers": "No transfers",
+        "in": "In",
+        "out": "Out",
+        "maxPoints": "Best possible",
+        "maxShare": "{share}% reached",
+        "tactic": "Coach tactic"
+      }
+    },
+    "playerDialog": {
+      "loading": "Loading…",
+      "tabOverview": "Overview",
+      "tabGame": "Game",
+      "game": {
+        "title": "Game",
+        "pickRound": "Pick a round",
+        "roundOption": "R{round} · {venue} {opponent}",
+        "current": "this round",
+        "live": "Live",
+        "final": "Final",
+        "fpt": "{points} FPT",
+        "foulsDrawn": "Fouls drawn",
+        "plusMinus": "+/-",
+        "notPlayedYet": "He hasn't played in this round yet.",
+        "didNotPlay": "He didn't play in this round.",
+        "ahead": "{venue} {opponent} · {when}",
+        "noGames": "No games this season yet.",
+        "minutes": "Minutes played",
+        "points": "Points",
+        "freeThrows": "Free throws",
+        "twoPointers": "2 pointers",
+        "threePointers": "3 pointers",
+        "fieldGoals": "Field goals",
+        "rebounds": "Rebounds",
+        "defensiveRebounds": "Defensive rebounds",
+        "offensiveRebounds": "Offensive rebounds",
+        "assists": "Assists",
+        "turnovers": "Turnovers",
+        "steals": "Steals",
+        "blocks": "Blocks",
+        "personalFouls": "Personal fouls",
+        "pir": "PIR"
+      },
+      "credits": "Credits",
+      "avgFpt": "Avg FPT",
+      "gain": "Gain",
+      "popularity": "Pop",
+      "confirmAssign": "Assign {trait} to {name}?",
+      "confirmRemove": "Remove {trait} from {name}?",
+      "movesFrom": "It will be taken from {name}.",
+      "assign": "Assign",
+      "remove": "Remove",
+      "next5": "Next 5",
+      "home": "VS",
+      "away": "@",
+      "postponed": "PPD",
+      "noUpcoming": "No upcoming games.",
+      "form": "Form",
+      "last5Avg": "Last 5 avg",
+      "last10Avg": "Last 10 avg",
+      "roundShort": "R{round}",
+      "traits": "Traits",
+      "stats": "Stats",
+      "noStats": "No games played yet.",
+      "showAllGames": "Show all ({count})",
+      "showRecent": "Show the last {count}",
+      "yes": "Y",
+      "no": "N",
+      "columns": {
+        "round": "R",
+        "vs": "VS",
+        "cr": "CR",
+        "plus": "PLUS",
+        "fpt": "FPT",
+        "min": "MIN",
+        "st": "ST",
+        "pts": "PTS",
+        "reb": "REB",
+        "ast": "AST",
+        "stl": "STL",
+        "blk": "BLK",
+        "to": "TO",
+        "threePm": "3PM",
+        "fgPct": "FG%",
+        "pir": "PIR"
+      },
+      "traitRecord": {
+        "title": "Trait Record",
+        "mine": "My team",
+        "global": "Global",
+        "times": "Set",
+        "hits": "Hits",
+        "points": "Points",
+        "ledLeague": "Led league",
+        "pickRate": "Popularity",
+        "categoryAvg": "Avg"
+      },
+      "removeFromTeam": "Remove from team",
+      "buyFor": "Buy for {amount} CR",
+      "sellFor": "Sell for {amount} CR"
+    },
+    "cardStatus": {
+      "credits": "CR",
+      "day": "D{day}",
+      "home": "VS {code}",
+      "away": "@ {code}",
+      "noGame": "No game",
+      "points": "PTS"
+    },
+    "benchSection": {
+      "sixthMan": "6th (100% FPT)",
+      "bench": "Bench (50% FPT)",
+      "reserves": "Reserves (0% FPT)"
+    },
+    "coachDialog": {
+      "role": "Head coach",
+      "credits": "Credits",
+      "avgPoints": "Avg pts",
+      "gain": "Gain",
+      "popularity": "Pop",
+      "change": "Change HC",
+      "mastermind": {
+        "title": "Mastermind",
+        "activations": "Played",
+        "rate": "Rate",
+        "extraPoints": "Extra pts",
+        "avgExtra": "Avg extra",
+        "note": "Across all managers this season, this coach was fielded {fielded} times."
+      },
+      "remove": "Remove HC",
+      "select": "Select coach",
+      "selected": "Selected",
+      "nextRound": {
+        "title": "Round {number} · coach index",
+        "home": "vs {opponent} · home",
+        "away": "@ {opponent} · away",
+        "ranks": "Power rank #{rank} · opponent #{opponent}",
+        "win": "Win",
+        "loss": "Loss",
+        "example": "{from} → {to}"
+      }
+    },
+    "market": {
+      "title": "Market",
+      "close": "Close",
+      "players": "Players",
+      "coaches": "Coaches",
+      "schedule": "Schedule"
+    },
+    "schedule": {
+      "rank": "#{rank}",
+      "postponed": "PPD",
+      "previousRound": "Previous round",
+      "nextRound": "Next round",
+      "round": "Round {number}",
+      "noGames": "No games in this round.",
+      "day": "Day {day}"
+    },
+    "boostTaglines": {
+      "50": "Round points ×1.5",
+      "100": "Round points ×2",
+      "bench_boost": "The whole bench scores in full",
+      "triple_captain": "Captain scores ×3 instead of ×2",
+      "extra_captain": "A second captain scores ×2",
+      "shield": "Minimum = player price",
+      "unlimited_transfers": "No transfer limit this round",
+      "mastermind": "Coach points ×2"
+    },
+    "boosterFrame": {
+      "active": "Booster active",
+      "played": "Booster played",
+      "deactivate": "Deactivate"
+    },
+    "boosterSetInRound": "Already set for round {round}",
+    "boosterRoundBadge": "R{round}",
+    "twoCaptainsToast": "The captain and the second captain must be different players.",
+    "extraCaptain": "Second captain",
+    "unsavedChanges": {
+      "title": "Leave without saving?",
+      "description": "Your changes (lineup or transfer plan) haven't been saved. If you leave now, they'll be lost.",
+      "stay": "Stay",
+      "leave": "Leave without saving"
+    },
+    "breadcrumb": "Lineup",
+    "priceOutlook": {
+      "label": "Trend",
+      "short": {
+        "rise_strong": "Rising",
+        "rise": "Edging up",
+        "may_rise": "May rise",
+        "stable": "Stable",
+        "may_fall": "May fall",
+        "fall": "Edging down",
+        "fall_strong": "Falling"
+      },
+      "long": {
+        "rise_strong": "Likely to rise: even an average game will push the price up",
+        "rise": "Likely to rise slightly with an average game",
+        "may_rise": "May rise with another good game",
+        "stable": "Price is stable for now",
+        "may_fall": "May fall after another weak game",
+        "fall": "Likely to fall slightly unless the next game is good",
+        "fall_strong": "Likely to fall: only a strong game will hold the price"
+      },
+      "info": {
+        "title": "Price trend",
+        "open": "Price trend: {outlook}. What it means",
+        "how": "Prices change only after a round is finished. Each game is rated against what the price promises, over 3 to 5 games, and demand counts too. The trend shows where that is heading."
+      }
+    },
+    "priceHistory": {
+      "title": "Price",
+      "empty": "No price history yet.",
+      "round": "R{round}",
+      "aria": "Price from {from} to {to} this season",
+      "reason": {
+        "form": "Form",
+        "demand": "Demand",
+        "absence": "Absence"
+      }
+    },
+    "sellValue": {
+      "title": "Sell value",
+      "bought": "Bought",
+      "now": "Now",
+      "sell": "You get",
+      "rise": "The price is up {rise} since you bought him, and you keep half of the rise ({kept}).",
+      "drop": "The price is down {drop} since you bought him, so you sell at today's price.",
+      "same": "The price hasn't changed since you bought him.",
+      "ruleTitle": "How the sell value works",
+      "ruleRise": "Price went up: you get what you paid plus half of the rise, rounded down to 0.1.",
+      "ruleDrop": "Price went down: you get today's price, so the whole drop is lost.",
+      "ruleWhy": "Buying early is rewarded, but flipping players just for price swings isn't, so your budget can't snowball."
+    },
+    "sellConfirm": {
+      "title": "Sell {name}?",
+      "description": "Your budget gets the sell value back.",
+      "cancel": "Keep",
+      "confirm": "Sell for {amount} CR"
+    },
+    "livePlays": {
+      "title": "My players",
+      "empty": "Nothing from your players yet. Plays come in every couple of minutes.",
+      "clock": "Q{quarter} {clock}",
+      "types": {
+        "2FGM": "2pt made",
+        "2FGA": "2pt missed",
+        "3FGM": "3pt made",
+        "3FGA": "3pt missed",
+        "FTM": "Free throw made",
+        "FTA": "Free throw missed",
+        "O": "Off rebound",
+        "D": "Def rebound",
+        "AS": "Assist",
+        "ST": "Steal",
+        "FV": "Block",
+        "AG": "Shot blocked",
+        "TO": "Turnover",
+        "CM": "Foul",
+        "OF": "Offensive foul",
+        "CMU_DI": "Disruptive foul",
+        "RV": "Foul drawn"
+      },
+      "live": "Live",
+      "columns": {
+        "player": "Player",
+        "play": "Play",
+        "trait": "Trait",
+        "total": "Total"
+      },
+      "collapse": "Hide my players' plays",
+      "expand": "Show my players' plays"
+    },
+    "coachTactic": {
+      "title": "Coach tactic",
+      "intro": "One per round, for {coach}'s game. It pays on top of the coach's points, up to +20, win or lose, once the game is over.",
+      "noCoach": "Pick a head coach first. The tactic plays on his club's game.",
+      "none": "No tactic picked",
+      "pick": "Pick a tactic",
+      "picked": "Picked",
+      "clear": "No tactic",
+      "locked": "{coach}'s game has tipped off: the tactic holds for the round.",
+      "forecast": "Season avg {average} · expected +{expected}",
+      "noForecast": "No games yet to go on.",
+      "live": "{progress} · +{points} if it ends like this",
+      "final": "{progress} · +{points}",
+      "badge": "Tactic: {name}",
+      "names": {
+        "defensive_clinic": "Defensive Clinic",
+        "offensive_rhapsody": "Offensive Rhapsody",
+        "run_and_gun": "Run & Gun",
+        "extra_pass": "Extra Pass",
+        "board_control": "Board Control",
+        "full_court_press": "Full-Court Press"
+      },
+      "rules": {
+        "defensive_clinic": "+2 for every point allowed under 80",
+        "offensive_rhapsody": "+2 for every point scored over 85",
+        "run_and_gun": "+3 for every made three over 9",
+        "extra_pass": "+2 for every assist over 16",
+        "board_control": "+2 for every rebound more than the opponent",
+        "full_court_press": "+3 for every steal over 6"
+      },
+      "progress": {
+        "defensive_clinic": "{value} allowed",
+        "offensive_rhapsody": "{value} scored",
+        "run_and_gun": "{value} threes",
+        "extra_pass": "{value} assists",
+        "board_control": "{value} on the boards",
+        "full_court_press": "{value} steals"
+      },
+      "record": {
+        "title": "Tactic Record",
+        "times": "Played",
+        "points": "Points",
+        "perUse": "Per use",
+        "average": "Season avg",
+        "expected": "Expected",
+        "pickRate": "Popularity",
+        "pick": "Tactic"
+      }
+    },
+    "reserveSlotLabel": "Reserve {number}",
+    "removeFromTrait": "Remove {name}",
+    "moveTraitPlaceholder": "Move to or swap with…",
+    "swapTraitOption": "{name}: swap for {trait}",
+    "clearTraits": "Clear",
+    "clearTraitsLabel": "Take every trait off",
+    "removeTraitFrom": "Take {trait} off {name}",
+    "traitsCleared": "Traits taken off. Lay them out again, then save.",
+    "traitsClearedUndo": "Undo",
+    "statusBar": {
+      "round": "Round {number}",
+      "phase": {
+        "upcoming": "Changes open",
+        "locked": "Round under way",
+        "finalized": "Round over"
+      },
+      "stats": {
+        "roundPoints": "Round pts",
+        "seasonPoints": "Season pts",
+        "budget": "Budget",
+        "transfers": "Transfers"
+      }
+    },
+    "boostersGuide": {
+      "intro": "One-time cards for the season that swing a single round your way.",
+      "points": {
+        "1": "Each booster can be played once a season.",
+        "2": "Only one booster per round.",
+        "3": "Set it until the round's first tip-off; it's spent once the round is over.",
+        "4": "Click a booster to see what it does and to activate it."
+      }
+    },
+    "traitsGuide": {
+      "intro": "Bonus cards that earn a player extra points this round.",
+      "points": {
+        "1": "Drag a card onto a player, or click it and pick who gets it.",
+        "2": "Each card goes to one player, and a player holds at most two.",
+        "3": "Set it until that player's game tips off.",
+        "4": "Click a card to see exactly what it earns."
+      }
+    },
+    "boostersInfoLabel": "About boosters",
+    "traitsInfoLabel": "About trait cards",
+    "builder": {
+      "promoTitle": "Plan this round in the Fantasy Builder",
+      "promoText": "Transfer suggestions, captain and trait picks for your squad, then back here in one click.",
+      "readyTitle": "Your Fantasy Builder plan is ready",
+      "readyText": "{count, plural, =0 {No transfers} one {# transfer} other {# transfers}} · captain {captain} · {traits} trait cards. Apply it, check, then save.",
+      "apply": "Apply plan",
+      "dismiss": "Dismiss the plan",
+      "applied": "Plan applied. Check it and save.",
+      "skipped": "Plan applied, but {count, plural, one {# transfer was} other {# transfers were}} skipped: the player is no longer in your lineup."
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",
@@ -330,6 +961,20 @@
     },
     "signIn": {
       "tagline": "Fantasy EuroLeague"
+    },
+    "team": {
+      "sixthMan": "6th man",
+      "bench": "Bench",
+      "moving": "Moving {name}. Tap where he goes.",
+      "discard": "Discard",
+      "notSaved": "This lineup isn't saved yet. Save it to play it this round.",
+      "locked": "The round is on. The lineup holds until the games are over.",
+      "locksIn": "Locks in {days}d {hours}h",
+      "noRound": "There's no round to play right now.",
+      "error": "Couldn't load the team.",
+      "retry": "Try again",
+      "betweenDays": "Between game days. Players who haven't played yet can still move.",
+      "over": "The round is over."
     }
   }
 }

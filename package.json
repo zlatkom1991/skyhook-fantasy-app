@@ -6,6 +6,7 @@
     "@expo-google-fonts/geist": "^0.4.2",
     "@expo/ui": "~58.1.0",
     "@expo/vector-icons": "^15.0.2",
+    "@johnmorrisdotca/senshu-jerseys": "^0.38.0",
     "@reduxjs/toolkit": "^2.16.0",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
@@ -37,6 +38,8 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -45,7 +48,8 @@
     "ios": "expo start --ios",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "messages": "node scripts/sync-messages.mjs"
+    "messages": "node scripts/sync-messages.mjs",
+    "shared": "node scripts/sync-shared.mjs"
   },
   "private": true
 }

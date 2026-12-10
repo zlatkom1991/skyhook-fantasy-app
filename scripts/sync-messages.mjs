@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const web = resolve(root, process.env.WEB_DIR ?? '../skyhook-fantasy-web', 'messages');
-const SHARED = ['Login', 'Auth', 'Onboarding', 'Profile'];
+const SHARED = ['Login', 'Auth', 'Onboarding', 'Profile', 'TeamLineup'];
 
 for (const locale of ['en', 'sr']) {
   const site = JSON.parse(readFileSync(resolve(web, `${locale}.json`), 'utf8'));

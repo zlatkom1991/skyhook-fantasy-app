@@ -24,6 +24,20 @@
     },
     "signIn": {
       "tagline": "Fantazi Evroliga"
+    },
+    "team": {
+      "sixthMan": "6. igrač",
+      "bench": "Klupa",
+      "moving": "Premeštaš: {name}. Tapni mesto gde ide.",
+      "discard": "Poništi",
+      "notSaved": "Postava još nije sačuvana. Sačuvaj je da bi igrala u ovom kolu.",
+      "locked": "Kolo je u toku. Postava se ne menja dok se utakmice ne završe.",
+      "locksIn": "Zaključava se za {days}d {hours}h",
+      "noRound": "Trenutno nema kola za igranje.",
+      "error": "Tim nije mogao da se učita.",
+      "retry": "Pokušaj ponovo",
+      "betweenDays": "Pauza između dana kola. Igrači koji još nisu igrali mogu da se menjaju.",
+      "over": "Kolo je završeno."
     }
   }
 }

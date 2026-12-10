@@ -305,6 +305,637 @@
       }
     }
   },
+  "TeamLineup": {
+    "sections": {
+      "lineup": "Postava",
+      "locksIn": "Zaključava se za",
+      "budget": "Budžet",
+      "transfers": "Transferi",
+      "season": "Poeni u sezoni",
+      "market": "Market",
+      "schedule": "Raspored",
+      "look": "Izgled",
+      "nextGame": "Sledeća utakmica za",
+      "status": "Status",
+      "live": "Uživo",
+      "over": "Kolo završeno",
+      "roundPts": "Poeni u kolu",
+      "round": "Kolo",
+      "globalRank": "Globalni plasman"
+    },
+    "notFound": "Tim nije pronađen",
+    "roundSubtitle": "Kolo {number}",
+    "noActiveRound": "Trenutno nema aktivnog kola.",
+    "empty": "Lineup za ovo kolo još nije postavljen.",
+    "formationLabel": "Formacija {formation}",
+    "guards": "Bekovi",
+    "forwards": "Krila",
+    "centers": "Centri",
+    "sixthManLabel": "Šesti igrač",
+    "benchLabel": "Klupa",
+    "captain": "Kapiten",
+    "priceLabel": "{amount} kredita",
+    "pointsLabel": "{points}poena",
+    "positions": {
+      "guard": "Bek",
+      "forward": "Krilo",
+      "center": "Centar"
+    },
+    "traitCardsSectionTitle": "Kartice osobina",
+    "traitCards": {
+      "sharpshooter": "Snajper",
+      "playmaker": "Maestro",
+      "glass_cleaner": "Skakač",
+      "pickpocket": "Lopov",
+      "anchor": "Blokator",
+      "bucket_getter": "Finišer"
+    },
+    "managerInfo": {
+      "title": "Menadžer",
+      "medals": "{count, plural, one {# medalja} few {# medalje} other {# medalja}}: otvori profil",
+      "noMedals": "Još nema medalja",
+      "streak": "{count, plural, =0 {Još nema niza izazova} one {Niz izazova: # kolo} few {Niz izazova: # kola} other {Niz izazova: # kola}}",
+      "best": "najbolji {count}"
+    },
+    "traitDragHint": "* Prevuci osobinu direktno na igrača da mu je dodeliš. Kartice donose pun bonus, i na klupi.",
+    "traitNotPlaced": "Još nije postavljena",
+    "traitSummaries": {
+      "captain": "Poeni mu se duplaju",
+      "extra_captain": "Drugi kapiten, ×2",
+      "sharpshooter": "Svaka trojka: 3 poena",
+      "playmaker": "Svaka asistencija: 2.5 poena",
+      "glass_cleaner": "Svaki skok: 2 poena",
+      "pickpocket": "Svaka ukradena: 5 poena",
+      "anchor": "Svaka blokada: 5 poena",
+      "bucket_getter": "Svaki poen: +0.5"
+    },
+    "traitDescriptions": {
+      "captain": "Duplira fantasy poene tog igrača za ovo kolo (ili triplira ako je aktivan Triple Captain).",
+      "sharpshooter": "Svaka trojka koju ovaj igrač pogodi u ovom kolu vredi 3 poena.",
+      "playmaker": "Svaka asistencija ovog igrača u ovom kolu vredi 2,5 poena.",
+      "glass_cleaner": "Svaki skok ovog igrača u ovom kolu vredi 2 poena.",
+      "pickpocket": "Svaka ukradena lopta ovog igrača u ovom kolu vredi 5 poena.",
+      "anchor": "Svaka blokada ovog igrača u ovom kolu vredi 5 poena.",
+      "bucket_getter": "Svaki poen koji ovaj igrač postigne u ovom kolu vredi još 0,5.",
+      "extra_captain": "Extra Captain booster: ovaj igrač u ovom kolu takođe donosi ×2, pored tvog kapitena."
+    },
+    "boostCardsSectionTitle": "Sezonski boosteri",
+    "boostCards": {
+      "50": "Boost 50%",
+      "100": "Boost 100%",
+      "bench_boost": "Bench Boost",
+      "triple_captain": "Trostruki kapiten",
+      "extra_captain": "Dodatni kapiten",
+      "shield": "Shield",
+      "unlimited_transfers": "Neograničeni transferi",
+      "mastermind": "Mastermind"
+    },
+    "boostShortNames": {
+      "50": "Boost 50%",
+      "100": "Boost 100%",
+      "bench_boost": "Bench Boost",
+      "triple_captain": "Kapiten ×3",
+      "extra_captain": "2. kapiten",
+      "shield": "Shield",
+      "unlimited_transfers": "∞ Transferi",
+      "mastermind": "Mastermind"
+    },
+    "boostDescriptions": {
+      "50": "Uvećava ukupan skor tvog tima u ovoj rundi:",
+      "100": "Uvećava ukupan skor tvog tima u ovoj rundi:",
+      "bench_boost": "Cela klupa donosi pun broj poena u ovoj rundi:",
+      "triple_captain": "Tvoj kapiten donosi trostruko u ovoj rundi:",
+      "extra_captain": "Drugi kapiten u ovoj rundi:",
+      "shield": "Štiti ceo tvoj roster u ovoj rundi:",
+      "unlimited_transfers": "Pravi koliko god transfera želiš u ovoj rundi:",
+      "mastermind": "Poeni tvog trenera se računaju duplo u ovoj rundi:"
+    },
+    "boostDetails": {
+      "50": {
+        "1": "+50% na skor celog tima",
+        "2": "Poeni trenera se ne uvećavaju"
+      },
+      "100": {
+        "1": "+100% na skor celog tima",
+        "2": "Poeni trenera se ne uvećavaju"
+      },
+      "bench_boost": {
+        "1": "Igrači sa klupe donose 100% umesto 50%",
+        "2": "Šesti igrač ionako donosi pun broj poena"
+      },
+      "triple_captain": {
+        "1": "3× poena umesto uobičajenog 2×"
+      },
+      "extra_captain": {
+        "1": "Izaberi još jednog igrača koji takođe donosi 2×",
+        "2": "Nezavisno od tvog redovnog kapitena"
+      },
+      "shield": {
+        "1": "Igrač koji donese manje od svoje cene u kreditima dobija svoju cenu",
+        "2": "Važi automatski za svakog igrača"
+      },
+      "unlimited_transfers": {
+        "1": "Nema limita transfera ove runde",
+        "2": "Budžet i dalje važi"
+      },
+      "mastermind": {
+        "1": "Pobeda +10 postaje +20",
+        "2": "Poraz −10 postaje −20, pa se i porazi duplo računaju"
+      }
+    },
+    "activateBooster": "Aktiviraj",
+    "deactivateBooster": "Deaktiviraj",
+    "boosterActiveLabel": "Aktivan ove runde",
+    "boosterAlreadyUsed": "Već iskorišćen ove sezone",
+    "boostersLockedNotice": "Boosteri ne mogu da se menjaju jer je ova runda zaključana.",
+    "assignedToLabel": "Dodeljeno: {name}",
+    "selectPlayerPlaceholder": "Izaberi igrača…",
+    "noEligiblePlayers": "Trenutno nema dostupnih igrača.",
+    "traitsLockedNotice": "Svi koji bi mogli da ga nose već su igrali u ovom kolu.",
+    "editor": {
+      "locked": "Zaključan",
+      "emptySlot": "Prazno",
+      "swapTitle": "Zameni igrača",
+      "swapEmpty": "Nema dostupnih igrača za zamenu.",
+      "swapAction": "Zameni",
+      "formationPickerLabel": "Formacija",
+      "formationBlocked": "Ne možeš promeniti formaciju: svi koji bi mogli da popune mesto već su igrali ovo kolo.",
+      "save": "Sačuvaj",
+      "saved": "Lineup je sačuvan.",
+      "genericError": "Nešto je pošlo po zlu. Pokušaj ponovo.",
+      "budget": "{amount} kredita preostalo",
+      "playerActionsTitle": "Upravljaj: {name}",
+      "quickRelease": "Ukloni igrača {name} iz rostera",
+      "releaseAction": "Otpusti",
+      "confirmReleaseTitle": "Otpusti ovog igrača?",
+      "confirmReleaseBody": "{name} će biti uklonjen iz rostera, a budžet će biti vraćen.",
+      "cancel": "Otkaži",
+      "confirmRelease": "Otpusti",
+      "released": "{name} je otpušten.",
+      "releaseError": "Nešto je pošlo po zlu. Pokušaj ponovo.",
+      "rosterProgress": "Bekovi {guards}/{guardsNeeded} · Krila {forwards}/{forwardsNeeded} · Centri {centers}/{centersNeeded}",
+      "coachSelectedLabel": "Trener: {name}",
+      "coachNotSelected": "Trener nije izabran",
+      "headCoachLabel": "Glavni trener",
+      "changeCoach": "Promeni",
+      "selectCoach": "Izaberi trenera",
+      "autoPick": "Automatski izaberi tim",
+      "autoPicking": "Biram...",
+      "clearTeam": "Obriši tim",
+      "makeCaptain": "Postavi za kapitena",
+      "removeCaptain": "Skini kapitena",
+      "assignTraitCard": "Dodeli trait karticu",
+      "removeTraitCard": "Ukloni trait karticu",
+      "traitCardDialogTitle": "Izaberi trait karticu",
+      "boostCardLabel": "Boost kartica nije izabrana",
+      "selectBoostCard": "Izaberi boost karticu",
+      "changeBoostCard": "Promeni",
+      "customizeJersey": "Prilagodi dres i odelo trenera",
+      "changeCourt": "Promeni teren",
+      "pickPlayedToast": "Ovaj igrač je već igrao u ovom kolu. Kapiten i trait kartice mogu da idu samo nekom ko tek igra.",
+      "postponedAssignToast": "Meč ovog igrača je odložen, pa mu se kapiten i trait kartice ne mogu dodeliti ovo kolo.",
+      "traitIneligibleSlotToast": "Kapiten i trait kartice mogu samo nekom iz tvoje postave.",
+      "traitAlreadyHeldToast": "Ovaj igrač već nosi dva trait-a: prvo mu skini jedan.",
+      "traitsMissing": "Pre snimanja dodeli: {traits}.",
+      "tooManyTraits": "Igrač može da nosi najviše dva trait-a (kapitena i karticu, ili dve kartice). Premesti jedan sa: {players}.",
+      "undo": "Poništi",
+      "moreActions": "Još akcija",
+      "resetChanges": "Resetuj izmene",
+      "confirmResetTitle": "Resetovati izmene?",
+      "confirmResetBodySaved": "Sve izmene od početka runde, ili od početka poslednje utakmice, biće poništene, uključujući sačuvane transfere, budžet i postavu. Nesačuvane izmene se takođe odbacuju.",
+      "confirmResetBodyUnsaved": "Sve nesačuvane izmene biće odbačene.",
+      "confirmReset": "Resetuj",
+      "resetDone": "Tim je vraćen na prethodno stanje.",
+      "removeCoach": "Ukloni {name} kao trenera",
+      "headCoachShort": "TR",
+      "openPlayers": "Igrači i treneri",
+      "openSchedule": "Raspored",
+      "toolbarTabs": {
+        "traits": "Traitovi",
+        "boosters": "Boosteri"
+      },
+      "pitchSettings": "Podešavanja tima",
+      "railPlayers": "Igrači",
+      "railSchedule": "Raspored",
+      "railSkins": "Skinovi",
+      "skinsHint": "Izgled tima: dres, teren i skinovi",
+      "overBudget": "Budžet je prekoračen za {amount}: prodaj nekog ili izaberi jeftinijeg da bi sačuvao.",
+      "needsCoach": "Izaberi trenera da bi sačuvao.",
+      "needsPlayers": "Popuni sva mesta u timu da bi sačuvao.",
+      "autoFillTitle": "Kreni sa punim timom",
+      "autoFillText": "Automatski izaberi izbalansiranih deset i trenera u okviru budžeta, pa promeni koga hoćeš.",
+      "needsTactic": "Izaberi taktiku trenera pre čuvanja.",
+      "howItWorks": "Kako radi"
+    },
+    "benchSlotLabel": "Klupa {number}",
+    "history": {
+      "pickRound": "Izaberi rundu",
+      "currentRound": "Runda {number} (trenutna)",
+      "pastRound": "Runda {number}",
+      "pastRoundWithPoints": "Runda {number} · {points} poena",
+      "readOnly": "Samo pregled",
+      "noLineup": "Nisi postavio postavu za ovu rundu.",
+      "didNotPlay": "Nije igrao",
+      "loadError": "Učitavanje runde nije uspelo. Pokušaj ponovo.",
+      "split": {
+        "pir": "PIR",
+        "trait": "Trait",
+        "total": "Ukupno",
+        "coach": "Trener",
+        "tactic": "Taktika"
+      },
+      "playingNow": "Upravo igra",
+      "notInYet": "Nije ušao",
+      "summary": {
+        "title": "Pregled kola",
+        "pointsTile": "Poeni",
+        "rankTile": "Mesto",
+        "maxTile": "Od maks.",
+        "ofTeams": "od {teams}",
+        "ofMax": "od {max}",
+        "global": "Globalna liga",
+        "of": "#{rank} od {teams}",
+        "average": "Prosek kola",
+        "aboveAverage": "{diff} iznad",
+        "belowAverage": "{diff} ispod",
+        "onAverage": "Na proseku",
+        "benchLeft": "Ostalo na klupi",
+        "transfers": "Transferi",
+        "noTransfers": "Bez transfera",
+        "in": "Ušli",
+        "out": "Izašli",
+        "maxPoints": "Najviše moguće",
+        "maxShare": "ostvareno {share}%",
+        "tactic": "Taktika trenera"
+      }
+    },
+    "playerDialog": {
+      "loading": "Učitavanje…",
+      "tabOverview": "Pregled",
+      "tabGame": "Utakmica",
+      "game": {
+        "title": "Utakmica",
+        "pickRound": "Izaberi kolo",
+        "roundOption": "K{round} · {venue} {opponent}",
+        "current": "ovo kolo",
+        "live": "Uživo",
+        "final": "Kraj",
+        "fpt": "{points} FPT",
+        "foulsDrawn": "Iznuđene greške",
+        "plusMinus": "+/-",
+        "notPlayedYet": "U ovom kolu još nije igrao.",
+        "didNotPlay": "U ovom kolu nije igrao.",
+        "ahead": "{venue} {opponent} · {when}",
+        "noGames": "Ove sezone još nema utakmica.",
+        "minutes": "Odigrano minuta",
+        "points": "Poeni",
+        "freeThrows": "Slobodna bacanja",
+        "twoPointers": "Šut za 2",
+        "threePointers": "Šut za 3",
+        "fieldGoals": "Šut iz igre",
+        "rebounds": "Skokovi",
+        "defensiveRebounds": "Skokovi u odbrani",
+        "offensiveRebounds": "Skokovi u napadu",
+        "assists": "Asistencije",
+        "turnovers": "Izgubljene lopte",
+        "steals": "Ukradene lopte",
+        "blocks": "Blokade",
+        "personalFouls": "Lične greške",
+        "pir": "PIR"
+      },
+      "credits": "Krediti",
+      "avgFpt": "Pros. FPT",
+      "gain": "Promena",
+      "popularity": "Pop.",
+      "confirmAssign": "Dodeliti {trait} igraču {name}?",
+      "confirmRemove": "Skinuti {trait} sa igrača {name}?",
+      "movesFrom": "Biće skinut sa igrača {name}.",
+      "assign": "Dodeli",
+      "remove": "Skini",
+      "next5": "Narednih 5",
+      "home": "VS",
+      "away": "@",
+      "postponed": "Odl.",
+      "noUpcoming": "Nema zakazanih utakmica.",
+      "form": "Forma",
+      "last5Avg": "Posl. 5 pros.",
+      "last10Avg": "Posl. 10 pros.",
+      "roundShort": "K{round}",
+      "traits": "Traitovi",
+      "stats": "Statistika",
+      "noStats": "Još nije odigrao nijednu utakmicu.",
+      "showAllGames": "Prikaži sve ({count})",
+      "showRecent": "Prikaži poslednjih {count}",
+      "yes": "D",
+      "no": "N",
+      "columns": {
+        "round": "K",
+        "vs": "PROT.",
+        "cr": "CENA",
+        "plus": "PROM.",
+        "fpt": "FPT",
+        "min": "MIN",
+        "st": "ST",
+        "pts": "PTS",
+        "reb": "SKO",
+        "ast": "AST",
+        "stl": "UKR",
+        "blk": "BLO",
+        "to": "IZG",
+        "threePm": "3P",
+        "fgPct": "FG%",
+        "pir": "PIR"
+      },
+      "traitRecord": {
+        "title": "Trait učinak",
+        "mine": "Moj tim",
+        "global": "Globalno",
+        "times": "Postavljen",
+        "hits": "Pogodio",
+        "points": "Poena",
+        "ledLeague": "Vodio ligu",
+        "pickRate": "Popularnost",
+        "categoryAvg": "Prosek"
+      },
+      "removeFromTeam": "Ukloni iz tima",
+      "buyFor": "Kupi za {amount} CR",
+      "sellFor": "Prodaj za {amount} CR"
+    },
+    "cardStatus": {
+      "credits": "CR",
+      "day": "D{day}",
+      "home": "VS {code}",
+      "away": "@ {code}",
+      "noGame": "Ne igra",
+      "points": "PTS"
+    },
+    "benchSection": {
+      "sixthMan": "6. igrač (100% FPT)",
+      "bench": "Klupa (50% FPT)",
+      "reserves": "Rezerve (0% FPT)"
+    },
+    "coachDialog": {
+      "role": "Glavni trener",
+      "credits": "Krediti",
+      "avgPoints": "Pros. poena",
+      "gain": "Promena",
+      "popularity": "Pop.",
+      "change": "Promeni HC",
+      "mastermind": {
+        "title": "Mastermind",
+        "activations": "Puta",
+        "rate": "Učestalost",
+        "extraPoints": "Dodatno",
+        "avgExtra": "Pros. dodatno",
+        "note": "Kod svih menadžera ove sezone, ovaj trener je postavljen {fielded} puta."
+      },
+      "remove": "Ukloni HC",
+      "select": "Izaberi trenera",
+      "selected": "Izabran",
+      "nextRound": {
+        "title": "Kolo {number} · koeficijent trenera",
+        "home": "vs {opponent} · domaćin",
+        "away": "@ {opponent} · gost",
+        "ranks": "Power rang #{rank} · protivnik #{opponent}",
+        "win": "Pobeda",
+        "loss": "Poraz",
+        "example": "{from} → {to}"
+      }
+    },
+    "market": {
+      "title": "Market",
+      "close": "Zatvori",
+      "players": "Igrači",
+      "coaches": "Treneri",
+      "schedule": "Raspored"
+    },
+    "schedule": {
+      "rank": "#{rank}",
+      "postponed": "Odl.",
+      "previousRound": "Prethodno kolo",
+      "nextRound": "Sledeće kolo",
+      "round": "Kolo {number}",
+      "noGames": "Nema utakmica u ovom kolu.",
+      "day": "Dan {day}"
+    },
+    "boostTaglines": {
+      "50": "Poeni kola ×1,5",
+      "100": "Poeni kola ×2",
+      "bench_boost": "Cela klupa donosi pune poene",
+      "triple_captain": "Kapiten nosi ×3 umesto ×2",
+      "extra_captain": "Drugi kapiten nosi ×2",
+      "shield": "Minimum = cena igrača",
+      "unlimited_transfers": "Bez limita transfera ovo kolo",
+      "mastermind": "Poeni trenera ×2"
+    },
+    "boosterFrame": {
+      "active": "Booster aktivan",
+      "played": "Booster odigran",
+      "deactivate": "Deaktiviraj"
+    },
+    "boosterSetInRound": "Već postavljen za kolo {round}",
+    "boosterRoundBadge": "K{round}",
+    "twoCaptainsToast": "Kapiten i drugi kapiten moraju biti različiti igrači.",
+    "extraCaptain": "Drugi kapiten",
+    "unsavedChanges": {
+      "title": "Napustiti bez čuvanja?",
+      "description": "Izmene (u postavi ili planu transfera) nisu sačuvane. Ako sada izađeš, biće izgubljene.",
+      "stay": "Ostani",
+      "leave": "Izađi bez čuvanja"
+    },
+    "breadcrumb": "Postava",
+    "priceOutlook": {
+      "label": "Trend",
+      "short": {
+        "rise_strong": "Raste",
+        "rise": "Blago raste",
+        "may_rise": "Može gore",
+        "stable": "Stabilna",
+        "may_fall": "Može dole",
+        "fall": "Blago pada",
+        "fall_strong": "Pada"
+      },
+      "long": {
+        "rise_strong": "Verovatno raste: i prosečna utakmica podiže cenu",
+        "rise": "Verovatno blago raste uz prosečnu utakmicu",
+        "may_rise": "Može da poraste uz još jednu dobru utakmicu",
+        "stable": "Cena je za sada stabilna",
+        "may_fall": "Može da padne posle još jedne slabe utakmice",
+        "fall": "Verovatno blago pada osim ako sledeća utakmica ne bude dobra",
+        "fall_strong": "Verovatno pada: samo jaka utakmica zadržava cenu"
+      },
+      "info": {
+        "title": "Trend cene",
+        "open": "Trend cene: {outlook}. Šta znači",
+        "how": "Cene se menjaju tek kad se kolo završi. Svaka utakmica se meri prema onome što cena obećava, kroz 3 do 5 utakmica, a računa se i potražnja. Trend pokazuje kuda to vodi."
+      }
+    },
+    "priceHistory": {
+      "title": "Cena",
+      "empty": "Još nema istorije cene.",
+      "round": "K{round}",
+      "aria": "Cena od {from} do {to} ove sezone",
+      "reason": {
+        "form": "Forma",
+        "demand": "Potražnja",
+        "absence": "Izostanak"
+      }
+    },
+    "sellValue": {
+      "title": "Prodajna vrednost",
+      "bought": "Kupljen",
+      "now": "Sada",
+      "sell": "Dobijaš",
+      "rise": "Cena je porasla za {rise} od kupovine, a ti zadržavaš pola rasta ({kept}).",
+      "drop": "Cena je pala za {drop} od kupovine, pa prodaješ po današnjoj ceni.",
+      "same": "Cena se nije menjala od kupovine.",
+      "ruleTitle": "Kako se računa prodajna vrednost",
+      "ruleRise": "Cena je porasla: dobijaš koliko si platio plus pola rasta, zaokruženo naniže na 0,1.",
+      "ruleDrop": "Cena je pala: dobijaš današnju cenu, ceo pad je gubitak.",
+      "ruleWhy": "Rana kupovina se isplati, ali preprodaja samo zbog promene cene ne, pa budžet ne može da raste bez kraja."
+    },
+    "sellConfirm": {
+      "title": "Prodati: {name}?",
+      "description": "U budžet ti se vraća prodajna vrednost.",
+      "cancel": "Zadrži",
+      "confirm": "Prodaj za {amount} CR"
+    },
+    "livePlays": {
+      "title": "Moji igrači",
+      "empty": "Za sada ništa od tvojih igrača. Događaji stižu na par minuta.",
+      "clock": "Č{quarter} {clock}",
+      "types": {
+        "2FGM": "Pogođen šut za 2",
+        "2FGA": "Promašen šut za 2",
+        "3FGM": "Pogođena trojka",
+        "3FGA": "Promašena trojka",
+        "FTM": "Pogođeno slobodno",
+        "FTA": "Promašeno slobodno",
+        "O": "Skok u napadu",
+        "D": "Skok u odbrani",
+        "AS": "Asistencija",
+        "ST": "Ukradena lopta",
+        "FV": "Blokada",
+        "AG": "Blokiran šut",
+        "TO": "Izgubljena lopta",
+        "CM": "Lična greška",
+        "OF": "Ofanzivna greška",
+        "CMU_DI": "Namerna greška",
+        "RV": "Iznuđena greška"
+      },
+      "live": "Uživo",
+      "columns": {
+        "player": "Igrač",
+        "play": "Potez",
+        "trait": "Trait",
+        "total": "Ukupno"
+      },
+      "collapse": "Sakrij poteze mojih igrača",
+      "expand": "Prikaži poteze mojih igrača"
+    },
+    "coachTactic": {
+      "title": "Taktika trenera",
+      "intro": "Jedna po kolu, za utakmicu kluba {coach}. Donosi poene uz poene trenera, najviše +20, bez obzira na pobedu, kad se utakmica završi.",
+      "noCoach": "Prvo izaberi trenera. Taktika se igra na utakmici njegovog kluba.",
+      "none": "Taktika nije izabrana",
+      "pick": "Izaberi taktiku",
+      "picked": "Izabrano",
+      "clear": "Bez taktike",
+      "locked": "Utakmica kluba {coach} je počela: taktika ostaje do kraja kola.",
+      "forecast": "Prosek sezone {average} · očekivano +{expected}",
+      "noForecast": "Još nema utakmica za procenu.",
+      "live": "{progress} · +{points} ako se ovako završi",
+      "final": "{progress} · +{points}",
+      "badge": "Taktika: {name}",
+      "names": {
+        "defensive_clinic": "Defensive Clinic",
+        "offensive_rhapsody": "Offensive Rhapsody",
+        "run_and_gun": "Run & Gun",
+        "extra_pass": "Extra Pass",
+        "board_control": "Board Control",
+        "full_court_press": "Full-Court Press"
+      },
+      "rules": {
+        "defensive_clinic": "+2 za svaki primljeni poen ispod 80",
+        "offensive_rhapsody": "+2 za svaki postignuti poen preko 85",
+        "run_and_gun": "+3 za svaku pogođenu trojku preko 9",
+        "extra_pass": "+2 za svaku asistenciju preko 16",
+        "board_control": "+2 za svaki skok više od protivnika",
+        "full_court_press": "+3 za svaku ukradenu loptu preko 6"
+      },
+      "progress": {
+        "defensive_clinic": "{value} primljeno",
+        "offensive_rhapsody": "{value} postignuto",
+        "run_and_gun": "{value} trojki",
+        "extra_pass": "{value} asistencija",
+        "board_control": "{value} u skoku",
+        "full_court_press": "{value} ukradenih lopti"
+      },
+      "record": {
+        "title": "Učinak taktika",
+        "times": "Igrana",
+        "points": "Poena",
+        "perUse": "Po kolu",
+        "average": "Prosek",
+        "expected": "Očekivano",
+        "pickRate": "Popularnost",
+        "pick": "Taktika"
+      }
+    },
+    "reserveSlotLabel": "Rezerva {number}",
+    "removeFromTrait": "Ukloni {name}",
+    "moveTraitPlaceholder": "Prebaci ili zameni sa…",
+    "swapTraitOption": "{name}: zamena za {trait}",
+    "clearTraits": "Očisti",
+    "clearTraitsLabel": "Skini sve traitove",
+    "removeTraitFrom": "Skini {trait} sa {name}",
+    "traitsCleared": "Traitovi skinuti. Rasporedi ih ponovo i sačuvaj.",
+    "traitsClearedUndo": "Vrati",
+    "statusBar": {
+      "round": "Kolo {number}",
+      "phase": {
+        "upcoming": "Izmene otvorene",
+        "locked": "Kolo u toku",
+        "finalized": "Kolo završeno"
+      },
+      "stats": {
+        "roundPoints": "Poeni kola",
+        "seasonPoints": "Poeni sezone",
+        "budget": "Budžet",
+        "transfers": "Transferi"
+      }
+    },
+    "boostersGuide": {
+      "intro": "Jednokratne kartice za celu sezonu koje okreću jedno kolo u tvoju korist.",
+      "points": {
+        "1": "Svaki booster možeš da iskoristiš jednom u sezoni.",
+        "2": "Samo jedan booster po kolu.",
+        "3": "Postavljaš ga do prve utakmice kola; troši se kad se kolo završi.",
+        "4": "Klikni na booster da vidiš šta radi i da ga aktiviraš."
+      }
+    },
+    "traitsGuide": {
+      "intro": "Bonus kartice koje igraču donose dodatne poene u ovom kolu.",
+      "points": {
+        "1": "Prevuci karticu na igrača ili klikni na nju i izaberi kome ide.",
+        "2": "Svaka kartica ide jednom igraču, a igrač može da nosi najviše dve.",
+        "3": "Postavljaš je do početka utakmice tog igrača.",
+        "4": "Klikni na karticu da vidiš šta tačno donosi."
+      }
+    },
+    "boostersInfoLabel": "O boosterima",
+    "traitsInfoLabel": "O trait karticama",
+    "builder": {
+      "promoTitle": "Isplaniraj ovo kolo u Fantasy Builderu",
+      "promoText": "Predlozi transfera, kapitena i traitova za tvoj tim, pa nazad ovde jednim klikom.",
+      "readyTitle": "Tvoj Fantasy Builder plan je spreman",
+      "readyText": "{count, plural, =0 {Bez transfera} one {# transfer} few {# transfera} other {# transfera}} · kapiten {captain} · {traits} trait kartica. Primeni, proveri, pa sačuvaj.",
+      "apply": "Primeni plan",
+      "dismiss": "Odbaci plan",
+      "applied": "Plan primenjen. Proveri i sačuvaj.",
+      "skipped": "Plan primenjen, ali {count, plural, one {# transfer je preskočen} few {# transfera su preskočena} other {# transfera je preskočeno}}: igrač više nije u postavi."
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",
@@ -330,6 +961,20 @@
     },
     "signIn": {
       "tagline": "Fantazi Evroliga"
+    },
+    "team": {
+      "sixthMan": "6. igrač",
+      "bench": "Klupa",
+      "moving": "Premeštaš: {name}. Tapni mesto gde ide.",
+      "discard": "Poništi",
+      "notSaved": "Postava još nije sačuvana. Sačuvaj je da bi igrala u ovom kolu.",
+      "locked": "Kolo je u toku. Postava se ne menja dok se utakmice ne završe.",
+      "locksIn": "Zaključava se za {days}d {hours}h",
+      "noRound": "Trenutno nema kola za igranje.",
+      "error": "Tim nije mogao da se učita.",
+      "retry": "Pokušaj ponovo",
+      "betweenDays": "Pauza između dana kola. Igrači koji još nisu igrali mogu da se menjaju.",
+      "over": "Kolo je završeno."
     }
   }
 }

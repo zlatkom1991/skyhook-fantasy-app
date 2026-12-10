@@ -24,6 +24,20 @@
     },
     "signIn": {
       "tagline": "Fantasy EuroLeague"
+    },
+    "team": {
+      "sixthMan": "6th man",
+      "bench": "Bench",
+      "moving": "Moving {name}. Tap where he goes.",
+      "discard": "Discard",
+      "notSaved": "This lineup isn't saved yet. Save it to play it this round.",
+      "locked": "The round is on. The lineup holds until the games are over.",
+      "locksIn": "Locks in {days}d {hours}h",
+      "noRound": "There's no round to play right now.",
+      "error": "Couldn't load the team.",
+      "retry": "Try again",
+      "betweenDays": "Between game days. Players who haven't played yet can still move.",
+      "over": "The round is over."
     }
   }
 }
