@@ -15,6 +15,14 @@ export const colors = {
   vip: '#f3d77a',
   swish: '#5b74e6',
   rings: '#b8891f',
+  // A game's fantasy points (bad, average, good) and where a price is heading.
+  scoreLow: '#f87171',
+  scoreMid: '#fbbf24',
+  scoreHigh: '#4ade80',
+  trendUp: '#4ade80',
+  trendMayUp: '#facc15',
+  trendMayDown: '#fb923c',
+  trendDown: '#f87171',
   google: '#ffffff',
   discord: '#5865f2',
 } as const;

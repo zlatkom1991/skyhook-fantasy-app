@@ -32,6 +32,8 @@ export type CoachSuit = { suit_color: string | null; tie_color: string | null; p
 export type TeamDetail = FantasyTeam & {
   court: string;
   coach_suit?: CoachSuit;
+  // Classic: this round's transfers so far and its limit (null: none).
+  transfers: { used: number; limit: number | null } | null;
   budget_remaining: number | null;
   season: FantasyTeam['season'] & {
     current_round_id: number | null;

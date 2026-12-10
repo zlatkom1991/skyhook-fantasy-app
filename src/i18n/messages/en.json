@@ -937,6 +937,109 @@
       "skipped": "Plan applied, but {count, plural, one {# transfer was} other {# transfers were}} skipped: the player is no longer in your lineup."
     }
   },
+  "Team": {
+    "buyPlayerDialog": {
+      "title": "Buy Player",
+      "titleForPosition": "Buy a {position}",
+      "budgetLabel": "{amount} credits remaining",
+      "searchPlaceholder": "Search players by name...",
+      "allPositions": "All",
+      "positions": {
+        "guard": "Guard",
+        "forward": "Forward",
+        "center": "Center"
+      },
+      "empty": "No players found.",
+      "priceLabel": "{amount} credits",
+      "buy": "Buy",
+      "locked": "Locked",
+      "owned": "Owned",
+      "positionFull": "Full",
+      "genericError": "Something went wrong. Try again.",
+      "loadingMore": "Loading more players…",
+      "maxPrice": "Max price",
+      "upTo": "Up to {amount} CR",
+      "anyPrice": "Any price",
+      "team": "Team",
+      "allTeams": "All teams",
+      "form": "Last 5",
+      "stats": {
+        "credits": "CR",
+        "avgFpt": "Avg",
+        "popularity": "Pop",
+        "gain": "Gain"
+      },
+      "viewPlayer": "View {name}",
+      "sortBy": "Sort by",
+      "sorts": {
+        "price": "Price: high to low",
+        "price_asc": "Price: low to high",
+        "avg_fpt": "Avg FPT",
+        "form": "Form (last 5)",
+        "popularity": "Popularity",
+        "value": "Value (FPT per credit)"
+      },
+      "overBudget": "Too pricey",
+      "injured": "Injured",
+      "noGame": "No game",
+      "day": "D{day}",
+      "matchupHome": "{club} vs {opponent}",
+      "matchupAway": "{club} @ {opponent}"
+    },
+    "coachPickerDialog": {
+      "title": "Select a coach",
+      "select": "Select",
+      "selected": "Selected",
+      "priceLabel": "{amount} credits",
+      "rank": "#{rank}",
+      "noGame": "No game this round",
+      "form": "Last 5",
+      "matchupHome": "{club} vs {opponent}",
+      "matchupAway": "{club} @ {opponent}",
+      "stats": {
+        "credits": "CR",
+        "avgPoints": "Avg",
+        "popularity": "Pop",
+        "gain": "Gain",
+        "winIndex": "Win ×",
+        "lossIndex": "Loss ×"
+      },
+      "indexHelp": {
+        "title": "How the coach index works",
+        "points": "A coach earns points from their club's result this round:",
+        "tier5": "Win by up to 5: +5 (loss: −5)",
+        "tier10": "Win by 6 to 10: +10 (loss: −10)",
+        "tier20": "Win by more than 10: +20 (loss: −20)",
+        "index": "Those points are then multiplied by this round's index:",
+        "away": "Away win: ×1.25",
+        "home": "Home loss: ×1.25 (it costs more)",
+        "rank": "Each place the opponent ranks above you in the power ranking: +5% on a win; each place below you: +5% on a loss",
+        "range": "The whole index is between ×0.5 and ×2.5",
+        "example": "Example: the last-ranked club winning away at the first by 12 gets about +49 instead of +20."
+      },
+      "viewCoach": "View {name}",
+      "filters": {
+        "maxPrice": "Max price",
+        "upTo": "Up to {amount} CR",
+        "anyPrice": "Any price",
+        "minWin": "Min Win ×",
+        "maxLoss": "Max Loss ×",
+        "any": "Any",
+        "atLeast": "≥ ×{value}",
+        "atMost": "≤ ×{value}",
+        "sortBy": "Sort by",
+        "empty": "No coaches match these filters.",
+        "sorts": {
+          "price": "Price: high to low",
+          "price_asc": "Price: low to high",
+          "avg_points": "Avg points",
+          "popularity": "Popularity",
+          "win": "Win × (highest first)",
+          "loss": "Loss × (lowest first)"
+        }
+      }
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",
@@ -979,7 +1082,15 @@
       "givePick": "Give",
       "tradePick": "Swap for {pick}",
       "removePick": "Take off",
-      "tactic": "Tactic"
+      "tactic": "Tactic",
+      "sellFor": "Sell for {amount}",
+      "budget": "Budget {amount} CR",
+      "transfers": "Transfers {used}/{limit}",
+      "transfersUnlimited": "Transfers {used}/∞",
+      "rosterIncomplete": "Fill every spot (4 guards, 4 forwards, 2 centers) to save.",
+      "overBudget": "You're over budget. Sell someone or pick a cheaper player.",
+      "close": "Close",
+      "buyFor": "Buy for {amount}"
     }
   }
 }

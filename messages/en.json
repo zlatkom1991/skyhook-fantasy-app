@@ -41,7 +41,15 @@
       "givePick": "Give",
       "tradePick": "Swap for {pick}",
       "removePick": "Take off",
-      "tactic": "Tactic"
+      "tactic": "Tactic",
+      "sellFor": "Sell for {amount}",
+      "budget": "Budget {amount} CR",
+      "transfers": "Transfers {used}/{limit}",
+      "transfersUnlimited": "Transfers {used}/∞",
+      "rosterIncomplete": "Fill every spot (4 guards, 4 forwards, 2 centers) to save.",
+      "overBudget": "You're over budget. Sell someone or pick a cheaper player.",
+      "close": "Close",
+      "buyFor": "Buy for {amount}"
     }
   }
 }

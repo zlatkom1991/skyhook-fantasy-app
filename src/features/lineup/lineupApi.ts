@@ -29,6 +29,22 @@ export const lineupApi = api.injectEndpoints({
       },
       invalidatesTags: (_result, _error, { teamId }) => [{ type: 'FantasyTeam', id: teamId }],
     }),
+    // The roster bought (Classic): every player and the coach. Unlimited
+    // Transfers played in the same save lifts this round's limit.
+    saveRoster: builder.mutation<
+      RosterResponse,
+      { teamId: number; player_ids: number[]; coach_euroleague_team_id: number; boost_card_activated?: string | null }
+    >({
+      query: ({ teamId, ...body }) => ({ url: `/teams/${teamId}/roster`, method: 'PUT', body }),
+      transformResponse: (response: { data: RosterPlayer[]; coach: RosterResponse['coach'] }) => ({
+        players: response.data,
+        coach: response.coach,
+      }),
+      invalidatesTags: (_result, _error, { teamId }) => [
+        { type: 'RosterPlayer', id: teamId },
+        { type: 'FantasyTeam', id: teamId },
+      ],
+    }),
     // With a round: who has played (locked), his points, price and game.
     getRoster: builder.query<RosterResponse, LineupKey>({
       query: ({ teamId, roundId }) => ({ url: `/teams/${teamId}/roster`, params: { round_id: roundId } }),
@@ -41,4 +57,4 @@ export const lineupApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetLineupQuery, useSaveLineupMutation, useGetRosterQuery } = lineupApi;
+export const { useGetLineupQuery, useSaveLineupMutation, useGetRosterQuery, useSaveRosterMutation } = lineupApi;

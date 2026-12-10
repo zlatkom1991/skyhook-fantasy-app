@@ -7,19 +7,27 @@ import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
 import { benchCardSize, FormationPicker, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
-import { BoosterGrid, BoosterSheet } from '@/components/lineup/boosters';
+import { ActiveBooster, BoosterGrid, BoosterSheet } from '@/components/lineup/boosters';
 import { PickArt, TacticSheet, TraitRail, TraitSheet } from '@/components/lineup/picks';
-import { picksOf, PlayerCard } from '@/components/lineup/player-card';
+import { PlayerCard } from '@/components/lineup/player-card';
+import { CoachSheet } from '@/components/player/coach-sheet';
+import { PlayerSheet, sheetPlayerOf } from '@/components/player/player-sheet';
 import { CARD } from '@/features/lineup/court-layout';
 import { AppText, Button } from '@/components/ui';
-import { useGetLineupQuery, useGetRosterQuery, useSaveLineupMutation } from '@/features/lineup/lineupApi';
+import { MarketSheet } from '@/components/lineup/market';
+import {
+  useGetLineupQuery,
+  useGetRosterQuery,
+  useSaveLineupMutation,
+  useSaveRosterMutation,
+} from '@/features/lineup/lineupApi';
 import { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import { useGetTeamQuery } from '@/features/teams/teamsApi';
 import type { TeamDetail } from '@/features/teams/types';
 import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
-import { pitchTraitEntry } from '@/shared/features/lineup/pitch-trait-catalog';
-import { canRemoveTrait } from '@/shared/features/lineup/trait-swap';
 import type { BoostCard, Lineup } from '@/shared/features/lineup/types';
+import type { SlotTarget } from '@/shared/features/lineup/draft';
+import { formatCredits } from '@/shared/features/players/credits';
 import type { Coach, RosterPlayer } from '@/shared/features/roster/types';
 import { colors, radius } from '@/lib/theme';
 
@@ -108,14 +116,25 @@ function Editor({
   const insets = useSafeAreaInsets();
   // A Classic team buys its own players (a draft team's come from its league).
   const canBuy = team.format === 'points' || team.format === 'superstar';
-  const editor = useLineupEditor(lineup, roster, canBuy, coach);
+  const editor = useLineupEditor({
+    lineup,
+    roster,
+    canBuy,
+    coach,
+    // Superstar has no budget.
+    budgetRemaining: team.format === 'superstar' ? null : team.budget_remaining,
+    transfers: team.transfers,
+  });
+  const [buyInto, setBuyInto] = useState<SlotTarget | null>(null);
   const [tab, setTab] = useState<'traits' | 'boosters'>('traits');
   const [openPick, setOpenPick] = useState<PitchTraitKey | null>(null);
   const [openBooster, setOpenBooster] = useState<BoostCard | null>(null);
   const [tacticOpen, setTacticOpen] = useState(false);
+  const [coachOpen, setCoachOpen] = useState(false);
   const root = useRef<ViewHandle>(null);
   const drag = useLineupDrag(editor, root);
   const [save, saving] = useSaveLineupMutation();
+  const [saveRoster, savingRoster] = useSaveRosterMutation();
   const [error, setError] = useState<string | null>(null);
 
   const round = team.season.current_round;
@@ -127,13 +146,25 @@ function Editor({
   // game days, for whoever hasn't played).
   const roundLocked = round?.status === 'locked';
   const focused = editor.focused !== null ? editor.playersById.get(editor.focused) : undefined;
-  const focusedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.focused);
   const dragged = editor.dragging !== null ? editor.playersById.get(editor.dragging) : undefined;
   const draggedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.dragging);
 
   /** Saves the lineup; whether it went through. */
   const onSave = async () => {
     setError(null);
+    // A player sold or bought: the roster goes first, then the lineup on it.
+    if (editor.rosterChanged && editor.coachId !== null) {
+      const saved = await saveRoster({
+        teamId: team.id,
+        player_ids: editor.draft.slots.map((slot) => slot.playerId),
+        coach_euroleague_team_id: editor.coachId,
+        boost_card_activated: editor.draft.boostCardActivated,
+      });
+      if ('error' in saved) {
+        setError(apiMessage(saved.error) ?? tLineup('editor.genericError'));
+        return false;
+      }
+    }
     const result = await save({ teamId: team.id, roundId: lineup.round_id, body: editor.payload() });
     if ('error' in result) {
       setError(apiMessage(result.error) ?? tLineup('editor.genericError'));
@@ -170,6 +201,7 @@ function Editor({
             {round ? tLineup('roundSubtitle', { number: round.round_number }) : ''}
           </AppText>
           {round ? <LockLine round={round} live={live} /> : null}
+          {canBuy ? <MarketStatus editor={editor} /> : null}
         </View>
 
         <View style={styles.pad}>
@@ -200,7 +232,7 @@ function Editor({
             <TraitRail
               editor={editor}
               drag={drag}
-              coach={coach}
+              coach={editor.coach}
               width={width - 32}
               readOnly={readOnly}
               onOpen={setOpenPick}
@@ -211,13 +243,22 @@ function Editor({
           )}
         </View>
 
-        <LineupCourt editor={editor} drag={drag} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
+        <View style={[styles.pad, { paddingBottom: editor.draft.boostCardActivated ? 8 : 0 }]}>
+          <ActiveBooster editor={editor} canChange={!readOnly && !roundLocked} />
+        </View>
+
+        <LineupCourt editor={editor} drag={drag} onBuy={canBuy ? setBuyInto : undefined} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
 
         <View style={[styles.pad, { paddingTop: 16 }]}>
           <LineupBench
             editor={editor}
             drag={drag}
-            coach={editor.hasCoach ? { coach: coach ?? null, suit: team.coach_suit } : undefined}
+            onBuy={canBuy ? setBuyInto : undefined}
+            coach={
+              editor.hasCoach
+                ? { coach: editor.coach ?? null, suit: team.coach_suit, onPress: () => setCoachOpen(true) }
+                : undefined
+            }
             jersey={team.jersey} width={width - 32} readOnly={readOnly} />
           {!readOnly ? (
             <AppText tone="muted" size={13}>
@@ -250,10 +291,32 @@ function Editor({
         </DragLayer>
       ) : null}
 
+      <MarketSheet
+        editor={editor}
+        target={buyInto}
+        teamId={team.id}
+        seasonId={team.season.id}
+        roundId={lineup.round_id}
+        jersey={team.jersey}
+        onClose={() => setBuyInto(null)}
+      />
       <TraitSheet editor={editor} pick={openPick} readOnly={readOnly} onClose={() => setOpenPick(null)} />
+      <CoachSheet
+        open={coachOpen}
+        editor={editor}
+        teamId={team.id}
+        seasonId={team.season.id}
+        roundId={lineup.round_id}
+        jersey={team.jersey}
+        suit={team.coach_suit}
+        readOnly={readOnly}
+        // After the coach's sheet is gone: iOS won't show one sheet while another leaves.
+        onOpenTactic={() => setTimeout(() => setTacticOpen(true), 400)}
+        onClose={() => setCoachOpen(false)}
+      />
       <TacticSheet
         editor={editor}
-        coach={coach}
+        coach={editor.coach}
         open={tacticOpen}
         readOnly={readOnly}
         onClose={() => setTacticOpen(false)}
@@ -267,92 +330,94 @@ function Editor({
         onClose={() => setOpenBooster(null)}
       />
 
-      {(focused && !readOnly) || editor.dirty || error || editor.refusal ? (
+      {/* A tap on a player: the site's player dialog, his actions and picks. */}
+      <PlayerSheet
+        player={focused ? sheetPlayerOf(focused) : null}
+        teamId={team.id}
+        jersey={team.jersey}
+        editor={readOnly ? undefined : editor}
+        actions={
+          focused && canBuy && !readOnly && !focused.locked
+            ? [
+                {
+                  label: t('sellFor', {
+                    amount: formatCredits(focused.sell_price ?? focused.purchase_price ?? focused.credits ?? 0),
+                  }),
+                  variant: 'danger',
+                  onPress: () => editor.release(focused.player.id),
+                },
+              ]
+            : []
+        }
+        onClose={() => editor.setFocused(null)}
+      />
+
+      {editor.dirty || error || editor.refusal ? (
         <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
-          {focused && focusedSlot && !readOnly ? (
-            <>
-              <AppText weight="semibold" numberOfLines={1}>
-                {focused.player.name}
-              </AppText>
-              {/* His picks, each taken off with a tap (back to the rail). */}
-              {picksOf(focusedSlot).length > 0 ? (
-                <View style={styles.chips}>
-                  {picksOf(focusedSlot).map((key) => {
-                    const removable = canRemoveTrait(key, focused);
-                    return (
-                      <Pressable
-                        key={key}
-                        accessibilityRole="button"
-                        disabled={!removable}
-                        onPress={() => editor.removeTrait(key, focused.player.id)}
-                        style={[styles.chip, !removable && { opacity: 0.5 }]}>
-                        <AppText size={13} weight="semibold">
-                          {tLineup(pitchTraitEntry(key)?.nameKey ?? 'captain')}
-                        </AppText>
-                        {removable ? (
-                          <AppText size={13} tone="muted">
-                            ✕
-                          </AppText>
-                        ) : null}
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              ) : null}
-              <View style={styles.actions}>
-                {!focusedSlot.isCaptain && focusedSlot.slot !== 'reserve' ? (
-                  <Button
-                    label={tLineup('editor.makeCaptain')}
-                    variant="secondary"
-                    onPress={() => editor.makeCaptain(focused.player.id)}
-                    style={{ flex: 1 }}
-                  />
-                ) : null}
-                <Button
-                  label={tLineup('editor.cancel')}
-                  variant="secondary"
-                  onPress={() => editor.setFocused(null)}
-                  style={{ flex: 1 }}
-                />
-              </View>
-            </>
-          ) : (
-            <>
               {error || editor.refusal ? (
-                <AppText size={13} style={{ color: colors.destructive }}>
-                  {error ?? tLineup(`editor.${editor.refusal}`)}
-                </AppText>
-              ) : null}
-              {/* What Save waits for: the picks still to place, a player holding too many. */}
-              {editor.dirty && editor.overloaded.length > 0 ? (
-                <AppText size={13} style={{ color: colors.destructive }}>
-                  {tLineup('editor.tooManyTraits', { players: editor.overloaded.join(', ') })}
-                </AppText>
-              ) : editor.dirty && (editor.missingTraits.length > 0 || editor.missingTactic) ? (
-                <AppText size={13} tone="muted">
-                  {tLineup('editor.traitsMissing', {
-                    traits: [
-                      ...editor.missingTraits.map((entry) => tLineup(entry.nameKey)),
-                      ...(editor.missingTactic ? [tLineup('coachTactic.title')] : []),
-                    ].join(', '),
-                  })}
-                </AppText>
-              ) : null}
-              {editor.dirty ? (
-                <View style={styles.actions}>
-                  <Button label={t('discard')} variant="secondary" onPress={editor.discard} style={{ flex: 1 }} />
-                  <Button
-                    label={tLineup('editor.save')}
-                    onPress={onSave}
-                    loading={saving.isLoading}
-                    disabled={!editor.canSave}
-                    style={{ flex: 1 }}
-                  />
-                </View>
-              ) : null}
-            </>
-          )}
+            <AppText size={13} style={{ color: colors.destructive }}>
+              {error ?? tLineup(`editor.${editor.refusal}`)}
+            </AppText>
+          ) : null}
+          {/* What Save waits for: a full roster in budget, the picks placed, no one holding too many. */}
+          {editor.dirty && !editor.rosterComplete ? (
+            <AppText size={13} tone="muted">
+              {t('rosterIncomplete')}
+            </AppText>
+          ) : editor.dirty && editor.overBudget ? (
+            <AppText size={13} style={{ color: colors.destructive }}>
+              {t('overBudget')}
+            </AppText>
+          ) : editor.dirty && editor.overloaded.length > 0 ? (
+            <AppText size={13} style={{ color: colors.destructive }}>
+              {tLineup('editor.tooManyTraits', { players: editor.overloaded.join(', ') })}
+            </AppText>
+          ) : editor.dirty && (editor.missingTraits.length > 0 || editor.missingTactic) ? (
+            <AppText size={13} tone="muted">
+              {tLineup('editor.traitsMissing', {
+                traits: [
+                  ...editor.missingTraits.map((entry) => tLineup(entry.nameKey)),
+                  ...(editor.missingTactic ? [tLineup('coachTactic.title')] : []),
+                ].join(', '),
+              })}
+            </AppText>
+          ) : null}
+          {editor.dirty ? (
+            <View style={styles.actions}>
+              <Button label={t('discard')} variant="secondary" onPress={editor.discard} style={{ flex: 1 }} />
+              <Button
+                label={tLineup('editor.save')}
+                onPress={onSave}
+                loading={saving.isLoading || savingRoster.isLoading}
+                disabled={!editor.canSave}
+                style={{ flex: 1 }}
+              />
+            </View>
+          ) : null}
         </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** A Classic team's budget left (as if saved now) and this round's transfers. */
+function MarketStatus({ editor }: { editor: ReturnType<typeof useLineupEditor> }) {
+  const t = useTranslations('App.team');
+  const transfers = editor.transfers;
+  const over = transfers !== null && transfers.limit !== null && transfers.used > transfers.limit;
+  return (
+    <View style={styles.status}>
+      {Number.isFinite(editor.budget) ? (
+        <AppText size={13} weight="semibold" style={editor.overBudget ? { color: colors.destructive } : undefined}>
+          {t('budget', { amount: formatCredits(editor.budget) })}
+        </AppText>
+      ) : null}
+      {transfers ? (
+        <AppText size={13} tone={over ? 'default' : 'muted'} style={over ? { color: colors.destructive } : undefined}>
+          {transfers.limit === null
+            ? t('transfersUnlimited', { used: transfers.used })
+            : t('transfers', { used: transfers.used, limit: transfers.limit })}
+        </AppText>
       ) : null}
     </View>
   );
@@ -426,17 +491,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   actions: { flexDirection: 'row', gap: 10 },
+  status: { flexDirection: 'row', gap: 14, marginTop: 4 },
   tabs: { flexDirection: 'row', backgroundColor: colors.row, borderRadius: radius.sm, padding: 3 },
   tab: { flex: 1, height: 30, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm - 2 },
   tabActive: { backgroundColor: colors.surface },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: colors.row,
-    borderRadius: 999,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-  },
 });

@@ -41,7 +41,15 @@
       "givePick": "Dodeli",
       "tradePick": "Zameni za {pick}",
       "removePick": "Skini",
-      "tactic": "Taktika"
+      "tactic": "Taktika",
+      "sellFor": "Prodaj za {amount}",
+      "budget": "Budžet {amount} CR",
+      "transfers": "Transferi {used}/{limit}",
+      "transfersUnlimited": "Transferi {used}/∞",
+      "rosterIncomplete": "Popuni sva mesta (4 beka, 4 krila, 2 centra) da bi sačuvao.",
+      "overBudget": "Prešao si budžet. Prodaj nekog ili izaberi jeftinijeg igrača.",
+      "close": "Zatvori",
+      "buyFor": "Kupi za {amount}"
     }
   }
 }

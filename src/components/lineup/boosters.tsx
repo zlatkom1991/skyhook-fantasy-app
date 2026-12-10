@@ -6,7 +6,7 @@ import { Header, Sheet } from '@/components/lineup/picks';
 import { AppText, Button } from '@/components/ui';
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import { ART } from '@/shared/art';
-import { boostersFor, type BoosterEntry } from '@/shared/features/lineup/booster-catalog';
+import { boosterEntry, boostersFor, type BoosterEntry } from '@/shared/features/lineup/booster-catalog';
 import type { BoostCard, Lineup } from '@/shared/features/lineup/types';
 import { colors, radius } from '@/lib/theme';
 
@@ -128,6 +128,44 @@ export function BoosterSheet({
   );
 }
 
+/**
+ * The booster on this round, as the site's frame above the court: its
+ * art, "Booster active", its name and what it does, edged in its color,
+ * and (while it can still change) a button to take it off.
+ */
+export function ActiveBooster({ editor, canChange }: { editor: Editor; canChange: boolean }) {
+  const t = useTranslations('TeamLineup');
+  const card = editor.draft.boostCardActivated;
+  const entry = card ? boosterEntry(card) : undefined;
+  if (!entry) return null;
+  return (
+    <View
+      accessibilityRole="summary"
+      style={[styles.active, { borderColor: entry.color, shadowColor: entry.color }]}>
+      <Image source={ART[entry.image]} style={{ width: 44, height: 44 }} contentFit="contain" />
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <AppText weight="semibold" size={9} style={{ color: entry.color, textTransform: 'uppercase', letterSpacing: 2 }}>
+          {t('boosterFrame.active')}
+        </AppText>
+        <AppText weight="bold" size={15} numberOfLines={1} style={{ textTransform: 'uppercase' }}>
+          {t(entry.nameKey)}
+        </AppText>
+        <AppText tone="muted" size={11} numberOfLines={1}>
+          {t(entry.taglineKey)}
+        </AppText>
+      </View>
+      {canChange ? (
+        <Button
+          label={t('boosterFrame.deactivate')}
+          variant="secondary"
+          onPress={() => editor.setBooster(null)}
+          style={{ minHeight: 34, paddingHorizontal: 12 }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 // As the site's rail: the team's boosters (no Mastermind without a coach),
 // one its league leaves out hidden, the spent ones last.
 function playable(editor: Editor, lineup: Lineup): BoosterEntry[] {
@@ -160,6 +198,19 @@ const styles = StyleSheet.create({
   },
   tileActive: { borderColor: ACTIVE, backgroundColor: 'rgba(74, 222, 128, 0.12)' },
   tileImage: { width: 52, height: 52 },
+  active: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderRadius: radius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 0 },
+  },
   badge: {
     position: 'absolute',
     top: 2,

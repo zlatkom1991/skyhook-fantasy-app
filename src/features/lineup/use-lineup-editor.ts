@@ -7,7 +7,10 @@ import {
   currentZoneFor,
   lockedPlayerIds,
   moveOrSwapPlayer,
+  placePlayerInSlot,
+  removePlayerFromDraft,
   rosterById,
+  rosterPlayerIds,
   setBoostCard,
   setCaptain,
   setCoachTactic,
@@ -16,7 +19,11 @@ import {
   type LineupDraft,
   type SlotTarget,
 } from '@/shared/features/lineup/draft';
+import { editorBudget } from '@/shared/features/lineup/budget';
 import { editorRules } from '@/shared/features/lineup/editor-rules';
+import { canRosterPositions, isRosterComplete } from '@/shared/features/lineup/roster-composition';
+import { liveTransfers } from '@/shared/features/lineup/transfers';
+import type { AvailablePlayer, PlayerPosition } from '@/shared/features/players/types';
 import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
 import {
   allTraitsAssigned,
@@ -47,9 +54,36 @@ export type TraitRefusal =
  * (shared/features/lineup): positions, the bench, two picks a player, and
  * who has already played this round.
  */
-export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[], canBuy: boolean, coach: Coach | undefined) {
+/** A player bought in the editor, not saved yet. */
+export type StagedPlayer = AvailablePlayer & { price: number };
+
+export function useLineupEditor({
+  lineup,
+  roster,
+  canBuy,
+  coach: savedCoach,
+  budgetRemaining,
+  transfers,
+}: {
+  lineup: Lineup;
+  roster: RosterPlayer[];
+  // A Classic team buys and sells its own players.
+  canBuy: boolean;
+  // The coach as saved (null: none yet).
+  coach: Coach | undefined;
+  // What's left to spend (null: no budget, as Superstar).
+  budgetRemaining: number | null;
+  // This round's transfers so far and the limit (null: none counted).
+  transfers: { used: number; limit: number | null } | null;
+}) {
   const initial = useMemo(() => buildInitialDraft(lineup, roster), [lineup, roster]);
-  const [edited, setEdited] = useState<{ from: LineupDraft; draft: LineupDraft } | null>(null);
+  const [edited, setEdited] = useState<{
+    from: LineupDraft;
+    draft: LineupDraft;
+    staged: Map<number, StagedPlayer>;
+    // Another coach picked (null: none), not saved yet.
+    coach?: Coach;
+  } | null>(null);
   // The player being dragged, and the one whose actions are open.
   const [dragging, setDragging] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
@@ -59,15 +93,31 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[], canBuy: 
   const [refusal, setRefusal] = useState<TraitRefusal | null>(null);
 
   // A new lineup from the API (saved, refetched) starts the editor over.
-  const draft = edited?.from === initial ? edited.draft : initial;
-  const update = useCallback((next: LineupDraft) => setEdited({ from: initial, draft: next }), [initial]);
+  const current = edited?.from === initial ? edited : null;
+  const draft = current?.draft ?? initial;
+  const staged = useMemo(() => current?.staged ?? new Map<number, StagedPlayer>(), [current]);
+  const pickedCoach = current?.coach;
+  // The coach as he stands in the editor: the one picked, else the saved one.
+  const coach = pickedCoach !== undefined ? pickedCoach : savedCoach;
+  const update = useCallback(
+    (next: LineupDraft, nextStaged?: Map<number, StagedPlayer>, nextCoach?: Coach) =>
+      setEdited({
+        from: initial,
+        draft: next,
+        staged: nextStaged ?? staged,
+        coach: nextCoach !== undefined ? nextCoach : pickedCoach,
+      }),
+    [initial, staged, pickedCoach],
+  );
 
-  const playersById = useMemo(() => rosterById(roster, lineup), [roster, lineup]);
+  // The saved roster and the players bought since, as the cards show them.
+  const players = useMemo(() => [...roster, ...[...staged.values()].map(stagedToRosterPlayer)], [roster, staged]);
+  const playersById = useMemo(() => rosterById(players, lineup), [players, lineup]);
   const locked = useMemo(() => lockedPlayerIds(roster), [roster]);
 
   const dirty = useMemo(
-    () => JSON.stringify(toSaveLineupPayload(draft)) !== JSON.stringify(toSaveLineupPayload(initial)),
-    [draft, initial],
+    () => pickedCoach !== undefined || JSON.stringify(toSaveLineupPayload(draft)) !== JSON.stringify(toSaveLineupPayload(initial)),
+    [draft, initial, pickedCoach],
   );
 
   const occupantOf = useCallback(
@@ -217,6 +267,83 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[], canBuy: 
   /** The coach's tactic for his club's game (or none, with null). */
   const setTactic = useCallback((tactic: CoachTactic | null) => update(setCoachTactic(draft, tactic)), [draft, update]);
 
+  /** Sells a player: his spot stays empty for another (his picks go back to the rail). */
+  const release = useCallback(
+    (playerId: number) => {
+      const nextStaged = new Map(staged);
+      nextStaged.delete(playerId);
+      update(removePlayerFromDraft(draft, playerId), nextStaged);
+      setFocused(null);
+    },
+    [draft, staged, update],
+  );
+
+  /** Buys `player` into the empty `target`. */
+  const buy = useCallback(
+    (player: AvailablePlayer, target: SlotTarget) => {
+      const nextStaged = new Map(staged);
+      nextStaged.set(player.id, { ...player, price: player.price ?? 0 });
+      update(placePlayerInSlot(draft, player.id, target), nextStaged);
+    },
+    [draft, staged, update],
+  );
+
+  /** Whether a player of these positions still fits the roster's 4 guards, 4 forwards and 2 centers. */
+  const canRoster = useCallback(
+    (positions: PlayerPosition[]) => canRosterPositions(draft, playersById, positions),
+    [draft, playersById],
+  );
+
+  const coachChanged = (coach?.id ?? null) !== (savedCoach?.id ?? null);
+  // The budget as if saved now: the sold back at their sell value, the bought charged.
+  const budget = useMemo(
+    () =>
+      budgetRemaining === null
+        ? Infinity
+        : editorBudget({
+            roster,
+            draft,
+            stagedPrices: new Map([...staged.values()].map((player) => [player.id, player.price])),
+            budgetRemaining,
+            savedCoach: coachChanged ? (savedCoach ?? null) : null,
+            newCoachPrice: coachChanged ? (coach?.credits ?? coach?.price ?? 0) : 0,
+          }),
+    [roster, draft, staged, budgetRemaining, coachChanged, savedCoach, coach],
+  );
+  const coachId = coach?.id ?? null;
+  const savedCoachId = savedCoach?.id ?? null;
+  const liveTransferCount = useMemo(
+    () =>
+      liveTransfers(
+        transfers,
+        roster.map((player) => player.player.id),
+        draft,
+        savedCoachId,
+        coachId,
+      ),
+    [transfers, roster, draft, savedCoachId, coachId],
+  );
+  // Whether the roster has to be saved first (a player sold or bought).
+  const rosterChanged = useMemo(() => {
+    const target = rosterPlayerIds(draft);
+    const saved = new Set(roster.map((player) => player.player.id));
+    return coachChanged || target.length !== saved.size || target.some((id) => !saved.has(id));
+  }, [draft, roster, coachChanged]);
+  const rosterComplete = !canBuy || isRosterComplete(draft, playersById, coachId);
+  const overBudget = canBuy && budget < 0;
+
+  /**
+   * Picks another coach: his tactic goes (it was for the other's game),
+   * and the saved one sells back at his sell value.
+   */
+  const changeCoach = useCallback(
+    (next: Coach) => {
+      const changed = (next?.id ?? null) !== (coach?.id ?? null);
+      update(changed && draft.coachTactic ? setCoachTactic(draft, null) : draft, staged, next);
+    },
+    [coach, draft, staged, update],
+  );
+
   /** Plays a booster this round (or none, with null). */
   const setBooster = useCallback((card: BoostCard | null) => update(setBoostCard(draft, card)), [draft, update]);
 
@@ -226,7 +353,8 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[], canBuy: 
   // A coach plays with a tactic: Save waits for one while it can still be
   // picked (once his club's game is on, it can't).
   const missingTactic = Boolean(hasCoach && coach && !draft.coachTactic && !coach.locked);
-  const canSave = allTraitsAssigned(draft, rules?.traits) && overloaded.length === 0 && !missingTactic;
+  const canSave =
+    allTraitsAssigned(draft, rules?.traits) && overloaded.length === 0 && !missingTactic && rosterComplete && !overBudget;
 
   const discard = useCallback(() => {
     setEdited(null);
@@ -267,6 +395,19 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[], canBuy: 
     refusal,
     setBooster,
     setTactic,
+    canBuy,
+    release,
+    buy,
+    canRoster,
+    budget,
+    transfers: liveTransferCount,
+    rosterChanged,
+    rosterComplete,
+    overBudget,
+    coachId,
+    coach,
+    coachChanged,
+    changeCoach,
     missingTactic,
     overloaded,
     missingTraits,
@@ -297,4 +438,30 @@ function refusalFor(
   }
   if (player.locked) return 'pickPlayedToast';
   return 'traitAlreadyHeldToast';
+}
+
+// A player bought but not saved, shaped as a roster player for his card:
+// no round to score yet, so his price shows (as the site's staged player).
+function stagedToRosterPlayer(staged: StagedPlayer): RosterPlayer {
+  return {
+    id: -staged.id,
+    team_id: 0,
+    purchase_price: staged.price,
+    acquired_at: '',
+    released_at: null,
+    locked: false,
+    postponed: false,
+    round_points: null,
+    credits: staged.price,
+    round_game: staged.round_game ? { ...staged.round_game, opponent: { ...staged.round_game.opponent, name: '' } } : null,
+    player: {
+      id: staged.id,
+      name: staged.name,
+      position: staged.position,
+      secondary_position: staged.secondary_position ?? null,
+      jersey_number: staged.jersey_number ?? null,
+      status: staged.status,
+      euroleague_team: staged.euroleague_team,
+    },
+  };
 }

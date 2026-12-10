@@ -47,6 +47,7 @@ export function FormationPicker({ editor, disabled }: { editor: Editor; disabled
 export function LineupCourt({
   editor,
   drag,
+  onBuy,
   jersey,
   court,
   width,
@@ -54,6 +55,8 @@ export function LineupCourt({
 }: {
   editor: Editor;
   drag: LineupDrag;
+  // An empty spot tapped: buying a player into it (a Classic team).
+  onBuy?: (target: SlotTarget) => void;
   jersey: Jersey;
   court: string;
   width: number;
@@ -74,6 +77,7 @@ export function LineupCourt({
               editor={editor}
               drag={drag}
               spotKey={`${spot.position}${spot.index}`}
+              onBuy={onBuy}
               target={target}
               jersey={jersey}
               size={STARTER_SIZE}
@@ -109,6 +113,7 @@ export function benchCardSize(width: number) {
 export function LineupBench({
   editor,
   drag,
+  onBuy,
   jersey,
   coach,
   width,
@@ -116,9 +121,11 @@ export function LineupBench({
 }: {
   editor: Editor;
   drag: LineupDrag;
+  onBuy?: (target: SlotTarget) => void;
   jersey: Jersey;
-  // The head coach, when the team's game has one (null: none picked yet).
-  coach?: { coach: Coach; suit?: CoachSuit | null };
+  // The head coach, when the team's game has one (null: none picked yet);
+  // a tap opens him.
+  coach?: { coach: Coach; suit?: CoachSuit | null; onPress: () => void };
   width: number;
   readOnly: boolean;
 }) {
@@ -134,6 +141,7 @@ export function LineupBench({
       editor={editor}
       drag={drag}
       spotKey={key}
+      onBuy={onBuy}
       target={target}
       jersey={jersey}
       size={size}
@@ -149,13 +157,17 @@ export function LineupBench({
         <GroupLabel>{t('sixthMan')}</GroupLabel>
         {spot({ type: 'sixth_man' }, 'sixth')}
         {coach ? (
-          <View style={{ marginTop: 4 }}>
+          <Pressable
+            accessibilityRole="button"
+            disabled={editor.dragging !== null || editor.draggingTrait !== null}
+            onPress={coach.onPress}
+            style={{ marginTop: 4 }}>
             {coach.coach ? (
               <CoachCard coach={coach.coach} jersey={jersey} suit={coach.suit} size={size} />
             ) : (
               <EmptyCard size={size} height={height} label="+" state="idle" />
             )}
-          </View>
+          </Pressable>
         ) : null}
       </View>
       <View style={[styles.column, styles.panel]}>
@@ -193,6 +205,7 @@ function Spot({
   editor,
   drag,
   spotKey,
+  onBuy,
   target,
   jersey,
   size,
@@ -203,6 +216,7 @@ function Spot({
   editor: Editor;
   drag: LineupDrag;
   spotKey: string;
+  onBuy?: (target: SlotTarget) => void;
   target: SlotTarget;
   jersey: Jersey;
   size: { width: number; jersey: number; nameRow: number; strip: number };
@@ -230,7 +244,12 @@ function Spot({
     // Measured when a card lifts, to know which spot is under the finger.
     <View ref={drag.register(spotKey, target)} collapsable={false}>
       {!occupant || !player ? (
-        <EmptyCard size={size} height={height} label={emptyLabel} state={state} />
+        <Pressable
+          accessibilityRole="button"
+          disabled={!onBuy || readOnly || editor.dragging !== null}
+          onPress={() => onBuy?.(target)}>
+          <EmptyCard size={size} height={height} label={emptyLabel} state={state} />
+        </Pressable>
       ) : (
         <Draggable
           drag={drag}

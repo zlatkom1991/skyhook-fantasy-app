@@ -1,10 +1,10 @@
 import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
 import { Draggable, type LineupDrag } from '@/components/lineup/drag';
+import { BottomSheet } from '@/components/sheet';
 import { AppText, Button } from '@/components/ui';
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import { ART } from '@/shared/art';
@@ -287,16 +287,8 @@ export function TraitSheet({
   );
 }
 
-/** A sheet from the bottom over the screen, closed by a tap outside it. */
-export function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: ReactNode }) {
-  const insets = useSafeAreaInsets();
-  return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" />
-      <View style={[styles.sheet, { paddingBottom: 16 + insets.bottom }]}>{children}</View>
-    </Modal>
-  );
-}
+/** The pick, booster and tactic sheets: from the bottom, pulled down to close. */
+export const Sheet = BottomSheet;
 
 /** A sheet's head: the art, the name, what it does. */
 export function Header({
@@ -329,7 +321,10 @@ export function Header({
 // "VEZENKOV, SASHA" => "Vezenkov", "Golden Crona" => "Crona": the rail
 // has room for little more.
 function lastName(name: string): string {
-  return name.includes(',') ? splitPlayerName(name).lastName : (name.trim().split(/\s+/).pop() ?? name);
+  if (name.includes(',')) return splitPlayerName(name).lastName;
+  // The last word that isn't a suffix ("Monica O'Hara Sr." => "O'Hara").
+  const words = name.trim().split(/\s+/).filter((word) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(word));
+  return words.at(-1) ?? name;
 }
 
 const styles = StyleSheet.create({
@@ -351,14 +346,6 @@ const styles = StyleSheet.create({
   },
   tacticPicked: { borderColor: '#4ade80' },
   tacticImage: { width: 40, height: 40 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-  sheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: radius.lg,
-    borderTopRightRadius: radius.lg,
-    padding: 16,
-    gap: 14,
-  },
   head: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
   headImage: { width: 64, height: 64 },
   holder: { flexDirection: 'row', alignItems: 'center', gap: 10 },

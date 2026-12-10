@@ -937,6 +937,109 @@
       "skipped": "Plan primenjen, ali {count, plural, one {# transfer je preskočen} few {# transfera su preskočena} other {# transfera je preskočeno}}: igrač više nije u postavi."
     }
   },
+  "Team": {
+    "buyPlayerDialog": {
+      "title": "Kupi igrača",
+      "titleForPosition": "Kupi igrača na poziciji {position}",
+      "budgetLabel": "{amount} kredita preostalo",
+      "searchPlaceholder": "Pretraži igrače po imenu...",
+      "allPositions": "Svi",
+      "positions": {
+        "guard": "Bek",
+        "forward": "Krilo",
+        "center": "Centar"
+      },
+      "empty": "Nema pronađenih igrača.",
+      "priceLabel": "{amount} kredita",
+      "buy": "Kupi",
+      "locked": "Zaključan",
+      "owned": "Vlasništvo",
+      "positionFull": "Popunjeno",
+      "genericError": "Nešto je pošlo po zlu. Pokušaj ponovo.",
+      "loadingMore": "Učitavam još igrača…",
+      "maxPrice": "Najviša cena",
+      "upTo": "Do {amount} CR",
+      "anyPrice": "Bilo koja cena",
+      "team": "Tim",
+      "allTeams": "Svi timovi",
+      "form": "Posl. 5",
+      "stats": {
+        "credits": "CR",
+        "avgFpt": "Pros.",
+        "popularity": "Pop.",
+        "gain": "Prom."
+      },
+      "viewPlayer": "Pogledaj igrača {name}",
+      "sortBy": "Sortiraj",
+      "sorts": {
+        "price": "Cena: od najveće",
+        "price_asc": "Cena: od najmanje",
+        "avg_fpt": "Pros. FPT",
+        "form": "Forma (posl. 5)",
+        "popularity": "Popularnost",
+        "value": "Vrednost (FPT po kreditu)"
+      },
+      "overBudget": "Preskup",
+      "injured": "Povređen",
+      "noGame": "Ne igra",
+      "day": "D{day}",
+      "matchupHome": "{club} vs {opponent}",
+      "matchupAway": "{club} @ {opponent}"
+    },
+    "coachPickerDialog": {
+      "title": "Izaberi trenera",
+      "select": "Izaberi",
+      "selected": "Izabran",
+      "priceLabel": "{amount} kredita",
+      "rank": "#{rank}",
+      "noGame": "Ne igra ovo kolo",
+      "form": "Posl. 5",
+      "matchupHome": "{club} vs {opponent}",
+      "matchupAway": "{club} @ {opponent}",
+      "stats": {
+        "credits": "CR",
+        "avgPoints": "Pros.",
+        "popularity": "Pop.",
+        "gain": "Prom.",
+        "winIndex": "Pobeda ×",
+        "lossIndex": "Poraz ×"
+      },
+      "indexHelp": {
+        "title": "Kako radi indeks trenera",
+        "points": "Trener dobija poene od rezultata svog kluba u ovom kolu:",
+        "tier5": "Pobeda do 5 razlike: +5 (poraz: −5)",
+        "tier10": "Pobeda od 6 do 10 razlike: +10 (poraz: −10)",
+        "tier20": "Pobeda većom razlikom od 10: +20 (poraz: −20)",
+        "index": "Ti poeni se zatim množe indeksom ovog kola:",
+        "away": "Pobeda u gostima: ×1.25",
+        "home": "Poraz kod kuće: ×1.25 (košta više)",
+        "rank": "Za svako mesto koje je protivnik iznad tebe na power rankingu: +5% za pobedu; za svako mesto ispod tebe: +5% za poraz",
+        "range": "Ceo indeks je između ×0,5 i ×2,5",
+        "example": "Primer: poslednji klub koji pobedi prvog u gostima sa 12 razlike dobija oko +49 umesto +20."
+      },
+      "viewCoach": "Pogledaj trenera {name}",
+      "filters": {
+        "maxPrice": "Najviša cena",
+        "upTo": "Do {amount} CR",
+        "anyPrice": "Bilo koja cena",
+        "minWin": "Min. pobeda ×",
+        "maxLoss": "Maks. poraz ×",
+        "any": "Bilo koji",
+        "atLeast": "≥ ×{value}",
+        "atMost": "≤ ×{value}",
+        "sortBy": "Sortiraj",
+        "empty": "Nijedan trener ne odgovara filterima.",
+        "sorts": {
+          "price": "Cena: od najveće",
+          "price_asc": "Cena: od najmanje",
+          "avg_points": "Pros. poeni",
+          "popularity": "Popularnost",
+          "win": "Pobeda × (od najvećeg)",
+          "loss": "Poraz × (od najmanjeg)"
+        }
+      }
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",
@@ -979,7 +1082,15 @@
       "givePick": "Dodeli",
       "tradePick": "Zameni za {pick}",
       "removePick": "Skini",
-      "tactic": "Taktika"
+      "tactic": "Taktika",
+      "sellFor": "Prodaj za {amount}",
+      "budget": "Budžet {amount} CR",
+      "transfers": "Transferi {used}/{limit}",
+      "transfersUnlimited": "Transferi {used}/∞",
+      "rosterIncomplete": "Popuni sva mesta (4 beka, 4 krila, 2 centra) da bi sačuvao.",
+      "overBudget": "Prešao si budžet. Prodaj nekog ili izaberi jeftinijeg igrača.",
+      "close": "Zatvori",
+      "buyFor": "Kupi za {amount}"
     }
   }
 }
