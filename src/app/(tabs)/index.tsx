@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
@@ -54,8 +54,14 @@ function TeamRow({ team, striped }: { team: FantasyTeam; striped: boolean }) {
   const t = useTranslations('App.home');
   const tFormat = useTranslations('Profile.teams.formats');
   return (
-    <Link href={{ pathname: '/team/[id]', params: { id: team.id } }} asChild>
-    <Pressable style={({ pressed }) => [styles.row, { backgroundColor: striped ? colors.rowAlt : colors.row }, pressed && { opacity: 0.7 }]}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => router.push({ pathname: '/team/[id]', params: { id: team.id } })}
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: striped ? colors.rowAlt : colors.row },
+        pressed && { opacity: 0.7 },
+      ]}>
       <View style={[styles.jersey, { backgroundColor: team.jersey.primary_color }]}>
         <View style={[styles.jerseyStripe, { backgroundColor: team.jersey.secondary_color ?? team.jersey.primary_color }]} />
       </View>
@@ -76,7 +82,6 @@ function TeamRow({ team, striped }: { team: FantasyTeam; striped: boolean }) {
         </AppText>
       </View>
     </Pressable>
-    </Link>
   );
 }
 

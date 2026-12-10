@@ -17,15 +17,18 @@ import type { Formation, Lineup } from '@/shared/features/lineup/types';
 import type { RosterPlayer } from '@/shared/features/roster/types';
 
 /**
- * The lineup being edited: tap a player to pick him up, then tap where he
- * goes (a swap with whoever is there). The rules are the site's own
+ * The lineup being edited: drag a player onto another spot (a swap with
+ * whoever is there), tap one for his actions (captain). The rules are the
+ * site's own
  * (shared/features/lineup/draft.ts): positions, the bench, and who has
  * already played this round.
  */
 export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[]) {
   const initial = useMemo(() => buildInitialDraft(lineup, roster), [lineup, roster]);
   const [edited, setEdited] = useState<{ from: LineupDraft; draft: LineupDraft } | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  // The player being dragged, and the one whose actions are open.
+  const [dragging, setDragging] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
   const [blocked, setBlocked] = useState(false);
 
   // A new lineup from the API (saved, refetched) starts the editor over.
@@ -49,39 +52,34 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[]) {
     [draft],
   );
 
-  /** Whether the picked-up player may go to `target`. */
+  /** Whether the dragged player may go to `target`. */
   const canGo = useCallback(
-    (target: SlotTarget) => selected !== null && canDropOn(draft, selected, target, playersById, locked),
-    [draft, selected, playersById, locked],
+    (target: SlotTarget) => dragging !== null && canDropOn(draft, dragging, target, playersById, locked),
+    [draft, dragging, playersById, locked],
   );
 
-  /** A tap on a spot: picks its player up, or puts the picked-up one there. */
-  const tap = useCallback(
-    (target: SlotTarget) => {
-      setBlocked(false);
-      const occupant = occupantOf(target);
-      if (selected === null) {
-        if (occupant) setSelected(occupant.playerId);
-        return;
+  const startDrag = useCallback((playerId: number) => {
+    setBlocked(false);
+    setFocused(null);
+    setDragging(playerId);
+  }, []);
+
+  /** The dragged player let go over `target`: moved there if he may go. */
+  const drop = useCallback(
+    (target: SlotTarget | null) => {
+      if (dragging !== null && target && canDropOn(draft, dragging, target, playersById, locked)) {
+        update(moveOrSwapPlayer(draft, dragging, target, playersById, locked));
       }
-      if (occupant?.playerId === selected) {
-        setSelected(null);
-        return;
-      }
-      if (canDropOn(draft, selected, target, playersById, locked)) {
-        update(moveOrSwapPlayer(draft, selected, target, playersById, locked));
-        setSelected(null);
-        return;
-      }
-      // Not his spot: the tapped player is picked up instead.
-      setSelected(occupant ? occupant.playerId : null);
+      setDragging(null);
     },
-    [draft, selected, playersById, locked, occupantOf, update],
+    [draft, dragging, playersById, locked, update],
   );
+
+  const cancelDrag = useCallback(() => setDragging(null), []);
 
   const changeFormation = useCallback(
     (formation: Formation) => {
-      setSelected(null);
+      setFocused(null);
       const result = applyFormationChange(draft, formation, playersById, locked);
       if ('blocked' in result) {
         setBlocked(true);
@@ -96,28 +94,32 @@ export function useLineupEditor(lineup: Lineup, roster: RosterPlayer[]) {
   const makeCaptain = useCallback(
     (playerId: number) => {
       update(setCaptain(draft, playerId));
-      setSelected(null);
+      setFocused(null);
     },
     [draft, update],
   );
 
   const discard = useCallback(() => {
     setEdited(null);
-    setSelected(null);
+    setFocused(null);
+    setDragging(null);
     setBlocked(false);
   }, []);
 
   return {
     draft,
     dirty,
-    selected,
-    setSelected,
+    dragging,
+    focused,
+    setFocused,
     blocked,
     playersById,
     locked,
     occupantOf,
     canGo,
-    tap,
+    startDrag,
+    drop,
+    cancelDrag,
     changeFormation,
     makeCaptain,
     discard,

@@ -26,9 +26,6 @@
       "tagline": "Fantasy EuroLeague"
     },
     "team": {
-      "sixthMan": "6th man",
-      "bench": "Bench",
-      "moving": "Moving {name}. Tap where he goes.",
       "discard": "Discard",
       "notSaved": "This lineup isn't saved yet. Save it to play it this round.",
       "locked": "The round is on. The lineup holds until the games are over.",
@@ -37,7 +34,10 @@
       "error": "Couldn't load the team.",
       "retry": "Try again",
       "betweenDays": "Between game days. Players who haven't played yet can still move.",
-      "over": "The round is over."
+      "over": "The round is over.",
+      "dragHint": "Hold a player, then drag him to another spot. Tap him to make him captain.",
+      "unsavedText": "Your lineup changes haven't been saved. If you leave now, they'll be lost.",
+      "saveAndLeave": "Save and leave"
     }
   }
 }

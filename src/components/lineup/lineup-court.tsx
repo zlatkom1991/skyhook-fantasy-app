@@ -2,11 +2,13 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
-import { EmptyCard, PlayerCard, type CardState } from '@/components/lineup/player-card';
+import { CoachCard, EmptyCard, PlayerCard, type CardState } from '@/components/lineup/player-card';
 import { AppText } from '@/components/ui';
 import { CARD, cardHeight, COURT_RATIO, courtSpots } from '@/features/lineup/court-layout';
+import { Draggable, type LineupDrag } from '@/components/lineup/drag';
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
-import type { Jersey } from '@/features/teams/types';
+import type { CoachSuit, Jersey } from '@/features/teams/types';
+import type { Coach } from '@/shared/features/roster/types';
 import { BENCH_SIZE, type SlotTarget } from '@/shared/features/lineup/draft';
 import type { Formation } from '@/shared/features/lineup/types';
 import { COURTS, DEFAULT_COURT } from '@/shared/courts';
@@ -44,12 +46,14 @@ export function FormationPicker({ editor, disabled }: { editor: Editor; disabled
 /** The court with the five starters, edge to edge. */
 export function LineupCourt({
   editor,
+  drag,
   jersey,
   court,
   width,
   readOnly,
 }: {
   editor: Editor;
+  drag: LineupDrag;
   jersey: Jersey;
   court: string;
   width: number;
@@ -68,6 +72,8 @@ export function LineupCourt({
           <View key={`${spot.position}${spot.index}`} style={{ position: 'absolute', left: spot.left, top: spot.top }}>
             <Spot
               editor={editor}
+              drag={drag}
+              spotKey={`${spot.position}${spot.index}`}
               target={target}
               jersey={jersey}
               size={STARTER_SIZE}
@@ -82,32 +88,52 @@ export function LineupCourt({
   );
 }
 
-const BENCH_GAP = 6;
-const GROUP_GAP = 12;
+const GAP = 8;
+const PANEL_PADDING = 8;
 
-/** The 6th man, the bench and (in a Draft Classic league) the reserves. */
+/**
+ * A bench card's size, as the site's on a phone: the starters' own, or
+ * narrower when three columns (the 6th man, the bench two by two) don't
+ * fit across `width`.
+ */
+export function benchCardSize(width: number) {
+  const fits = Math.floor((width - GAP * 2 - PANEL_PADDING * 2) / 3);
+  return { ...CARD, width: Math.min(CARD.width, fits) };
+}
+
+/**
+ * Under the court, as on the site: the 6th man (full points) with the
+ * head coach under him, the bench (half points) two by two in its panel,
+ * and (in a Draft Classic league) the reserves in theirs.
+ */
 export function LineupBench({
   editor,
+  drag,
   jersey,
+  coach,
   width,
   readOnly,
 }: {
   editor: Editor;
+  drag: LineupDrag;
   jersey: Jersey;
+  // The head coach, when the team's game has one (null: none picked yet).
+  coach?: { coach: Coach; suit?: CoachSuit | null };
   width: number;
   readOnly: boolean;
 }) {
   const t = useTranslations('TeamLineup.benchSection');
-  const tApp = useTranslations('App.team');
-  const cardWidth = Math.floor((width - GROUP_GAP - BENCH_GAP * 3) / 5);
-  const size = { width: cardWidth, jersey: 44, nameRow: 18, strip: 26 };
+  const size = benchCardSize(width);
   const height = cardHeight(size.jersey, size.nameRow, size.strip);
   const reserves = editor.draft.slots.filter((slot) => slot.slot === 'reserve');
+  const pair = { width: size.width * 2 + GAP };
 
   const spot = (target: SlotTarget, key: string) => (
     <Spot
       key={key}
       editor={editor}
+      drag={drag}
+      spotKey={key}
       target={target}
       jersey={jersey}
       size={size}
@@ -118,29 +144,30 @@ export function LineupBench({
   );
 
   return (
-    <View style={{ gap: 14 }}>
-      <View style={styles.benchRow}>
-        <View style={{ gap: 6 }}>
-          <AppText tone="muted" size={11} numberOfLines={1} style={{ width: cardWidth }}>
-            {tApp('sixthMan')}
-          </AppText>
-          {spot({ type: 'sixth_man' }, 'sixth')}
-        </View>
-        <View style={{ gap: 6, flex: 1 }}>
-          <AppText tone="muted" size={11} numberOfLines={1}>
-            {tApp('bench')}
-          </AppText>
-          <View style={[styles.benchRow, { gap: BENCH_GAP }]}>
-            {Array.from({ length: BENCH_SIZE }, (_, index) => spot({ type: 'bench', index }, `bench${index}`))}
+    <View style={styles.bench}>
+      <View style={[styles.column, { width: size.width }]}>
+        <GroupLabel>{t('sixthMan')}</GroupLabel>
+        {spot({ type: 'sixth_man' }, 'sixth')}
+        {coach ? (
+          <View style={{ marginTop: 4 }}>
+            {coach.coach ? (
+              <CoachCard coach={coach.coach} jersey={jersey} suit={coach.suit} size={size} />
+            ) : (
+              <EmptyCard size={size} height={height} label="+" state="idle" />
+            )}
           </View>
+        ) : null}
+      </View>
+      <View style={[styles.column, styles.panel]}>
+        <GroupLabel>{t('bench')}</GroupLabel>
+        <View style={[styles.grid, pair]}>
+          {Array.from({ length: BENCH_SIZE }, (_, index) => spot({ type: 'bench', index }, `bench${index}`))}
         </View>
       </View>
       {reserves.length > 0 ? (
-        <View style={{ gap: 6 }}>
-          <AppText tone="muted" size={11}>
-            {t('reserves')}
-          </AppText>
-          <View style={[styles.benchRow, { gap: BENCH_GAP, flexWrap: 'wrap' }]}>
+        <View style={[styles.column, styles.panel, styles.reserves]}>
+          <GroupLabel>{t('reserves')}</GroupLabel>
+          <View style={[styles.grid, pair]}>
             {reserves.map((slot) => spot({ type: 'reserve', index: slot.slotIndex }, `reserve${slot.slotIndex}`))}
           </View>
         </View>
@@ -149,9 +176,23 @@ export function LineupBench({
   );
 }
 
-/** One spot: its player's card, or an empty one. */
+function GroupLabel({ children }: { children: string }) {
+  return (
+    <AppText weight="semibold" size={11} tone="muted" style={styles.groupLabel}>
+      {children}
+    </AppText>
+  );
+}
+
+/**
+ * One spot: its player's card (held and dragged to move him, tapped for
+ * his actions), or an empty one. While a player is dragged, the spots he
+ * may go to light up, the one under the finger the most.
+ */
 function Spot({
   editor,
+  drag,
+  spotKey,
   target,
   jersey,
   size,
@@ -160,6 +201,8 @@ function Spot({
   readOnly,
 }: {
   editor: Editor;
+  drag: LineupDrag;
+  spotKey: string;
   target: SlotTarget;
   jersey: Jersey;
   size: { width: number; jersey: number; nameRow: number; strip: number };
@@ -171,26 +214,30 @@ function Spot({
   const player = occupant ? editor.playersById.get(occupant.playerId) : undefined;
 
   let state: CardState = 'idle';
-  if (editor.selected !== null) {
-    if (occupant?.playerId === editor.selected) state = 'selected';
-    else state = editor.canGo(target) ? 'target' : 'dimmed';
+  if (editor.dragging !== null) {
+    if (occupant?.playerId === editor.dragging) state = 'lifted';
+    else if (!editor.canGo(target)) state = 'dimmed';
+    else state = drag.hovered === spotKey ? 'hovered' : 'target';
+  } else if (occupant && occupant.playerId === editor.focused) {
+    state = 'selected';
   }
-  const onPress = () => {
-    if (!readOnly) editor.tap(target);
-  };
 
-  if (!occupant || !player) {
-    return <EmptyCard size={size} height={height} label={emptyLabel} state={state} onPress={onPress} />;
-  }
   return (
-    <PlayerCard
-      player={player}
-      jersey={jersey}
-      size={size}
-      captain={occupant.isCaptain}
-      state={state}
-      onPress={onPress}
-    />
+    // Measured when a card lifts, to know which spot is under the finger.
+    <View ref={drag.register(spotKey, target)} collapsable={false}>
+      {!occupant || !player ? (
+        <EmptyCard size={size} height={height} label={emptyLabel} state={state} />
+      ) : (
+        <Draggable
+          drag={drag}
+          playerId={player.player.id}
+          size={{ width: size.width, height }}
+          enabled={!readOnly}
+          onTap={() => editor.setFocused(editor.focused === player.player.id ? null : player.player.id)}>
+          <PlayerCard player={player} jersey={jersey} size={size} captain={occupant.isCaptain} state={state} />
+        </Draggable>
+      )}
+    </View>
   );
 }
 
@@ -205,5 +252,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chipActive: { backgroundColor: colors.foreground },
-  benchRow: { flexDirection: 'row', gap: GROUP_GAP },
+  bench: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start', gap: GAP },
+  column: { alignItems: 'center', gap: GAP },
+  panel: { borderRadius: radius.md, backgroundColor: 'rgba(255, 255, 255, 0.05)', padding: PANEL_PADDING },
+  reserves: { backgroundColor: 'transparent', borderWidth: 1, borderStyle: 'dashed', borderColor: 'rgba(255, 255, 255, 0.15)' },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  groupLabel: { textAlign: 'center', textTransform: 'uppercase', letterSpacing: 0.5 },
 });

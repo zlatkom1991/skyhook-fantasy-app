@@ -25,9 +25,13 @@ export type FantasyTeam = {
   };
 };
 
+// The coach's suit colors: each one, when null, follows the jersey.
+export type CoachSuit = { suit_color: string | null; tie_color: string | null; pocket_color: string | null };
+
 // GET /teams/{id}: the team page's extras.
 export type TeamDetail = FantasyTeam & {
   court: string;
+  coach_suit?: CoachSuit;
   budget_remaining: number | null;
   season: FantasyTeam['season'] & {
     current_round_id: number | null;

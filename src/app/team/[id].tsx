@@ -1,17 +1,21 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslations } from 'use-intl';
 
-import { FormationPicker, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
+import { benchCardSize, FormationPicker, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { PlayerCard } from '@/components/lineup/player-card';
+import { CARD } from '@/features/lineup/court-layout';
 import { AppText, Button } from '@/components/ui';
 import { useGetLineupQuery, useGetRosterQuery, useSaveLineupMutation } from '@/features/lineup/lineupApi';
 import { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import { useGetTeamQuery } from '@/features/teams/teamsApi';
 import type { TeamDetail } from '@/features/teams/types';
 import type { Lineup } from '@/shared/features/lineup/types';
-import type { RosterPlayer } from '@/shared/features/roster/types';
+import type { Coach, RosterPlayer } from '@/shared/features/roster/types';
 import { colors, radius } from '@/lib/theme';
 
 export default function TeamScreen() {
@@ -65,6 +69,7 @@ export default function TeamScreen() {
           team={team.data}
           lineup={lineup.data}
           roster={roster.data.players}
+          coach={roster.data.coach}
           refreshing={(team.isFetching || lineup.isFetching || roster.isFetching) && !loading}
           onRefresh={() => {
             team.refetch();
@@ -81,12 +86,14 @@ function Editor({
   team,
   lineup,
   roster,
+  coach,
   refreshing,
   onRefresh,
 }: {
   team: TeamDetail;
   lineup: Lineup;
   roster: RosterPlayer[];
+  coach: Coach | undefined;
   refreshing: boolean;
   onRefresh: () => void;
 }) {
@@ -95,6 +102,8 @@ function Editor({
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const editor = useLineupEditor(lineup, roster);
+  const root = useRef<ViewHandle>(null);
+  const drag = useLineupDrag(editor, root);
   const [save, saving] = useSaveLineupMutation();
   const [error, setError] = useState<string | null>(null);
 
@@ -103,18 +112,45 @@ function Editor({
   // While a game is on the lineup holds. Between game days it opens again
   // for whoever hasn't played (the shared rules keep the rest in place).
   const readOnly = !round || round.status === 'finalized' || live;
-  const selected = editor.selected !== null ? editor.playersById.get(editor.selected) : undefined;
-  const selectedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.selected);
+  // A Draft Classic league may play without coaches (an older API says
+  // nothing: a Classic team's game has one).
+  const hasCoach = lineup.rules?.has_coach ?? team.format !== 'draft';
+  const focused = editor.focused !== null ? editor.playersById.get(editor.focused) : undefined;
+  const focusedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.focused);
+  const dragged = editor.dragging !== null ? editor.playersById.get(editor.dragging) : undefined;
+  const draggedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.dragging);
 
+  /** Saves the lineup; whether it went through. */
   const onSave = async () => {
     setError(null);
     const result = await save({ teamId: team.id, roundId: lineup.round_id, body: editor.payload() });
-    if ('error' in result) setError(apiMessage(result.error) ?? tLineup('editor.genericError'));
+    if ('error' in result) {
+      setError(apiMessage(result.error) ?? tLineup('editor.genericError'));
+      return false;
+    }
+    return true;
   };
 
+  // Leaving with changes not saved asks first: stay, leave them, or save
+  // and leave.
+  const [leaving, setLeaving] = useState(false);
+  usePreventRemove(editor.dirty && !leaving, ({ repeat }) => {
+    const leave = () => {
+      setLeaving(true);
+      repeat();
+    };
+    Alert.alert(tLineup('unsavedChanges.title'), t('unsavedText'), [
+      { text: tLineup('unsavedChanges.stay'), style: 'cancel' },
+      { text: tLineup('unsavedChanges.leave'), style: 'destructive', onPress: leave },
+      { text: t('saveAndLeave'), onPress: async () => (await onSave()) && leave() },
+    ]);
+  });
+
   return (
-    <View style={{ flex: 1 }}>
+    <View ref={root} collapsable={false} style={{ flex: 1 }}>
       <ScrollView
+        // The page holds still while a player is dragged.
+        scrollEnabled={editor.dragging === null}
         contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
         contentInsetAdjustmentBehavior="automatic"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} />}>
@@ -134,10 +170,19 @@ function Editor({
           ) : null}
         </View>
 
-        <LineupCourt editor={editor} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
+        <LineupCourt editor={editor} drag={drag} jersey={team.jersey} court={team.court} width={width} readOnly={readOnly} />
 
         <View style={[styles.pad, { paddingTop: 16 }]}>
-          <LineupBench editor={editor} jersey={team.jersey} width={width - 32} readOnly={readOnly} />
+          <LineupBench
+            editor={editor}
+            drag={drag}
+            coach={hasCoach ? { coach: coach ?? null, suit: team.coach_suit } : undefined}
+            jersey={team.jersey} width={width - 32} readOnly={readOnly} />
+          {!readOnly ? (
+            <AppText tone="muted" size={13}>
+              {t('dragHint')}
+            </AppText>
+          ) : null}
           {!lineup.persisted && !readOnly ? (
             <AppText tone="muted" size={13}>
               {t('notSaved')}
@@ -146,26 +191,39 @@ function Editor({
         </View>
       </ScrollView>
 
-      {selected || editor.dirty || error ? (
+      {dragged && draggedSlot ? (
+        <DragLayer drag={drag}>
+          <PlayerCard
+            player={dragged}
+            jersey={team.jersey}
+            // As big as where he was picked up from.
+            size={draggedSlot.slot === 'bench' || draggedSlot.slot === 'reserve' ? benchCardSize(width - 32) : CARD}
+            captain={draggedSlot.isCaptain}
+            state="idle"
+          />
+        </DragLayer>
+      ) : null}
+
+      {(focused && !readOnly) || editor.dirty || error ? (
         <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
-          {selected && selectedSlot ? (
+          {focused && focusedSlot && !readOnly ? (
             <>
               <AppText weight="semibold" numberOfLines={1}>
-                {t('moving', { name: selected.player.name })}
+                {focused.player.name}
               </AppText>
               <View style={styles.actions}>
-                {!selectedSlot.isCaptain && selectedSlot.slot !== 'reserve' ? (
+                {!focusedSlot.isCaptain && focusedSlot.slot !== 'reserve' ? (
                   <Button
                     label={tLineup('editor.makeCaptain')}
                     variant="secondary"
-                    onPress={() => editor.makeCaptain(selected.player.id)}
+                    onPress={() => editor.makeCaptain(focused.player.id)}
                     style={{ flex: 1 }}
                   />
                 ) : null}
                 <Button
                   label={tLineup('editor.cancel')}
                   variant="secondary"
-                  onPress={() => editor.setSelected(null)}
+                  onPress={() => editor.setFocused(null)}
                   style={{ flex: 1 }}
                 />
               </View>

@@ -10,6 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Provider } from 'react-redux';
 import { IntlProvider, useTranslations } from 'use-intl';
 
@@ -29,9 +30,11 @@ const navTheme = {
 
 export default function RootLayout() {
   return (
-    <Provider store={store}>
-      <Root />
-    </Provider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <Root />
+      </Provider>
+    </GestureHandlerRootView>
   );
 }
 
