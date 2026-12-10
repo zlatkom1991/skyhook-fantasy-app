@@ -384,6 +384,8 @@ function Editor({
         teamId={team.id}
         jersey={team.jersey}
         editor={readOnly ? undefined : editor}
+        initialTab={focused?.locked ? 'game' : 'overview'}
+        live={roundLocked}
         actions={
           focused && canBuy && !readOnly && !focused.locked
             ? [

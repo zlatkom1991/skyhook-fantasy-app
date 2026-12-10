@@ -60,7 +60,8 @@ export function RoundView({
     { teamId, roundId },
     { pollingInterval: live ? LIVE_POLL_MS : 0, skipPollingIfUnfocused: true },
   );
-  const [viewing, setViewing] = useState<SheetPlayer | null>(null);
+  // The player opened, on his game when he has points this round.
+  const [viewing, setViewing] = useState<{ player: SheetPlayer; played: boolean } | null>(null);
 
   if (isLoading) {
     return <ActivityIndicator color={colors.muted} style={{ marginTop: 32 }} />;
@@ -95,7 +96,16 @@ export function RoundView({
           <Summary history={history} />
         </View>
       ) : null}
-      <PlayerSheet player={viewing} teamId={teamId} jersey={jersey} actions={[]} onClose={() => setViewing(null)} />
+      <PlayerSheet
+        player={viewing?.player ?? null}
+        teamId={teamId}
+        jersey={jersey}
+        actions={[]}
+        initialTab={viewing?.played ? 'game' : 'overview'}
+        initialRound={history.round.round_number}
+        live={live}
+        onClose={() => setViewing(null)}
+      />
     </View>
   );
 }
@@ -139,7 +149,7 @@ function Pitch({
   suit?: CoachSuit | null;
   court: string;
   width: number;
-  onOpen: (player: SheetPlayer) => void;
+  onOpen: (viewing: { player: SheetPlayer; played: boolean }) => void;
 }) {
   const t = useTranslations('TeamLineup');
   // Each slot's spot in its group, as the editor places them.
@@ -164,7 +174,7 @@ function Pitch({
     const player = toRosterPlayer(slot);
     const started = over || Boolean(slot.playing) || startedAlready(slot);
     return (
-      <Pressable accessibilityRole="button" onPress={() => onOpen(toSheetPlayer(slot))}>
+      <Pressable accessibilityRole="button" onPress={() => onOpen({ player: toSheetPlayer(slot), played: slot.points != null })}>
         <PlayerCard
           player={player}
           jersey={jersey}

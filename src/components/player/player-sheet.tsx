@@ -1,9 +1,11 @@
 import { Image } from 'expo-image';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useState } from 'react';
 import { useTranslations } from 'use-intl';
 
 import { JerseyBack } from '@/components/jersey';
+import { GameTab } from '@/components/player/game-tab';
 import {
   Form,
   NextGames,
@@ -22,11 +24,16 @@ import { ART } from '@/shared/art';
 import { canRemoveTrait } from '@/shared/features/lineup/trait-swap';
 import { displayClubName, splitPlayerName } from '@/shared/features/players/player-name';
 import { playerPositions } from '@/shared/features/players/positions';
-import type { PlayerPosition, PlayerStatus } from '@/shared/features/players/types';
+import type { PlayerPosition, PlayerStatus, PlayerSummary } from '@/shared/features/players/types';
 import type { RosterPlayer } from '@/shared/features/roster/types';
 import { colors, radius } from '@/lib/theme';
 
 type Editor = ReturnType<typeof useLineupEditor>;
+
+export type SheetTab = 'overview' | 'game';
+
+// While a round is under way, an open sheet asks again this often.
+const LIVE_POLL_MS = 30_000;
 
 export type SheetAction = {
   label: string;
@@ -76,6 +83,9 @@ export function PlayerSheet({
   jersey,
   actions,
   editor,
+  initialTab = 'overview',
+  initialRound,
+  live = false,
   onClose,
 }: {
   player: SheetPlayer | null;
@@ -84,6 +94,12 @@ export function PlayerSheet({
   actions: SheetAction[];
   // In the lineup editor: his picks, given and taken off here.
   editor?: Editor;
+  // Which tab opens: the game one for a player whose game has started
+  // (or that round's game, from a round's view).
+  initialTab?: SheetTab;
+  initialRound?: number;
+  // The round is under way: his numbers refresh while the sheet is open.
+  live?: boolean;
   onClose: () => void;
 }) {
   const insets = useSafeAreaInsets();
@@ -91,7 +107,17 @@ export function PlayerSheet({
     <Modal visible={player !== null} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={[styles.sheet, { paddingBottom: insets.bottom }]}>
         {player ? (
-          <Body player={player} teamId={teamId} jersey={jersey} actions={actions} editor={editor} onClose={onClose} />
+          <Body
+            key={`${player.id}-${initialTab}-${initialRound}`}
+            player={player}
+            teamId={teamId}
+            jersey={jersey}
+            actions={actions}
+            editor={editor}
+            initialTab={initialTab}
+            initialRound={initialRound}
+            live={live}
+          />
         ) : null}
       </View>
     </Modal>
@@ -104,17 +130,25 @@ function Body({
   jersey,
   actions,
   editor,
-  onClose,
+  initialTab,
+  initialRound,
+  live,
 }: {
   player: SheetPlayer;
   teamId: number;
   jersey: Jersey;
   actions: SheetAction[];
   editor?: Editor;
-  onClose: () => void;
+  initialTab: SheetTab;
+  initialRound?: number;
+  live: boolean;
 }) {
   const t = useTranslations('TeamLineup');
-  const { data: summary, isFetching } = useGetPlayerSummaryQuery({ teamId, playerId: player.id });
+  const [tab, setTab] = useState<SheetTab>(initialTab);
+  const { data: summary, isFetching } = useGetPlayerSummaryQuery(
+    { teamId, playerId: player.id },
+    { pollingInterval: live ? LIVE_POLL_MS : 0, skipPollingIfUnfocused: true },
+  );
   const loading = isFetching && summary === undefined;
   const { firstName, lastName } = splitPlayerName(player.name);
   const position = playerPositions(player)
@@ -155,6 +189,56 @@ function Body({
         </View>
       </View>
 
+      <View style={styles.tabs} accessibilityRole="tablist">
+        {(['overview', 'game'] as const).map((value) => (
+          <Pressable
+            key={value}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === value }}
+            onPress={() => setTab(value)}
+            style={[styles.tab, tab === value && styles.tabActive]}>
+            <AppText weight="semibold" size={13} tone={tab === value ? undefined : 'muted'}>
+              {t(value === 'overview' ? 'playerDialog.tabOverview' : 'playerDialog.tabGame')}
+            </AppText>
+          </Pressable>
+        ))}
+      </View>
+
+      {tab === 'game' ? (
+        summary ? (
+          <GameTab summary={summary} initialRound={initialRound} />
+        ) : (
+          <ActivityIndicator color={colors.muted} style={{ marginTop: 16 }} />
+        )
+      ) : (
+        <Overview
+          player={player}
+          summary={summary}
+          loading={loading}
+          actions={actions}
+          editor={editor}
+        />
+      )}
+    </ScrollView>
+  );
+}
+
+/** The overview tab: his numbers, his sale, the actions, his picks, then form, schedule, price and box scores. */
+function Overview({
+  player,
+  summary,
+  loading,
+  actions,
+  editor,
+}: {
+  player: SheetPlayer;
+  summary: PlayerSummary | undefined;
+  loading: boolean;
+  actions: SheetAction[];
+  editor?: Editor;
+}) {
+  return (
+    <>
       <SummaryStats
         credits={summary?.credits}
         avg={summary?.avg_fpt}
@@ -193,7 +277,7 @@ function Body({
           <StatsTable games={summary.games} />
         </>
       ) : null}
-    </ScrollView>
+    </>
   );
 }
 
@@ -258,6 +342,9 @@ const styles = StyleSheet.create({
   jersey: { backgroundColor: colors.row, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' },
   identity: { flex: 1, minWidth: 0, justifyContent: 'center', gap: 2, paddingHorizontal: 14, paddingVertical: 10 },
   flag: { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  tabs: { flexDirection: 'row', padding: 3, gap: 3, borderRadius: radius.md, backgroundColor: colors.row },
+  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 34, borderRadius: radius.sm },
+  tabActive: { backgroundColor: 'rgba(255, 255, 255, 0.12)' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   picks: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   pick: {
