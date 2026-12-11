@@ -5,3 +5,7 @@ export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8090
 
 // The API's origin, for the routes outside /api (the OAuth sign-in).
 export const API_ORIGIN = API_URL.replace(/\/api\/?$/, '');
+
+// The site, for what the app doesn't show itself (a notification's way on
+// to the Cup, a mini league, the wallet).
+export const SITE_URL = process.env.EXPO_PUBLIC_SITE_URL ?? 'http://localhost:3210';

@@ -1,3 +1,4 @@
+import '@/lib/intl-polyfill';
 import {
   Geist_400Regular,
   Geist_500Medium,
@@ -22,6 +23,15 @@ import { store } from '@/lib/store/store';
 import { colors } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
+
+// A screen pushed over the tabs: a header with a plain back arrow.
+const pushedHeader = {
+  headerShown: true,
+  headerBackButtonDisplayMode: 'minimal',
+  headerTintColor: colors.foreground,
+  headerStyle: { backgroundColor: colors.background },
+  headerTitleStyle: { fontFamily: 'Geist_600SemiBold' },
+} as const;
 
 const navTheme = {
   ...DarkTheme,
@@ -77,14 +87,9 @@ function Root() {
               <Stack.Screen name="(tabs)" />
               <Stack.Screen
                 name="team/[id]"
-                options={{
-                  headerShown: true,
-                  headerBackButtonDisplayMode: 'minimal',
-                  headerTintColor: colors.foreground,
-                  headerStyle: { backgroundColor: colors.background },
-                  headerTitleStyle: { fontFamily: 'Geist_600SemiBold' },
-                }}
+                options={pushedHeader}
               />
+              <Stack.Screen name="notifications" options={pushedHeader} />
             </Stack.Protected>
             <Stack.Protected guard={signedIn && onboarding}>
               <Stack.Screen name="onboarding" />

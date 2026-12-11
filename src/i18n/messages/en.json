@@ -1310,6 +1310,336 @@
       "line": "Plan {plan}: for {name}"
     }
   },
+  "Notifications": {
+    "title": "Notifications",
+    "bell": "Notifications, {count} unread",
+    "tabsLabel": "Kinds",
+    "unread": "New",
+    "empty": "Nothing new here.",
+    "more": "Show more",
+    "tabs": {
+      "all": "All",
+      "game": "Game",
+      "draft": "Draft",
+      "league": "Leagues",
+      "rewards": "Rewards"
+    },
+    "groups": {
+      "today": "Today",
+      "earlier": "Earlier"
+    },
+    "types": {
+      "roundLock": {
+        "title": "Round {round} locks in {hours} h.",
+        "captain": "{team} has no captain.",
+        "injured": "{player} is injured and starts for {team}.",
+        "setCaptain": "Set a captain",
+        "swap": "Swap him"
+      },
+      "draftTurn": {
+        "title": "It's your pick.",
+        "text": "Pick {pick} in {league}.",
+        "action": "Go to the room"
+      },
+      "gift": {
+        "title": "{from} sent you a gift:",
+        "text": "{item}.",
+        "action": "See it"
+      },
+      "achievement": {
+        "title": "New medal: {name}, {tier}.",
+        "text": "You got {reward} Swish.",
+        "action": "Trophy case"
+      },
+      "draftStart": {
+        "soon": "The {league} draft starts in 15 minutes.",
+        "started": "The {league} draft has started.",
+        "text": "Be in the room for your picks, or turn on auto-draft."
+      },
+      "transferPlans": {
+        "title": "Transfers processed in {league}:",
+        "text": "{done} went through, {failed} did not.",
+        "action": "See the report"
+      },
+      "roundResult": {
+        "title": "Round {round} is over:",
+        "text": "{team} scored {points} FPT, place {place} of {teams}.",
+        "action": "See the round"
+      },
+      "leagueJoin": {
+        "title": "{manager} joined {league}.",
+        "text": "Your league has {teams} teams now.",
+        "action": "Open the league"
+      },
+      "challenge": {
+        "title": "Round {round} challenge done:",
+        "text": "you got {reward} Swish.",
+        "textBonus": "{reward} Swish, plus {bonus} for {streak} rounds in a row.",
+        "action": "My record"
+      },
+      "vipReward": {
+        "title": "Place {place} in the VIP League, round {round}:",
+        "text": "{team} got {reward} Swish.",
+        "action": "Open the league"
+      },
+      "duelMatched": {
+        "title": "{opponent} took your duel:",
+        "text": "round {round}, stake {stake} Swish.",
+        "action": "My duels"
+      },
+      "duelResult": {
+        "title": "Duel {result}, round {round}:",
+        "text": "{score} – {opponentScore} against {opponent}, {points} division points.",
+        "action": "My duels",
+        "outcomes": {
+          "win": "won",
+          "loss": "lost",
+          "draw": "drawn"
+        }
+      },
+      "duelRival": {
+        "title": "Round {round}: your rival is {opponent}.",
+        "text": "A free duel, no stake: the higher round score wins."
+      },
+      "duelSeason": {
+        "title": "The duels season is over: {division}",
+        "text": "You finished with {points} division points and get {reward} Swish.",
+        "divisions": {
+          "bronze": "Bronze",
+          "silver": "Silver",
+          "gold": "Gold",
+          "platinum": "Platinum",
+          "diamond": "Diamond",
+          "legend": "Legend"
+        }
+      },
+      "cupTie": {
+        "title": "Cup round {round}: you meet {opponent}",
+        "text": "Game round {gameRound}, {left} left. The higher round score goes through.",
+        "byeTitle": "Cup round {round}: a bye",
+        "byeText": "Your season puts you straight through. {left} left.",
+        "action": "Open the Cup"
+      },
+      "cupResult": {
+        "champion": "You won the SkyHook Cup!",
+        "through": "Through: Cup round {round} won",
+        "out": "Out of the Cup in round {round}",
+        "text": "{score} – {opponentScore} against {opponent}.",
+        "textReward": "{score} – {opponentScore} against {opponent}. {reward} Swish for your run."
+      },
+      "cupDraw": {
+        "inTitle": "You're in the SkyHook Cup",
+        "inText": "With {team}. The draw is at round {drawRound}'s lock, the Cup starts in round {startRound}. You can pick another Classic team until then.",
+        "outTitle": "The SkyHook Cup is coming",
+        "outText": "Save a lineup before round {drawRound} locks to be in the Cup."
+      },
+      "cupReminder": {
+        "title": "Cup round {round} locks in {hours} h",
+        "text": "You meet {opponent} in round {gameRound}: your lineup decides it.",
+        "action": "Set my lineup"
+      },
+      "cupChampion": {
+        "title": "{champion} won the SkyHook Cup",
+        "text": "The last one standing of {entrants} managers."
+      },
+      "miniLeagueDrawn": {
+        "title": "Your new mini league starts in round {round}",
+        "text": "You play {rivals}, everyone twice.",
+        "action": "Open the mini league"
+      },
+      "miniLeagueResult": {
+        "win": "Mini league: you beat {opponent}",
+        "draw": "Mini league: a draw with {opponent}",
+        "loss": "Mini league: you lost to {opponent}",
+        "text": "{score} – {opponentScore} in leg {leg} of 6. You are {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} in the table."
+      },
+      "miniLeagueFinished": {
+        "champion": "You won your mini league!",
+        "title": "Mini league over: you finished {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+        "text": "{points} points.",
+        "textReward": "{points} points and {reward} Swish.",
+        "again": "You're in line for the next one."
+      },
+      "referralJoined": {
+        "title": "{friend} joined with your invite",
+        "text": "When they play {rounds} rounds, you get {rings} Rings.",
+        "action": "Your invites"
+      },
+      "referralReward": {
+        "title": "{friend} played 3 rounds: +{rings} Rings",
+        "text": "Thanks for bringing a friend. They count for the Recruiter medal too."
+      },
+      "referralWelcome": {
+        "title": "Welcome gift: +{rings} Rings",
+        "text": "You played 3 rounds. {referrer} says thanks too.",
+        "action": "Your wallet"
+      }
+    },
+    "settings": {
+      "title": "Notification settings",
+      "intro": "Choose what you want to know and where. The important ones about your team are on from the start.",
+      "error": "Couldn't save. Try again.",
+      "kind": "Kind",
+      "channels": {
+        "in_app": "In the app",
+        "email": "Email",
+        "push": "Push"
+      },
+      "groups": {
+        "game": "Rounds and lineups",
+        "draft": "Draft",
+        "league": "Leagues",
+        "rewards": "Rewards"
+      },
+      "types": {
+        "round_lock": {
+          "label": "Round lock",
+          "hint": "No captain or an injured starter"
+        },
+        "round_result": {
+          "label": "Round result",
+          "hint": "Your points and place"
+        },
+        "draft_turn": {
+          "label": "Your pick",
+          "hint": "When the draft comes to you"
+        },
+        "draft_start": {
+          "label": "Draft start",
+          "hint": "15 minutes before, and when it starts"
+        },
+        "transfer_plans": {
+          "label": "Transfer plans",
+          "hint": "What went through and what didn't"
+        },
+        "league_join": {
+          "label": "New manager",
+          "hint": "In leagues you run"
+        },
+        "gift": {
+          "label": "Gifts",
+          "hint": "When someone sends you one"
+        },
+        "achievement": {
+          "label": "Medals",
+          "hint": "A new tier and its Swish"
+        },
+        "challenge": {
+          "label": "Round challenge",
+          "hint": "Done, with its Swish"
+        },
+        "vip_reward": {
+          "label": "VIP League",
+          "hint": "A top-three place in a round"
+        },
+        "duel_matched": {
+          "label": "Duel taken",
+          "hint": "Someone took your duel"
+        },
+        "duel_result": {
+          "label": "Duel result",
+          "hint": "Won or lost, with its points"
+        },
+        "duel_season": {
+          "label": "Duels season",
+          "hint": "Your division and its reward at the season's end"
+        },
+        "cup_tie": {
+          "label": "Cup tie",
+          "hint": "Who you meet each Cup round"
+        },
+        "cup_result": {
+          "label": "Cup result",
+          "hint": "Through or out, with your reward"
+        },
+        "cup_draw": {
+          "label": "The Cup is coming",
+          "hint": "Before the draw: you're in, or how to get in"
+        },
+        "cup_reminder": {
+          "label": "Cup tie reminder",
+          "hint": "Before your Cup round locks"
+        },
+        "cup_champion": {
+          "label": "Cup champion",
+          "hint": "Who won the Cup"
+        },
+        "mini_league_drawn": {
+          "label": "Mini league drawn",
+          "hint": "Your three rivals and when it starts"
+        },
+        "mini_league_result": {
+          "label": "Mini league result",
+          "hint": "Your meeting after each round"
+        },
+        "mini_league_finished": {
+          "label": "Mini league over",
+          "hint": "Your place and your Swish"
+        },
+        "referral_joined": {
+          "label": "Friend joined",
+          "hint": "Someone signed up with your invite"
+        },
+        "referral_reward": {
+          "label": "Invite reward",
+          "hint": "A friend played enough: your Rings"
+        },
+        "referral_welcome": {
+          "label": "Welcome gift",
+          "hint": "Your Rings for playing after an invite"
+        }
+      },
+      "lead": {
+        "title": "Round reminder",
+        "hint": "How long before a round locks we remind you, if your team misses a captain or has an injured starter.",
+        "hours": "{hours} h"
+      },
+      "quiet": {
+        "title": "Quiet hours",
+        "hint": "No push from 23:00 to 08:00. A draft under way and a round lock always come through."
+      },
+      "push": {
+        "title": "Push in this browser",
+        "hint": "Get notifications even with the site closed. The browser asks for permission once.",
+        "on": "Push is on in this browser.",
+        "denied": "Push is blocked in this browser. Allow notifications for this site in the browser settings, then come back.",
+        "unsupported": "This browser doesn't support push notifications.",
+        "serverOff": "Push isn't available yet.",
+        "turnOn": "Turn on push",
+        "turnOff": "Turn off push",
+        "error": "Couldn't change push. Try again."
+      }
+    },
+    "settingsLink": "Notification settings",
+    "match": {
+      "win": "Win",
+      "loss": "Loss",
+      "draw": "Draw",
+      "against": "vs {opponent}",
+      "mini": "Mini league · leg {leg} of 6 · {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} in the table",
+      "cup": "Cup · round {round}",
+      "cupReward": "Cup · round {round} · {reward} Swish",
+      "duel": "Duel · round {round} · {points} division points"
+    }
+  },
+  "Shop": {
+    "items": {
+      "coach_suit_custom": "Own suit colors",
+      "frame_gold": "Gold frame",
+      "frame_silver": "Silver frame",
+      "frame_ice": "Ice frame",
+      "frame_fire": "Fire frame",
+      "frame_vip": "VIP frame",
+      "theme_court_lines": "Court lines",
+      "theme_club_stripes": "Club stripes",
+      "theme_night": "Night game",
+      "theme_final_four_2027": "Final Four 2027",
+      "box_gold": "Gold box",
+      "box_ice": "Ice box",
+      "box_neon": "Neon box",
+      "box_final_four_2027": "Final Four 2027 box"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",

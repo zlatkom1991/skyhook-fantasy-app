@@ -1310,6 +1310,336 @@
       "line": "Plan {plan}: umesto njega {name}"
     }
   },
+  "Notifications": {
+    "title": "Obaveštenja",
+    "bell": "Obaveštenja, nepročitanih: {count}",
+    "tabsLabel": "Vrste",
+    "unread": "Novo",
+    "empty": "Ovde nema ničeg novog.",
+    "more": "Prikaži još",
+    "tabs": {
+      "all": "Sve",
+      "game": "Igra",
+      "draft": "Draft",
+      "league": "Lige",
+      "rewards": "Nagrade"
+    },
+    "groups": {
+      "today": "Danas",
+      "earlier": "Ranije"
+    },
+    "types": {
+      "roundLock": {
+        "title": "Kolo {round} se zaključava za {hours} h.",
+        "captain": "{team} nema kapitena.",
+        "injured": "{player} je povređen, a starter je u timu {team}.",
+        "setCaptain": "Postavi kapitena",
+        "swap": "Zameni ga"
+      },
+      "draftTurn": {
+        "title": "Na redu si u draftu.",
+        "text": "Pick {pick} u ligi {league}.",
+        "action": "Uđi u sobu"
+      },
+      "gift": {
+        "title": "{from} ti je poslao poklon:",
+        "text": "{item}.",
+        "action": "Pogledaj"
+      },
+      "achievement": {
+        "title": "Nova medalja: {name}, {tier}.",
+        "text": "Dobio si {reward} Swish.",
+        "action": "Vitrina"
+      },
+      "draftStart": {
+        "soon": "Draft lige {league} počinje za 15 minuta.",
+        "started": "Draft lige {league} je počeo.",
+        "text": "Uđi u sobu za svoje pickove ili uključi auto-draft."
+      },
+      "transferPlans": {
+        "title": "Transferi su obrađeni u ligi {league}:",
+        "text": "prošlo {done}, nije prošlo {failed}.",
+        "action": "Izveštaj"
+      },
+      "roundResult": {
+        "title": "Kolo {round} je završeno:",
+        "text": "{team} je osvojio {points} FPT, {place}. mesto od {teams}.",
+        "action": "Pogledaj kolo"
+      },
+      "leagueJoin": {
+        "title": "{manager} je ušao u ligu {league}.",
+        "text": "Tvoja liga sada ima {teams} timova.",
+        "action": "Otvori ligu"
+      },
+      "challenge": {
+        "title": "Izazov kola {round} je ispunjen:",
+        "text": "dobio si {reward} Swish.",
+        "textBonus": "{reward} Swish, plus {bonus} za {streak} kola zaredom.",
+        "action": "Moj učinak"
+      },
+      "vipReward": {
+        "title": "{place}. mesto u VIP ligi, kolo {round}:",
+        "text": "{team} je dobio {reward} Swish.",
+        "action": "Otvori ligu"
+      },
+      "duelMatched": {
+        "title": "{opponent} je prihvatio tvoj duel:",
+        "text": "kolo {round}, ulog {stake} Swish.",
+        "action": "Moji dueli"
+      },
+      "duelResult": {
+        "title": "Duel {result}, kolo {round}:",
+        "text": "{score} – {opponentScore} protiv {opponent}, {points} bodova divizije.",
+        "action": "Moji dueli",
+        "outcomes": {
+          "win": "dobijen",
+          "loss": "izgubljen",
+          "draw": "nerešen"
+        }
+      },
+      "duelRival": {
+        "title": "Kolo {round}: tvoj rival je {opponent}.",
+        "text": "Besplatan duel, bez uloga: pobeđuje veći rezultat kola."
+      },
+      "duelSeason": {
+        "title": "Sezona duela je gotova: {division}",
+        "text": "Završio si sa {points} bodova divizije i dobijaš {reward} Swish.",
+        "divisions": {
+          "bronze": "Bronze",
+          "silver": "Silver",
+          "gold": "Gold",
+          "platinum": "Platinum",
+          "diamond": "Diamond",
+          "legend": "Legend"
+        }
+      },
+      "cupTie": {
+        "title": "Kup, {round}. kolo: igraš protiv {opponent}",
+        "text": "Kolo igre {gameRound}, ostalo je {left}. Dalje ide veći rezultat kola.",
+        "byeTitle": "Kup, {round}. kolo: slobodan si",
+        "byeText": "Tvoja sezona te vodi pravo dalje. Ostalo je {left}.",
+        "action": "Otvori Kup"
+      },
+      "cupResult": {
+        "champion": "Osvojio si SkyHook Kup!",
+        "through": "Prolaz: dobio si {round}. kolo Kupa",
+        "out": "Ispao si iz Kupa u {round}. kolu",
+        "text": "{score} – {opponentScore} protiv {opponent}.",
+        "textReward": "{score} – {opponentScore} protiv {opponent}. {reward} Swish za tvoj put kroz Kup."
+      },
+      "cupDraw": {
+        "inTitle": "U SkyHook Kupu si",
+        "inText": "Sa timom {team}. Žreb je na zaključavanju {drawRound}. kola, Kup kreće u {startRound}. kolu. Do tada možeš da izabereš drugi Classic tim.",
+        "outTitle": "Stiže SkyHook Kup",
+        "outText": "Sačuvaj sastav pre zaključavanja {drawRound}. kola da bi bio u Kupu."
+      },
+      "cupReminder": {
+        "title": "{round}. kolo Kupa se zaključava za {hours} h",
+        "text": "Igraš protiv {opponent} u {gameRound}. kolu: odlučuje tvoj sastav.",
+        "action": "Postavi sastav"
+      },
+      "cupChampion": {
+        "title": "{champion} je osvojio SkyHook Kup",
+        "text": "Poslednji preostali od {entrants} menadžera."
+      },
+      "miniLeagueDrawn": {
+        "title": "Tvoja nova mini liga kreće u {round}. kolu",
+        "text": "Igraš protiv: {rivals}, sa svakim dva puta.",
+        "action": "Otvori mini ligu"
+      },
+      "miniLeagueResult": {
+        "win": "Mini liga: pobedio si {opponent}",
+        "draw": "Mini liga: nerešeno sa {opponent}",
+        "loss": "Mini liga: izgubio si od {opponent}",
+        "text": "{score} – {opponentScore} u {leg}. od 6 kola. Na tabeli si {place}."
+      },
+      "miniLeagueFinished": {
+        "champion": "Osvojio si svoju mini ligu!",
+        "title": "Mini liga je gotova: {place}. mesto",
+        "text": "{points} bodova.",
+        "textReward": "{points} bodova i {reward} Swish.",
+        "again": "U redu si za sledeću."
+      },
+      "referralJoined": {
+        "title": "{friend} se prijavio preko tvog poziva",
+        "text": "Kad odigra {rounds} kola, dobijaš {rings} Rings.",
+        "action": "Tvoji pozivi"
+      },
+      "referralReward": {
+        "title": "{friend} je odigrao 3 kola: +{rings} Rings",
+        "text": "Hvala što si doveo prijatelja. Računa se i za medalju Regruter."
+      },
+      "referralWelcome": {
+        "title": "Poklon dobrodošlice: +{rings} Rings",
+        "text": "Odigrao si 3 kola. {referrer} ti takođe zahvaljuje.",
+        "action": "Tvoj novčanik"
+      }
+    },
+    "settings": {
+      "title": "Podešavanja obaveštenja",
+      "intro": "Izaberi šta želiš da znaš i gde. Važna obaveštenja o tvom timu su uključena od početka.",
+      "error": "Čuvanje nije uspelo. Pokušaj ponovo.",
+      "kind": "Vrsta",
+      "channels": {
+        "in_app": "U aplikaciji",
+        "email": "Email",
+        "push": "Push"
+      },
+      "groups": {
+        "game": "Kolo i postava",
+        "draft": "Draft",
+        "league": "Lige",
+        "rewards": "Nagrade"
+      },
+      "types": {
+        "round_lock": {
+          "label": "Zaključavanje kola",
+          "hint": "Fali kapiten ili je starter povređen"
+        },
+        "round_result": {
+          "label": "Rezultat kola",
+          "hint": "Tvoji poeni i mesto"
+        },
+        "draft_turn": {
+          "label": "Na redu si",
+          "hint": "Kad draft dođe do tebe"
+        },
+        "draft_start": {
+          "label": "Početak drafta",
+          "hint": "15 minuta pre i kad krene"
+        },
+        "transfer_plans": {
+          "label": "Planovi transfera",
+          "hint": "Šta je prošlo, a šta nije"
+        },
+        "league_join": {
+          "label": "Novi menadžer",
+          "hint": "U ligama koje vodiš"
+        },
+        "gift": {
+          "label": "Pokloni",
+          "hint": "Kad ti neko nešto pokloni"
+        },
+        "achievement": {
+          "label": "Medalje",
+          "hint": "Novi nivo i nagrada u Swish"
+        },
+        "challenge": {
+          "label": "Izazov kola",
+          "hint": "Ispunjen, sa nagradom"
+        },
+        "vip_reward": {
+          "label": "VIP liga",
+          "hint": "Mesto među prva tri u kolu"
+        },
+        "duel_matched": {
+          "label": "Duel prihvaćen",
+          "hint": "Neko je prihvatio tvoj duel"
+        },
+        "duel_result": {
+          "label": "Rezultat duela",
+          "hint": "Pobeda ili poraz, sa bodovima"
+        },
+        "duel_season": {
+          "label": "Sezona duela",
+          "hint": "Tvoja divizija i nagrada na kraju sezone"
+        },
+        "cup_tie": {
+          "label": "Meč u Kupu",
+          "hint": "Protiv koga igraš u svakom kolu Kupa"
+        },
+        "cup_result": {
+          "label": "Rezultat u Kupu",
+          "hint": "Prolaz ili ispadanje, sa nagradom"
+        },
+        "cup_draw": {
+          "label": "Stiže Kup",
+          "hint": "Pre žreba: da li si u Kupu ili kako da uđeš"
+        },
+        "cup_reminder": {
+          "label": "Podsetnik za meč u Kupu",
+          "hint": "Pre zaključavanja tvog kola Kupa"
+        },
+        "cup_champion": {
+          "label": "Šampion Kupa",
+          "hint": "Ko je osvojio Kup"
+        },
+        "mini_league_drawn": {
+          "label": "Izvučena mini liga",
+          "hint": "Tvoja tri rivala i kada kreće"
+        },
+        "mini_league_result": {
+          "label": "Rezultat u mini ligi",
+          "hint": "Tvoj meč posle svakog kola"
+        },
+        "mini_league_finished": {
+          "label": "Kraj mini lige",
+          "hint": "Tvoje mesto i tvoj Swish"
+        },
+        "referral_joined": {
+          "label": "Prijatelj se prijavio",
+          "hint": "Neko se prijavio preko tvog poziva"
+        },
+        "referral_reward": {
+          "label": "Nagrada za poziv",
+          "hint": "Prijatelj je odigrao dovoljno: tvoji Rings"
+        },
+        "referral_welcome": {
+          "label": "Poklon dobrodošlice",
+          "hint": "Tvoji Rings za igru posle poziva"
+        }
+      },
+      "lead": {
+        "title": "Podsetnik pred kolo",
+        "hint": "Koliko pre zaključavanja kola te podsećamo, ako tvom timu fali kapiten ili ima povređenog startera.",
+        "hours": "{hours} h"
+      },
+      "quiet": {
+        "title": "Tihi sati",
+        "hint": "Bez push obaveštenja od 23:00 do 08:00. Draft u toku i zaključavanje kola stižu uvek."
+      },
+      "push": {
+        "title": "Push u ovom pregledaču",
+        "hint": "Dobijaj obaveštenja i kad je sajt zatvoren. Pregledač pita za dozvolu samo jednom.",
+        "on": "Push je uključen u ovom pregledaču.",
+        "denied": "Push je blokiran u ovom pregledaču. Dozvoli obaveštenja za ovaj sajt u podešavanjima pregledača, pa se vrati.",
+        "unsupported": "Ovaj pregledač ne podržava push obaveštenja.",
+        "serverOff": "Push još nije dostupan.",
+        "turnOn": "Uključi push",
+        "turnOff": "Isključi push",
+        "error": "Promena nije uspela. Pokušaj ponovo."
+      }
+    },
+    "settingsLink": "Podešavanja obaveštenja",
+    "match": {
+      "win": "Pobeda",
+      "loss": "Poraz",
+      "draw": "Nerešeno",
+      "against": "protiv {opponent}",
+      "mini": "Mini liga · {leg}. od 6 kola · {place}. na tabeli",
+      "cup": "Kup · {round}. kolo",
+      "cupReward": "Kup · {round}. kolo · {reward} Swish",
+      "duel": "Duel · kolo {round} · {points} bodova divizije"
+    }
+  },
+  "Shop": {
+    "items": {
+      "coach_suit_custom": "Sopstvene boje odela",
+      "frame_gold": "Zlatni okvir",
+      "frame_silver": "Srebrni okvir",
+      "frame_ice": "Ledeni okvir",
+      "frame_fire": "Vatreni okvir",
+      "frame_vip": "VIP okvir",
+      "theme_court_lines": "Linije terena",
+      "theme_club_stripes": "Klupske pruge",
+      "theme_night": "Noćna utakmica",
+      "theme_final_four_2027": "Fajnal for 2027",
+      "box_gold": "Zlatni box",
+      "box_ice": "Ledeni box",
+      "box_neon": "Neonski box",
+      "box_final_four_2027": "Fajnal for 2027 box"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",

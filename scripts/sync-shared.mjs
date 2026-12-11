@@ -46,6 +46,9 @@ const FILES = [
   'features/transfers/plan-draft.ts',
   'features/transfers/court-after.ts',
   'features/transfers/market-filter.ts',
+  'features/notifications/types.ts',
+  'features/notifications/match.ts',
+  'features/notifications/view.ts',
 ];
 
 const HEADER =

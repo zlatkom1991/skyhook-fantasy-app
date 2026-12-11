@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
 import { Wallet } from '@/components/currency';
+import { NotificationBell } from '@/components/notifications/bell';
 import { Screen } from '@/components/screen';
 import { AppText, Section } from '@/components/ui';
 import { useGetMeQuery } from '@/features/auth/authApi';
@@ -28,9 +29,10 @@ export default function HomeScreen() {
       <View style={styles.top}>
         <View style={styles.brand}>
           <Image source={require('@/assets/images/nav-logo.svg')} style={styles.logo} contentFit="contain" />
-          <AppText weight="bold" size={22}>
+          <AppText weight="bold" size={22} numberOfLines={1} style={{ flex: 1 }}>
             {t('greeting', { name: user?.username ?? '' })}
           </AppText>
+          <NotificationBell />
         </View>
         {user ? <Wallet swish={user.wallet.swish} rings={user.wallet.rings} /> : null}
       </View>
