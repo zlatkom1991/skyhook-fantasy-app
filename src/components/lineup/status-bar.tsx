@@ -17,7 +17,13 @@ const PHASE: Record<RoundStatus, { dot: string; text: string }> = {
 };
 
 /** One of the bar's lower cells. */
-export type BarCell = { value: string; label: string; tone?: string };
+export type BarCell = {
+  value: string;
+  label: string;
+  tone?: string;
+  // A link-like word beside the value ("View"), and what it opens.
+  action?: { label: string; onPress: () => void };
+};
 
 /**
  * The site's status bar: the round (a tap picks another, when there are
@@ -70,7 +76,7 @@ export function RoundBar({
       </View>
       <View style={styles.row}>
         {cells.map((cell, index) => (
-          <Cell key={cell.label} value={cell.value} label={cell.label} divider={index > 0} tone={cell.tone} />
+          <Cell key={cell.label} {...cell} divider={index > 0} />
         ))}
       </View>
     </View>
@@ -92,38 +98,31 @@ export function StatusBar({
   budget,
   transfers,
   onPickRound,
+  onViewTransfers,
 }: {
   roundNumber: number;
   status: RoundStatus;
   locksAt: string;
   games: readonly ({ tip_off_at?: string } | null | undefined)[];
+  // The round's points: shown here only without transfers (they're in the
+  // live bar once the round is on).
   roundPoints: number | null;
   seasonPoints: number | null;
   // Classic: what's left as if saved now (null: no budget shown).
   budget: number | null;
   transfers: { used: number; limit: number | null } | null;
   onPickRound?: () => void;
+  // The round's transfers listed (once there are any).
+  onViewTransfers?: () => void;
 }) {
-  const t = useTranslations('TeamLineup.statusBar');
   const clock = status === 'finalized' ? undefined : lineupClock(locksAt, games);
-  const cells: BarCell[] = [
-    { value: roundPoints === null ? '—' : String(roundPoints), label: t('stats.roundPoints') },
-    { value: seasonPoints === null ? '—' : String(seasonPoints), label: t('stats.seasonPoints') },
-  ];
-  if (budget !== null && Number.isFinite(budget)) {
-    cells.push({
-      value: formatCredits(budget),
-      label: t('stats.budget'),
-      tone: budget < 0 ? colors.destructive : undefined,
-    });
-  }
-  if (transfers) {
-    cells.push({
-      value: `${transfers.used}/${transfers.limit ?? '∞'}`,
-      label: t('stats.transfers'),
-      tone: transfers.limit !== null && transfers.used > transfers.limit ? colors.destructive : undefined,
-    });
-  }
+  const cells = useRoundCells({
+    roundPoints: transfers ? undefined : roundPoints,
+    seasonPoints,
+    budget,
+    transfers,
+    onViewTransfers,
+  });
   return (
     <RoundBar
       roundNumber={roundNumber}
@@ -132,6 +131,57 @@ export function StatusBar({
       cells={cells}
     />
   );
+}
+
+const GOLD = '#E9CC7A';
+
+/**
+ * The status bar's numbers, as the site's header: the transfers (with a
+ * "View" for the list), the round's points (when given), the season's,
+ * and the budget last, in gold.
+ */
+export function useRoundCells({
+  roundPoints,
+  seasonPoints,
+  budget,
+  transfers,
+  onViewTransfers,
+}: {
+  // Undefined: not shown.
+  roundPoints?: number | null;
+  seasonPoints: number | null;
+  budget: number | null;
+  transfers: { used: number; limit: number | null } | null;
+  onViewTransfers?: () => void;
+}): BarCell[] {
+  const t = useTranslations('TeamLineup');
+  const cells: BarCell[] = [];
+  if (transfers) {
+    cells.push({
+      value: `${transfers.used}/${transfers.limit ?? '∞'}`,
+      label: t('statusBar.stats.transfers'),
+      tone: transfers.limit !== null && transfers.used > transfers.limit ? colors.destructive : undefined,
+      action:
+        onViewTransfers && transfers.used > 0
+          ? { label: t('sections.viewTransfers'), onPress: onViewTransfers }
+          : undefined,
+    });
+  }
+  if (roundPoints !== undefined) {
+    cells.push({ value: roundPoints === null ? '—' : String(roundPoints), label: t('statusBar.stats.roundPoints') });
+  }
+  cells.push({
+    value: seasonPoints === null ? '—' : String(seasonPoints),
+    label: t('statusBar.stats.seasonPoints'),
+  });
+  if (budget !== null && Number.isFinite(budget)) {
+    cells.push({
+      value: `${formatCredits(budget)} CR`,
+      label: t('statusBar.stats.budget'),
+      tone: budget < 0 ? colors.destructive : GOLD,
+    });
+  }
+  return cells;
 }
 
 /** Time left to `to` ("08:59:58", "2d 05:12:40"), ticking every second. */
@@ -148,12 +198,21 @@ export function Countdown({ to, color = 'rgba(255,255,255,0.8)' }: { to: string;
   );
 }
 
-function Cell({ value, label, divider, tone }: { value: string; label: string; divider?: boolean; tone?: string }) {
+function Cell({ value, label, divider, tone, action }: BarCell & { divider?: boolean }) {
   return (
     <View style={[styles.cell, divider && styles.divider]}>
-      <AppText weight="bold" size={13} style={tone ? { color: tone } : undefined}>
-        {value}
-      </AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+        <AppText weight="bold" size={13} style={tone ? { color: tone } : undefined}>
+          {value}
+        </AppText>
+        {action ? (
+          <Pressable accessibilityRole="button" onPress={action.onPress} hitSlop={10}>
+            <AppText weight="semibold" size={11} style={styles.action}>
+              {action.label}
+            </AppText>
+          </Pressable>
+        ) : null}
+      </View>
       <AppText tone="muted" size={8} numberOfLines={1} style={styles.label}>
         {label}
       </AppText>
@@ -241,6 +300,7 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 6, borderRadius: 3 },
   cell: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, backgroundColor: colors.surface },
   label: { textTransform: 'uppercase', letterSpacing: 0.4 },
+  action: { color: GOLD, textDecorationLine: 'underline', textDecorationStyle: 'dotted' },
   courtHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   formation: {
     flexDirection: 'row',

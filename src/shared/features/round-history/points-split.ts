@@ -3,7 +3,9 @@
 
 import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
 import { TRAIT_COLUMN, TRAIT_RATE } from '@/shared/features/lineup/trait-rates';
+import type { DraftSlot } from '@/shared/features/lineup/draft';
 import type { BoostCard, TraitCard } from '@/shared/features/lineup/types';
+import type { RosterPlayer } from '@/shared/features/roster/types';
 import type { RoundHistorySlot, TraitOutcome } from './types';
 
 export type PointsSplit = {
@@ -12,6 +14,8 @@ export type PointsSplit = {
   // What his pick brought (the captaincy or a card) — null without one.
   pick: number | null;
   pickKey: PitchTraitKey | null;
+  // Each pick on its own (the captaincy, each card) with what it brought.
+  picks: { key: PitchTraitKey; points: number }[];
   total: number;
 };
 
@@ -41,9 +45,11 @@ export function slotPointsSplit(
   // added up, the first one's icon shown.
   let pick: number | null = null;
   let pickKey: PitchTraitKey | null = null;
+  const picks: PointsSplit['picks'] = [];
   const add = (key: PitchTraitKey, points: number) => {
     pickKey ??= key;
     pick = (pick ?? 0) + points;
+    picks.push({ key, points: oneDecimal(points) });
   };
   if (slot.is_captain) {
     add(
@@ -61,6 +67,7 @@ export function slotPointsSplit(
     pir: oneDecimal(pir),
     pick: pick === null ? null : oneDecimal(pick),
     pickKey,
+    picks,
     total: oneDecimal(pir + (pick ?? 0)),
   };
 }
@@ -103,11 +110,42 @@ export function draftPointsSplit({
   );
   const pick =
     captaincy || traitCards.length > 0 ? (captaincy ? pir : 0) + cards : null;
+  const picks: PointsSplit['picks'] = [
+    ...(captaincy
+      ? [
+          {
+            key: (isCaptain ? 'captain' : 'extra_captain') as PitchTraitKey,
+            points: oneDecimal(pir),
+          },
+        ]
+      : []),
+    ...traitCards.map((card) => ({
+      key: card,
+      points: oneDecimal((stats?.[TRAIT_COLUMN[card]] ?? 0) * TRAIT_RATE[card]),
+    })),
+  ];
 
   return {
     pir: oneDecimal(pir),
     pick: pick === null ? null : oneDecimal(pick),
     pickKey,
+    picks,
     total: oneDecimal(pir + (pick ?? 0)),
   };
+}
+
+/** draftPointsSplit for a player where he sits in the draft (null: not in it, or not played). */
+export function draftSlotSplit(
+  slot: DraftSlot | undefined,
+  player: RosterPlayer | null,
+): PointsSplit | null {
+  if (!slot || !player) return null;
+  return draftPointsSplit({
+    points: player.round_points,
+    stats: player.round_stats,
+    benched: slot.slot === 'bench' && !slot.isSixthMan,
+    isCaptain: slot.isCaptain,
+    isExtraCaptain: Boolean(slot.isExtraCaptain),
+    traitCards: slot.traitCards,
+  });
 }

@@ -136,6 +136,9 @@ export type RoundHistory = {
   slots: RoundHistorySlot[];
   // A finished round at a glance; null while it's still on.
   summary?: RoundSummary | null;
+  // The transfers made for the round, once it has started (while it's on
+  // too, those in with their points so far); null before.
+  transfers?: RoundSummary['transfers'] | null;
   // The coach's tactic and where it stands; null without one.
   coach_tactic?: (CoachTacticStanding & { tactic: CoachTactic }) | null;
   // Another team's round (public): the viewer's own team in the same

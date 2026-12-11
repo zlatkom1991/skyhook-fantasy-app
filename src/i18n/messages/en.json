@@ -311,6 +311,7 @@
       "locksIn": "Locks in",
       "budget": "Budget",
       "transfers": "Transfers",
+      "viewTransfers": "View",
       "season": "Season pts",
       "market": "Market",
       "schedule": "Schedule",
@@ -574,6 +575,7 @@
       "loading": "Loading…",
       "tabOverview": "Overview",
       "tabGame": "Game",
+      "roundPoints": "This round",
       "game": {
         "title": "Game",
         "pickRound": "Pick a round",
@@ -935,6 +937,27 @@
       "dismiss": "Dismiss the plan",
       "applied": "Plan applied. Check it and save.",
       "skipped": "Plan applied, but {count, plural, one {# transfer was} other {# transfers were}} skipped: the player is no longer in your lineup."
+    },
+    "liveBar": {
+      "live": "Live",
+      "nextGame": "Next game in",
+      "round": "Round {round}",
+      "points": "pts",
+      "starters": "Starters",
+      "bench": "Bench",
+      "traits": "Traits",
+      "coach": "Coach",
+      "tactic": "Tactic",
+      "short": {
+        "starters": "S",
+        "bench": "B",
+        "traits": "T",
+        "coach": "HC"
+      },
+      "played": "{played}/{players} played",
+      "playedLong": "{played} of {players} players have played",
+      "open": "Show the round's points",
+      "close": "Hide the round's points"
     }
   },
   "Team": {

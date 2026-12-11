@@ -21,7 +21,9 @@ import { useGetPlayerSummaryQuery } from '@/features/players/playersApi';
 import type { useLineupEditor } from '@/features/lineup/use-lineup-editor';
 import type { Jersey } from '@/features/teams/types';
 import { ART } from '@/shared/art';
+import { pitchTraitEntry } from '@/shared/features/lineup/pitch-trait-catalog';
 import { canRemoveTrait } from '@/shared/features/lineup/trait-swap';
+import type { PointsSplit } from '@/shared/features/round-history/points-split';
 import { displayClubName, splitPlayerName } from '@/shared/features/players/player-name';
 import { playerPositions } from '@/shared/features/players/positions';
 import type { PlayerPosition, PlayerStatus, PlayerSummary } from '@/shared/features/players/types';
@@ -86,6 +88,7 @@ export function PlayerSheet({
   initialTab = 'overview',
   initialRound,
   live = false,
+  roundSplit,
   onClose,
 }: {
   player: SheetPlayer | null;
@@ -100,6 +103,9 @@ export function PlayerSheet({
   initialRound?: number;
   // The round is under way: his numbers refresh while the sheet is open.
   live?: boolean;
+  // His points this round as his card splits them (once he has played):
+  // shown on top, each pick with what it brought.
+  roundSplit?: PointsSplit | null;
   onClose: () => void;
 }) {
   const insets = useSafeAreaInsets();
@@ -117,6 +123,7 @@ export function PlayerSheet({
             initialTab={initialTab}
             initialRound={initialRound}
             live={live}
+            roundSplit={roundSplit}
           />
         ) : null}
       </View>
@@ -133,6 +140,7 @@ function Body({
   initialTab,
   initialRound,
   live,
+  roundSplit,
 }: {
   player: SheetPlayer;
   teamId: number;
@@ -142,6 +150,7 @@ function Body({
   initialTab: SheetTab;
   initialRound?: number;
   live: boolean;
+  roundSplit?: PointsSplit | null;
 }) {
   const t = useTranslations('TeamLineup');
   const [tab, setTab] = useState<SheetTab>(initialTab);
@@ -188,6 +197,8 @@ function Body({
           </AppText>
         </View>
       </View>
+
+      {roundSplit ? <RoundSplitStrip split={roundSplit} /> : null}
 
       <View style={styles.tabs} accessibilityRole="tablist">
         {(['overview', 'game'] as const).map((value) => (
@@ -282,6 +293,43 @@ function Overview({
 }
 
 /**
+ * His points this round, as his card splits them: PIR as it counts,
+ * each pick (the captaincy, each trait card) by name with what it
+ * brought, and the total.
+ */
+function RoundSplitStrip({ split }: { split: PointsSplit }) {
+  const t = useTranslations('TeamLineup');
+  const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
+  const cells = [
+    { key: 'pir', label: t('history.split.pir'), value: String(split.pir), strong: false },
+    ...split.picks.map(({ key, points }) => {
+      const entry = pitchTraitEntry(key);
+      return { key, label: entry ? t(entry.nameKey) : key, value: signed(points), strong: false };
+    }),
+    { key: 'total', label: t('history.split.total'), value: String(split.total), strong: true },
+  ];
+  return (
+    <View style={styles.split}>
+      <AppText weight="semibold" size={10} tone="muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+        {t('playerDialog.roundPoints')}
+      </AppText>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {cells.map((cell) => (
+          <View key={cell.key} style={[styles.splitCell, cell.strong && { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+            <AppText weight="bold" size={14} style={{ fontVariant: ['tabular-nums'] }}>
+              {cell.value}
+            </AppText>
+            <AppText size={9} tone="muted" numberOfLines={1} style={{ textTransform: 'uppercase' }}>
+              {cell.label}
+            </AppText>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/**
  * His picks in the editor: the ones he holds (a tap takes one off), and
  * the others he may take now (a tap gives it, traded when he has no room).
  */
@@ -342,6 +390,23 @@ const styles = StyleSheet.create({
   jersey: { backgroundColor: colors.row, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' },
   identity: { flex: 1, minWidth: 0, justifyContent: 'center', gap: 2, paddingHorizontal: 14, paddingVertical: 10 },
   flag: { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  split: {
+    gap: 6,
+    padding: 10,
+    borderRadius: radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  splitCell: {
+    flexGrow: 1,
+    minWidth: 60,
+    alignItems: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 6,
+    borderRadius: radius.sm,
+    backgroundColor: 'rgba(255,255,255,0.04)',
+  },
   tabs: { flexDirection: 'row', padding: 3, gap: 3, borderRadius: radius.md, backgroundColor: colors.row },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 34, borderRadius: radius.sm },
   tabActive: { backgroundColor: 'rgba(255, 255, 255, 0.12)' },

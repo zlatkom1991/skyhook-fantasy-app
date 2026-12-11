@@ -5,7 +5,8 @@ import { useTranslations } from 'use-intl';
 import { BoosterBanner } from '@/components/lineup/boosters';
 import { BenchLayout, benchCardSize, CourtFrame, STARTER_HEIGHT, STARTER_SIZE } from '@/components/lineup/lineup-court';
 import { CoachCard, EmptyCard, PlayerCard } from '@/components/lineup/player-card';
-import { RoundBar, type BarCell } from '@/components/lineup/status-bar';
+import { TransfersSheet } from '@/components/lineup/live-bar';
+import { RoundBar, useRoundCells, type BarCell } from '@/components/lineup/status-bar';
 import { PlayerSheet, type SheetPlayer } from '@/components/player/player-sheet';
 import { AppText } from '@/components/ui';
 import { cardHeight } from '@/features/lineup/court-layout';
@@ -45,10 +46,15 @@ export function RoundView({
   court,
   width,
   onPickRound,
+  own,
 }: {
   teamId: number;
   roundId: number;
   live: boolean;
+  // The current round under way, the team's own: its transfers (a tap
+  // lists them) and budget where the round's points were (the live bar
+  // at the bottom has them).
+  own?: { transfers: { used: number; limit: number | null } | null; budget: number | null };
   jersey: Jersey;
   suit?: CoachSuit | null;
   court: string;
@@ -56,12 +62,15 @@ export function RoundView({
   onPickRound: () => void;
 }) {
   const t = useTranslations('TeamLineup');
+  const [transfersOpen, setTransfersOpen] = useState(false);
   const { data: history, isLoading, isError } = useGetRoundHistoryQuery(
     { teamId, roundId },
     { pollingInterval: live ? LIVE_POLL_MS : 0, skipPollingIfUnfocused: true },
   );
   // The player opened, on his game when he has points this round.
-  const [viewing, setViewing] = useState<{ player: SheetPlayer; played: boolean } | null>(null);
+  const [viewing, setViewing] = useState<{ player: SheetPlayer; played: boolean; slot: RoundHistorySlot } | null>(
+    null,
+  );
 
   if (isLoading) {
     return <ActivityIndicator color={colors.muted} style={{ marginTop: 32 }} />;
@@ -77,7 +86,13 @@ export function RoundView({
   return (
     <View style={{ gap: 12 }}>
       <View style={styles.pad}>
-        <HistoryBar history={history} live={live} onPickRound={onPickRound} />
+        <HistoryBar
+          history={history}
+          live={live}
+          onPickRound={onPickRound}
+          own={live ? own : undefined}
+          onViewTransfers={() => setTransfersOpen(true)}
+        />
       </View>
       {history.boost_card_activated ? (
         <View style={styles.pad}>
@@ -104,20 +119,46 @@ export function RoundView({
         initialTab={viewing?.played ? 'game' : 'overview'}
         initialRound={history.round.round_number}
         live={live}
+        roundSplit={
+          viewing ? slotPointsSplit(viewing.slot, history.trait_outcomes, history.boost_card_activated) : null
+        }
         onClose={() => setViewing(null)}
+      />
+      <TransfersSheet
+        teamId={teamId}
+        roundId={roundId}
+        open={transfersOpen}
+        onClose={() => setTransfersOpen(false)}
       />
     </View>
   );
 }
 
 /** The round, its phase (live with the clock to the next tip-off, or over) and its points. */
-function HistoryBar({ history, live, onPickRound }: { history: RoundHistory; live: boolean; onPickRound: () => void }) {
+function HistoryBar({
+  history,
+  live,
+  onPickRound,
+  own,
+  onViewTransfers,
+}: {
+  history: RoundHistory;
+  live: boolean;
+  onPickRound: () => void;
+  own?: { transfers: { used: number; limit: number | null } | null; budget: number | null };
+  onViewTransfers: () => void;
+}) {
   const t = useTranslations('TeamLineup');
   const next = live ? nextTipOff(history.slots.map((slot) => slot.round_game)) : undefined;
-  const cells: BarCell[] = [
-    { value: history.points === null ? '—' : String(history.points), label: t('statusBar.stats.roundPoints') },
-    { value: String(history.season_points), label: t('statusBar.stats.seasonPoints') },
-  ];
+  // Your round under way: the transfers and budget where the round's
+  // points were (they're in the live bar); any other: its points.
+  const cells: BarCell[] = useRoundCells({
+    roundPoints: own?.transfers ? undefined : history.points,
+    seasonPoints: history.season_points,
+    budget: own?.budget ?? null,
+    transfers: own?.transfers ?? null,
+    onViewTransfers,
+  });
   if (history.summary?.rank) {
     cells.push({ value: `#${history.summary.rank}`, label: t('sections.globalRank') });
   }
@@ -149,7 +190,7 @@ function Pitch({
   suit?: CoachSuit | null;
   court: string;
   width: number;
-  onOpen: (viewing: { player: SheetPlayer; played: boolean }) => void;
+  onOpen: (viewing: { player: SheetPlayer; played: boolean; slot: RoundHistorySlot }) => void;
 }) {
   const t = useTranslations('TeamLineup');
   // Each slot's spot in its group, as the editor places them.
@@ -174,7 +215,7 @@ function Pitch({
     const player = toRosterPlayer(slot);
     const started = over || Boolean(slot.playing) || startedAlready(slot);
     return (
-      <Pressable accessibilityRole="button" onPress={() => onOpen({ player: toSheetPlayer(slot), played: slot.points != null })}>
+      <Pressable accessibilityRole="button" onPress={() => onOpen({ player: toSheetPlayer(slot), played: slot.points != null, slot })}>
         <PlayerCard
           player={player}
           jersey={jersey}
@@ -234,6 +275,7 @@ function Pitch({
                         pir: coachPoints,
                         pick: breakdown?.coach_tactic_points ?? null,
                         pickKey: null,
+                        picks: [],
                         total: coachPoints + (breakdown?.coach_tactic_points ?? 0),
                       }
                 }

@@ -7,6 +7,7 @@ import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
 import { benchCardSize, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { LiveBar, TransfersSheet } from '@/components/lineup/live-bar';
 import { RoundPicker } from '@/components/lineup/round-picker';
 import { RoundView } from '@/components/lineup/round-view';
 import { CourtHeader, StatusBar } from '@/components/lineup/status-bar';
@@ -31,6 +32,7 @@ import type { TeamDetail } from '@/features/teams/types';
 import type { PitchTraitKey } from '@/shared/features/lineup/pitch-trait-catalog';
 import type { BoostCard, Lineup } from '@/shared/features/lineup/types';
 import type { SlotTarget } from '@/shared/features/lineup/draft';
+import { draftSlotSplit } from '@/shared/features/round-history/points-split';
 import { formatCredits } from '@/shared/features/players/credits';
 import type { Coach, RosterPlayer } from '@/shared/features/roster/types';
 import { colors, radius } from '@/lib/theme';
@@ -165,6 +167,10 @@ function Editor({
   // A new plan that starts by selling this player (from his sheet).
   const [sellFirst, setSellFirst] = useState<number | undefined>(undefined);
   const [planDirty, setPlanDirty] = useState(false);
+  // The round's transfers, listed from the status bar.
+  const [transfersOpen, setTransfersOpen] = useState(false);
+  // The save bar's height, for the live bar to float over it.
+  const [saveBarHeight, setSaveBarHeight] = useState(0);
 
   /** Saves the lineup; whether it went through. */
   const onSave = async () => {
@@ -238,6 +244,7 @@ function Editor({
     ]);
   };
   const inTransfers = plan !== null;
+  const saveBarShown = !inTransfers && Boolean(editor.dirty || error || editor.refusal);
 
   const focusedActions: SheetAction[] = [];
   if (focused && canBuy && !readOnly && !focused.locked) {
@@ -299,6 +306,10 @@ function Editor({
             court={team.court}
             width={width}
             onPickRound={() => setRoundsOpen(true)}
+            own={{
+              transfers: canBuy ? team.transfers : null,
+              budget: team.format === 'points' ? team.budget_remaining : null,
+            }}
           />
         ) : null}
         {/* Kept mounted while another round is shown, so unsaved edits stay. */}
@@ -315,6 +326,7 @@ function Editor({
               budget={canBuy ? editor.budget : null}
               transfers={canBuy ? editor.transfers : null}
               onPickRound={() => setRoundsOpen(true)}
+              onViewTransfers={() => setTransfersOpen(true)}
             />
             {/* Between game days: who may still move. */}
             {round.status === 'locked' && !readOnly ? (
@@ -470,13 +482,35 @@ function Editor({
         jersey={team.jersey}
         editor={readOnly ? undefined : editor}
         initialTab={focused?.locked ? 'game' : 'overview'}
+        roundSplit={draftSlotSplit(
+          editor.draft.slots.find((slot) => slot.playerId === focused?.player.id),
+          focused ?? null,
+        )}
         live={roundLocked}
         actions={focusedActions}
         onClose={() => editor.setFocused(null)}
       />
 
-      {!inTransfers && (editor.dirty || error || editor.refusal) ? (
-        <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
+      {/* While the round is on (live, or between game days): its points so far. */}
+      {round?.status === 'locked' && pastRound === null && !inTransfers ? (
+        <LiveBar
+          teamId={team.id}
+          roundId={lineup.round_id}
+          live={live}
+          bottom={(saveBarShown && saveBarHeight > 0 ? saveBarHeight : insets.bottom) + 10}
+        />
+      ) : null}
+      <TransfersSheet
+        teamId={team.id}
+        roundId={lineup.round_id}
+        open={transfersOpen}
+        onClose={() => setTransfersOpen(false)}
+      />
+
+      {saveBarShown ? (
+        <View
+          onLayout={(event) => setSaveBarHeight(event.nativeEvent.layout.height)}
+          style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
               {error || editor.refusal ? (
             <AppText size={13} style={{ color: colors.destructive }}>
               {error ?? tLineup(`editor.${editor.refusal}`)}

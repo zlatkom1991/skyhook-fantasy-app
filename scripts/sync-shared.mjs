@@ -33,6 +33,7 @@ const FILES = [
   'features/teams/types.ts',
   'features/round-history/types.ts',
   'features/round-history/points-split.ts',
+  'features/round-history/live-breakdown.ts',
   'features/players/buy-state.ts',
   'features/players/types.ts',
   'features/players/positions.ts',

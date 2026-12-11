@@ -311,6 +311,7 @@
       "locksIn": "Zaključava se za",
       "budget": "Budžet",
       "transfers": "Transferi",
+      "viewTransfers": "Pogledaj",
       "season": "Poeni u sezoni",
       "market": "Market",
       "schedule": "Raspored",
@@ -574,6 +575,7 @@
       "loading": "Učitavanje…",
       "tabOverview": "Pregled",
       "tabGame": "Utakmica",
+      "roundPoints": "Ovo kolo",
       "game": {
         "title": "Utakmica",
         "pickRound": "Izaberi kolo",
@@ -935,6 +937,27 @@
       "dismiss": "Odbaci plan",
       "applied": "Plan primenjen. Proveri i sačuvaj.",
       "skipped": "Plan primenjen, ali {count, plural, one {# transfer je preskočen} few {# transfera su preskočena} other {# transfera je preskočeno}}: igrač više nije u postavi."
+    },
+    "liveBar": {
+      "live": "Uživo",
+      "nextGame": "Sledeća utakmica za",
+      "round": "Kolo {round}",
+      "points": "poena",
+      "starters": "Starteri",
+      "bench": "Klupa",
+      "traits": "Traitovi",
+      "coach": "Trener",
+      "tactic": "Taktika",
+      "short": {
+        "starters": "S",
+        "bench": "K",
+        "traits": "T",
+        "coach": "HC"
+      },
+      "played": "{played}/{players} odigrali",
+      "playedLong": "Odigralo {played} od {players} igrača",
+      "open": "Prikaži poene kola",
+      "close": "Sakrij poene kola"
     }
   },
   "Team": {
