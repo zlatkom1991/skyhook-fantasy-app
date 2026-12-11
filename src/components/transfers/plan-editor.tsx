@@ -3,7 +3,9 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import { useTranslations } from 'use-intl';
 
 import { Countdown } from '@/components/lineup/status-bar';
+import { GuideLink } from '@/components/transfers/guide';
 import { PlanWorkspace } from '@/components/transfers/plan-workspace';
+import { ProcessedRound } from '@/components/transfers/report';
 import { AppText } from '@/components/ui';
 import {
   useGetTransferMarketQuery,
@@ -33,7 +35,6 @@ export function ModeTabs({
   const { data } = useGetTransferPlansQuery({ teamId });
   const transferWindow = data?.window;
   const open = Boolean(transferWindow?.open && transferWindow.limit > 0);
-  const off = Boolean(data) && !open && !transfers;
   return (
     <View style={styles.modes} accessibilityRole="tablist">
       <Pressable
@@ -47,14 +48,13 @@ export function ModeTabs({
       </Pressable>
       <Pressable
         accessibilityRole="tab"
-        accessibilityState={{ selected: transfers, disabled: off }}
-        disabled={off}
+        accessibilityState={{ selected: transfers }}
         onPress={() => onChange(true)}
         style={[styles.mode, transfers && styles.modeActive]}>
         <AppText
           weight="bold"
           size={12}
-          style={[styles.modeText, transfers && styles.modeTextActive, off && { color: 'rgba(255,255,255,0.35)' }]}>
+          style={[styles.modeText, transfers && styles.modeTextActive]}>
           {t('transfers')}
         </AppText>
         {data ? (
@@ -92,10 +92,13 @@ export function TransferPlanEditor({
   width,
   active,
   initialSell,
+  leagueId,
   onSelect,
   onDirtyChange,
 }: {
   teamId: number;
+  // The team's draft league (its transfers, round by round).
+  leagueId: number | null;
   jersey: Jersey;
   suit?: CoachSuit | null;
   court: string;
@@ -111,6 +114,8 @@ export function TransferPlanEditor({
   const { data: market } = useGetTransferMarketQuery({ teamId });
   const [orderPlans, ordering] = useOrderTransferPlansMutation();
   const [notice, setNotice] = useState<{ text: string; bad: boolean } | null>(null);
+  // A processed round looked back at (null: the coming round's plans).
+  const [pastRound, setPastRound] = useState<number | null>(null);
   useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => setNotice(null), 3000);
@@ -121,17 +126,49 @@ export function TransferPlanEditor({
   if (!overview || !market || !transferWindow) {
     return <ActivityIndicator color={colors.muted} style={{ marginTop: 32 }} />;
   }
+  const top = (
+    <View style={[styles.pad, { gap: 10 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        {transferWindow.round && pastRound === null ? (
+          <AppText weight="bold" size={13} style={{ color: 'rgba(255,255,255,0.8)' }}>
+            {t('round', { number: transferWindow.round.round_number })}
+          </AppText>
+        ) : (
+          <View />
+        )}
+        <GuideLink />
+      </View>
+      {overview.processed_rounds.length > 0 ? (
+        <RoundChips rounds={overview.processed_rounds} value={pastRound} onChange={setPastRound} />
+      ) : null}
+    </View>
+  );
+
+  if (pastRound !== null) {
+    return (
+      <View style={{ gap: 12 }}>
+        {top}
+        <View style={styles.pad}>
+          <ProcessedRound teamId={teamId} leagueId={leagueId} roundId={pastRound} />
+        </View>
+      </View>
+    );
+  }
+
   if (!transferWindow.open || transferWindow.limit === 0) {
     return (
-      <View style={[styles.pad, { paddingTop: 8 }]}>
-        <View style={styles.closed}>
-          <AppText size={14} style={{ color: 'rgba(255,255,255,0.75)' }}>
-            {transferWindow.round_under_way
-              ? t('underWay', { round: transferWindow.round_under_way.round_number })
-              : transferWindow.round && transferWindow.limit === 0
-                ? t('noTransfers')
-                : t('closed')}
-          </AppText>
+      <View style={{ gap: 12 }}>
+        {top}
+        <View style={styles.pad}>
+          <View style={styles.closed}>
+            <AppText size={14} style={{ color: 'rgba(255,255,255,0.75)' }}>
+              {transferWindow.round_under_way
+                ? t('underWay', { round: transferWindow.round_under_way.round_number })
+                : transferWindow.round && transferWindow.limit === 0
+                  ? t('noTransfers')
+                  : t('closed')}
+            </AppText>
+          </View>
         </View>
       </View>
     );
@@ -150,12 +187,8 @@ export function TransferPlanEditor({
 
   return (
     <View style={{ gap: 12 }}>
+      {top}
       <View style={[styles.pad, { gap: 10 }]}>
-        {transferWindow.round ? (
-          <AppText weight="bold" size={13} style={{ color: 'rgba(255,255,255,0.8)' }}>
-            {t('round', { number: transferWindow.round.round_number })}
-          </AppText>
-        ) : null}
         <PlanTabs
           plans={plans}
           active={plan ? plan.id : 'new'}
@@ -189,6 +222,45 @@ export function TransferPlanEditor({
         onNotice={(text) => setNotice({ text, bad: false })}
       />
     </View>
+  );
+}
+
+/**
+ * Which round's transfers: the coming one's plans, or a processed one's
+ * report (the site's round select, as chips).
+ */
+function RoundChips({
+  rounds,
+  value,
+  onChange,
+}: {
+  rounds: { id: number; round_number: number | null }[];
+  value: number | null;
+  onChange: (roundId: number | null) => void;
+}) {
+  const t = useTranslations('Transfers.card');
+  const options = [
+    { id: null as number | null, label: t('coming') },
+    ...rounds.map((round) => ({ id: round.id as number | null, label: t('roundOption', { number: round.round_number ?? '' }) })),
+  ];
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+      {options.map((option) => {
+        const picked = option.id === value;
+        return (
+          <Pressable
+            key={String(option.id)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: picked }}
+            onPress={() => onChange(option.id)}
+            style={[styles.chip, picked && styles.chipPicked]}>
+            <AppText weight="semibold" size={12} style={picked ? { color: colors.background } : undefined}>
+              {option.label}
+            </AppText>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
   );
 }
 
@@ -292,6 +364,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,255,255,0.12)',
   },
   tabActive: { borderColor: 'rgba(56,189,248,0.6)', backgroundColor: colors.highlight },
+  chip: { paddingHorizontal: 12, height: 30, borderRadius: 999, backgroundColor: colors.row, justifyContent: 'center' },
+  chipPicked: { backgroundColor: colors.foreground },
   arrow: {
     width: 32,
     height: 32,

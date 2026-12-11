@@ -292,6 +292,7 @@ function Editor({
             width={width}
             active={plan}
             initialSell={plan === 'new' ? sellFirst : undefined}
+            leagueId={team.leagues?.[0]?.id ?? null}
             onSelect={(next, force) => goTo(next, undefined, force)}
             onDirtyChange={setPlanDirty}
           />

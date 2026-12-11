@@ -1,4 +1,5 @@
 import type {
+  LeagueTransfers,
   PlanCheck,
   PlanMoveInput,
   TransferMarket,
@@ -59,6 +60,15 @@ export const transfersApi = api.injectEndpoints({
       transformResponse: (response: Envelope<TransferMarket>) => response.data,
       providesTags: (_result, _error, { teamId }) => [{ type: 'TransferPlans', id: `market-${teamId}` }],
     }),
+    // A draft league's transfers in a processed round (the latest, without one).
+    getLeagueTransfers: builder.query<LeagueTransfers, { leagueId: number; roundId?: number }>({
+      query: ({ leagueId, roundId }) => ({
+        url: `/leagues/${leagueId}/transfers`,
+        params: roundId ? { round_id: roundId } : undefined,
+      }),
+      transformResponse: (response: Envelope<LeagueTransfers>) => response.data,
+      providesTags: (_result, _error, { leagueId }) => [{ type: 'TransferPlans', id: `league-${leagueId}` }],
+    }),
   }),
 });
 
@@ -70,4 +80,5 @@ export const {
   useDeleteTransferPlanMutation,
   useOrderTransferPlansMutation,
   useGetTransferMarketQuery,
+  useGetLeagueTransfersQuery,
 } = transfersApi;

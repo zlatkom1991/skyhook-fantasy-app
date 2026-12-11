@@ -35,6 +35,8 @@ export type TeamDetail = FantasyTeam & {
   // Classic: this round's transfers so far and its limit (null: none).
   transfers: { used: number; limit: number | null } | null;
   budget_remaining: number | null;
+  // Its leagues (a draft team: the one it was drafted in).
+  leagues?: { id: number; name: string }[];
   season: FantasyTeam['season'] & {
     current_round_id: number | null;
     // live: a game of the round is on, and every lineup holds till it ends.
