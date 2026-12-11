@@ -40,6 +40,11 @@ const FILES = [
   'features/players/player-name.ts',
   'features/roster/types.ts',
   'features/euroleague-teams/types.ts',
+  'features/draft/types.ts',
+  'features/transfers/types.ts',
+  'features/transfers/plan-draft.ts',
+  'features/transfers/court-after.ts',
+  'features/transfers/market-filter.ts',
 ];
 
 const HEADER =

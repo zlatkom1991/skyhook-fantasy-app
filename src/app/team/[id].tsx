@@ -14,7 +14,8 @@ import { ActiveBooster, BoosterGrid, BoosterSheet } from '@/components/lineup/bo
 import { PickArt, TacticSheet, TraitRail, TraitSheet } from '@/components/lineup/picks';
 import { PlayerCard } from '@/components/lineup/player-card';
 import { CoachSheet } from '@/components/player/coach-sheet';
-import { PlayerSheet, sheetPlayerOf } from '@/components/player/player-sheet';
+import { PlayerSheet, sheetPlayerOf, type SheetAction } from '@/components/player/player-sheet';
+import { ModeTabs, TransferPlanEditor } from '@/components/transfers/plan-editor';
 import { CARD } from '@/features/lineup/court-layout';
 import { AppText, Button } from '@/components/ui';
 import { MarketSheet } from '@/components/lineup/market';
@@ -115,6 +116,7 @@ function Editor({
 }) {
   const t = useTranslations('App.team');
   const tLineup = useTranslations('TeamLineup');
+  const tTransfers = useTranslations('Transfers.editor');
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   // A Classic team buys its own players (a draft team's come from its league).
@@ -156,6 +158,13 @@ function Editor({
   const focused = editor.focused !== null ? editor.playersById.get(editor.focused) : undefined;
   const dragged = editor.dragging !== null ? editor.playersById.get(editor.dragging) : undefined;
   const draggedSlot = editor.draft.slots.find((slot) => slot.playerId === editor.dragging);
+  // A draft team's transfers mode: the plan open ('new' for a new one),
+  // or null for the lineup.
+  const isDraft = team.format === 'draft';
+  const [plan, setPlan] = useState<number | 'new' | null>(null);
+  // A new plan that starts by selling this player (from his sheet).
+  const [sellFirst, setSellFirst] = useState<number | undefined>(undefined);
+  const [planDirty, setPlanDirty] = useState(false);
 
   /** Saves the lineup; whether it went through. */
   const onSave = async () => {
@@ -184,7 +193,22 @@ function Editor({
   // Leaving with changes not saved asks first: stay, leave them, or save
   // and leave.
   const [leaving, setLeaving] = useState(false);
-  usePreventRemove(editor.dirty && !leaving, ({ repeat }) => {
+  usePreventRemove((editor.dirty || planDirty) && !leaving, ({ repeat }) => {
+    if (plan !== null) {
+      // An unsaved plan: stay or leave it (it saves from its own card).
+      Alert.alert(tLineup('unsavedChanges.title'), t('unsavedText'), [
+        { text: tLineup('unsavedChanges.stay'), style: 'cancel' },
+        {
+          text: tLineup('unsavedChanges.leave'),
+          style: 'destructive',
+          onPress: () => {
+            setLeaving(true);
+            repeat();
+          },
+        },
+      ]);
+      return;
+    }
     const leave = () => {
       setLeaving(true);
       repeat();
@@ -196,6 +220,49 @@ function Editor({
     ]);
   });
 
+  // Another plan, or back to the lineup: an unsaved plan asks first
+  // (`force`: just saved or deleted, nothing to lose).
+  const goTo = (next: number | 'new' | null, sell?: number, force = false) => {
+    const go = () => {
+      setPlanDirty(false);
+      setSellFirst(sell);
+      setPlan(next);
+    };
+    if (force || !planDirty || next === plan) {
+      go();
+      return;
+    }
+    Alert.alert(tLineup('unsavedChanges.title'), t('unsavedText'), [
+      { text: tLineup('unsavedChanges.stay'), style: 'cancel' },
+      { text: tLineup('unsavedChanges.leave'), style: 'destructive', onPress: go },
+    ]);
+  };
+  const inTransfers = plan !== null;
+
+  const focusedActions: SheetAction[] = [];
+  if (focused && canBuy && !readOnly && !focused.locked) {
+    focusedActions.push({
+      label: t('sellFor', {
+        amount: formatCredits(focused.sell_price ?? focused.purchase_price ?? focused.credits ?? 0),
+      }),
+      variant: 'danger',
+      onPress: () => editor.release(focused.player.id),
+    });
+  }
+  if (focused && isDraft && focused.id > 0) {
+    // A draft team sells through a plan: a new one opens with him on sale.
+    focusedActions.push({
+      label: tTransfers('action.sell'),
+      variant: 'danger',
+      onPress: () => {
+        const id = focused.player.id;
+        editor.setFocused(null);
+        // After his sheet is gone: the plan opens the market for his replacement.
+        setTimeout(() => goTo('new', id), 400);
+      },
+    });
+  }
+
   return (
     <View ref={root} collapsable={false} style={{ flex: 1 }}>
       <ScrollView
@@ -204,7 +271,25 @@ function Editor({
         contentContainerStyle={{ paddingBottom: 140 + insets.bottom }}
         contentInsetAdjustmentBehavior="automatic"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} />}>
-        {shownRound !== null ? (
+        {isDraft ? (
+          <View style={[styles.pad, { paddingTop: 8, paddingBottom: inTransfers ? 12 : 0 }]}>
+            <ModeTabs teamId={team.id} transfers={inTransfers} onChange={(on) => goTo(on ? (plan ?? 'new') : null)} />
+          </View>
+        ) : null}
+        {inTransfers ? (
+          <TransferPlanEditor
+            teamId={team.id}
+            jersey={team.jersey}
+            suit={team.coach_suit}
+            court={team.court}
+            width={width}
+            active={plan}
+            initialSell={plan === 'new' ? sellFirst : undefined}
+            onSelect={(next, force) => goTo(next, undefined, force)}
+            onDirtyChange={setPlanDirty}
+          />
+        ) : null}
+        {shownRound !== null && !inTransfers ? (
           <RoundView
             teamId={team.id}
             roundId={shownRound}
@@ -217,7 +302,7 @@ function Editor({
           />
         ) : null}
         {/* Kept mounted while another round is shown, so unsaved edits stay. */}
-        <View style={shownRound !== null ? { display: 'none' } : undefined}>
+        <View style={shownRound !== null || inTransfers ? { display: 'none' } : undefined}>
         {round ? (
           <View style={[styles.pad, { paddingTop: 8 }]}>
             <StatusBar
@@ -386,23 +471,11 @@ function Editor({
         editor={readOnly ? undefined : editor}
         initialTab={focused?.locked ? 'game' : 'overview'}
         live={roundLocked}
-        actions={
-          focused && canBuy && !readOnly && !focused.locked
-            ? [
-                {
-                  label: t('sellFor', {
-                    amount: formatCredits(focused.sell_price ?? focused.purchase_price ?? focused.credits ?? 0),
-                  }),
-                  variant: 'danger',
-                  onPress: () => editor.release(focused.player.id),
-                },
-              ]
-            : []
-        }
+        actions={focusedActions}
         onClose={() => editor.setFocused(null)}
       />
 
-      {editor.dirty || error || editor.refusal ? (
+      {!inTransfers && (editor.dirty || error || editor.refusal) ? (
         <View style={[styles.bar, { paddingBottom: 12 + insets.bottom }]}>
               {error || editor.refusal ? (
             <AppText size={13} style={{ color: colors.destructive }}>

@@ -135,14 +135,14 @@ export function StatusBar({
 }
 
 /** Time left to `to` ("08:59:58", "2d 05:12:40"), ticking every second. */
-function Countdown({ to }: { to: string }) {
+export function Countdown({ to, color = 'rgba(255,255,255,0.8)' }: { to: string; color?: string }) {
   const [label, setLabel] = useState(() => formatLockCountdown(to));
   useEffect(() => {
     const timer = setInterval(() => setLabel(formatLockCountdown(to)), 1000);
     return () => clearInterval(timer);
   }, [to]);
   return (
-    <AppText size={11} style={{ color: 'rgba(255,255,255,0.8)', fontVariant: ['tabular-nums'] }}>
+    <AppText size={11} style={{ color, fontVariant: ['tabular-nums'] }}>
       {label}
     </AppText>
   );

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const web = resolve(root, process.env.WEB_DIR ?? '../skyhook-fantasy-web', 'messages');
 // A namespace, or one part of it ('Team.buyPlayerDialog').
-const SHARED = ['Login', 'Auth', 'Onboarding', 'Profile', 'TeamLineup', 'Team.buyPlayerDialog', 'Team.coachPickerDialog'];
+const SHARED = ['Login', 'Auth', 'Onboarding', 'Profile', 'TeamLineup', 'Team.buyPlayerDialog', 'Team.coachPickerDialog', 'Transfers'];
 
 for (const locale of ['en', 'sr']) {
   const site = JSON.parse(readFileSync(resolve(web, `${locale}.json`), 'utf8'));

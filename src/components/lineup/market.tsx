@@ -300,12 +300,13 @@ function Market({
  * season's first price, where the price is heading, the price's trend and
  * the last 5 games. A tap opens the player; the button buys him.
  */
-function PlayerRow({
+export function PlayerRow({
   player,
   striped,
   disabled,
   overBudget,
   label,
+  tag,
   onOpen,
   onBuy,
 }: {
@@ -314,6 +315,8 @@ function PlayerRow({
   disabled: boolean;
   overBudget: boolean;
   label: string;
+  // Beside his name: another team of the league has him.
+  tag?: string;
   onOpen: () => void;
   onBuy: () => void;
 }) {
@@ -349,6 +352,13 @@ function PlayerRow({
               </View>
             ) : null}
             {player.is_hot ? <AppText size={12}>🔥</AppText> : null}
+            {tag ? (
+              <View style={styles.tag}>
+                <AppText size={10} weight="semibold" numberOfLines={1} style={{ color: 'rgba(255,255,255,0.7)' }}>
+                  {tag}
+                </AppText>
+              </View>
+            ) : null}
           </View>
           <AppText tone="muted" size={12} numberOfLines={1}>
             {`${positions} · ${matchup}`}
@@ -444,7 +454,7 @@ function Stat({ value, label, warn, tone }: { value: string; label: string; warn
 }
 
 /** A row of choices, one picked, scrolling sideways when it doesn't fit. */
-function Chips<T>({
+export function Chips<T>({
   label,
   options,
   value,
@@ -513,6 +523,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   flag: { width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  tag: { maxWidth: 110, flexShrink: 1, borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1, backgroundColor: 'rgba(255,255,255,0.1)' },
   formBar: { width: 4, borderRadius: 2 },
   buy: {
     width: 78,

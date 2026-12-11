@@ -1040,6 +1040,253 @@
       }
     }
   },
+  "Transfers": {
+    "short": {
+      "guard": "G",
+      "forward": "F",
+      "center": "C",
+      "coach": "HC"
+    },
+    "card": {
+      "title": "Transfers",
+      "hint": "Your plans for round {round}. Only you see them.",
+      "hintNoRound": "Your league's rules for changing the roster.",
+      "processingIn": "Processing in",
+      "perRound": "{count} transfers a round",
+      "processedBefore": "Processed {hours}h before the round",
+      "tradesUntil": "Trades until round {round}",
+      "tradesOn": "Trades on",
+      "tradesOff": "No trades",
+      "afterDraft": "Transfers open once the draft is done.",
+      "noRound": "No round to plan for right now.",
+      "noTransfers": "Round {round} has no transfers.",
+      "closed": "Plans for round {round} are closed: processing is under way.",
+      "empty": "No plans for round {round} yet.",
+      "createPlan": "Make a plan",
+      "newPlan": "+ New plan",
+      "plan": "Plan {number}",
+      "meta": "{moves, plural, one {# transfer} other {# transfers}} · {mandatory} mandatory",
+      "edit": "Edit plan {number}",
+      "delete": "Delete plan {number}",
+      "confirmDelete": "Delete plan {number}?",
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "deleted": "Plan deleted",
+      "error": "Something went wrong. Try again.",
+      "mandatory": "mandatory",
+      "legend": "★ mandatory · plans are tried in order; the first that goes through counts.",
+      "round": "Round",
+      "coming": "Coming round",
+      "roundOption": "Round {number}",
+      "out": "Out",
+      "in": "In",
+      "underWay": "Transfers are between rounds only: they open once round {round} is over."
+    },
+    "report": {
+      "place": "You were {place}. of {teams} in line (weaker teams go first).",
+      "plan": {
+        "executed": "Plan {number}: went through",
+        "failed": "Plan {number}: didn't go through",
+        "not_tried": "Plan {number}: not tried",
+        "pending": "Plan {number}"
+      },
+      "move": {
+        "done": "done",
+        "skipped": "skipped",
+        "failed": "failed",
+        "not_tried": "not tried",
+        "pending": ""
+      },
+      "reason": {
+        "taken": "{team} got him first",
+        "takenUnknown": "another team got him first",
+        "not_on_roster": "no longer on your roster",
+        "budget": "not enough budget",
+        "positions": "would break the position rule",
+        "unavailable": "can't be bought this round"
+      },
+      "none": "You had no plans for this round."
+    },
+    "editor": {
+      "mode": {
+        "lineup": "Lineup",
+        "transfers": "Transfers",
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "plan": "Plan {number}",
+      "newPlan": "+ New plan",
+      "new": "New plan",
+      "priority": "Priority",
+      "up": "Move plan up",
+      "down": "Move plan down",
+      "sell": "Selling",
+      "buy": "Buying",
+      "mandatory": "Mandatory",
+      "remove": "Remove transfer {number}",
+      "addTransfer": "+ Add transfer",
+      "count": "{count} / {limit} transfers this round",
+      "pickSell": "Who do you sell? Pick a player from your roster.",
+      "pickBuy": "Pick who comes in",
+      "choose": "Pick a player",
+      "save": "Save plan",
+      "saved": "Plan saved",
+      "delete": "Delete plan",
+      "confirmDelete": "Delete this plan?",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "valid": "The plan works in every outcome",
+      "invalid": "The plan doesn't work in every outcome",
+      "outcomeMandatory": "Only the mandatory go through",
+      "outcomeAll": "All go through",
+      "outcome": "Transfers {moves} go through",
+      "budget": "Budget {value} CR",
+      "positionsOk": "Positions ✓",
+      "positionsBad": "Positions ✗",
+      "noMandatory": "No mandatory transfer: this plan always goes through, so plans below it are never tried.",
+      "after": "Your team if the plan goes through in full",
+      "budgetNow": "Budget {from} → {to} CR",
+      "state": {
+        "in": "in",
+        "maybe": "maybe",
+        "out": "out"
+      },
+      "closed": "Plans for this round are closed.",
+      "afterDraft": "Transfers open once the draft is done.",
+      "noTransfers": "This round has no transfers.",
+      "sellHint": "Pick a player from your team; then choose who comes in.",
+      "processingIn": "Processing in",
+      "round": "Round {number}",
+      "market": {
+        "title": "Coming in for {name}",
+        "sale": "sells for {value} CR",
+        "search": "Search player…",
+        "budgetAfter": "budget after {value} CR",
+        "fpt": "{value} FPT",
+        "empty": "No players match.",
+        "onlyFree": "Free players only",
+        "close": "Close",
+        "available": "You have {value} CR for him",
+        "picked": "Picked",
+        "taken": "Taken",
+        "takenBy": "{team} has him"
+      },
+      "action": {
+        "sell": "Sell",
+        "keep": "Keep",
+        "change": "Change",
+        "transfer": "Transfer",
+        "sellFor": "Sell for {amount}",
+        "transferFor": "Transfer for {amount}"
+      },
+      "insteadOf": "for {name}",
+      "courtLegend": "Sell a player with the button on his card; the same button takes a transfer back. A click on a card opens the player.",
+      "sixth": "6th (100%)",
+      "bench": "Bench (50%)",
+      "reserves": "Reserves (0%)",
+      "form": "FORM",
+      "coefficients": "W/L",
+      "header": {
+        "moves": "Selling → buying"
+      },
+      "star": {
+        "mandatory": "Mandatory",
+        "optional": "Optional",
+        "makeMandatory": "Add as mandatory",
+        "makeOptional": "Remove as mandatory"
+      },
+      "status": {
+        "invalid": "The plan can't be made",
+        "incomplete": "Pick who comes in for every transfer"
+      },
+      "stats": {
+        "budgetNow": "Budget now",
+        "worst": "Worst outcome",
+        "positions": "Positions"
+      },
+      "note": {
+        "budget": "If transfers {moves} go through, the budget is {value} CR.",
+        "positions": "If transfers {moves} go through, the roster breaks the position rule."
+      },
+      "legend": "★ mandatory · ☆ optional",
+      "underWay": "Transfers are between rounds only: they open once round {round} is over.",
+      "sellTitle": "Who do you sell?",
+      "sellFor": "{value} CR",
+      "positions": {
+        "guard": "Guard",
+        "forward": "Forward",
+        "center": "Center",
+        "coach": "Coach"
+      }
+    },
+    "league": {
+      "title": "Transfers",
+      "hint": "Transfers made, in processing order. Plans stay private.",
+      "round": "Round",
+      "order": "#",
+      "team": "Team",
+      "moves": "Out → In",
+      "none": "no transfers",
+      "empty": "No transfers processed yet.",
+      "place": "{order}.",
+      "earlierTitle": "Transfers history",
+      "earlierHint": "How your plans went, and what the league did",
+      "credits": "Credits",
+      "mine": {
+        "executed": "Your plan {number} went through",
+        "none": "None of your plans went through",
+        "noPlans": "You had no plans this round",
+        "failed": "plan {number} failed ({reason})",
+        "details": "Details"
+      },
+      "allTitle": "All transfers · {league}",
+      "allTeams": "All teams",
+      "onlyMine": "Only mine",
+      "noMatch": "No transfers match these filters.",
+      "recent": "Round {number} · what went through",
+      "seeAll": "See all",
+      "nobodyMoved": "Nobody made a transfer that round."
+    },
+    "guide": {
+      "open": "How do plans work?",
+      "title": "How transfer plans work",
+      "close": "Got it",
+      "intro": "In a draft league every player belongs to one team only. So transfers don't happen right away: they're all processed together, once a round, at the processing time before the round starts.",
+      "order": {
+        "title": "Who goes first",
+        "text": "Teams go from the weakest in the table up. If two teams want the same free player, the weaker one gets him. A player sold during the processing is free for the teams after."
+      },
+      "plans": {
+        "title": "That's why you make plans",
+        "text": "You can't know what the teams before you will do, so you line up to 5 plans by priority. They're tried in order, and the first one that goes through counts. Plans below it aren't tried."
+      },
+      "mandatory": {
+        "title": "Mandatory or optional",
+        "text": "A plan goes through only if all its mandatory (★) transfers do. Optional ones are made if they can be; if not, they're just skipped. If one mandatory transfer can't go through, the whole plan fails and the next one is tried."
+      },
+      "example": {
+        "title": "An example",
+        "plan1": "Plan 1",
+        "plan2": "Plan 2",
+        "case1": "Larkin and Vezenkov are free: plan 1 goes through. Poirier comes in too if he's still free; if not, Lessort stays.",
+        "case2": "A weaker team took Larkin: plan 1 fails (none of it is made) and plan 2 is tried: Wilbekin → James.",
+        "case3": "James is gone too: your team stays as it is this round."
+      },
+      "check": {
+        "title": "Checked when you save",
+        "text": "A plan can't be saved if, in any outcome, the budget would drop below zero or the roster would break the position rule (say, selling a guard for a center)."
+      },
+      "after": {
+        "title": "After the processing",
+        "text": "You see a report: which plan went through and why something didn't. The rest of the league sees only the transfers made, never your plans."
+      },
+      "tip": "Tip: a plan with no mandatory transfer always goes through, so the plans below it are never tried."
+    },
+    "badge": {
+      "label": "In your transfer plans",
+      "line": "Plan {plan}: for {name}"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",

@@ -1040,6 +1040,253 @@
       }
     }
   },
+  "Transfers": {
+    "short": {
+      "guard": "G",
+      "forward": "F",
+      "center": "C",
+      "coach": "HC"
+    },
+    "card": {
+      "title": "Transferi",
+      "hint": "Tvoji planovi za kolo {round}. Vidiš ih samo ti.",
+      "hintNoRound": "Pravila tvoje lige za izmene rostera.",
+      "processingIn": "Obrada za",
+      "perRound": "{count} transfera po kolu",
+      "processedBefore": "Obrada {hours}h pre kola",
+      "tradesUntil": "Trejdovi do {round}. kola",
+      "tradesOn": "Trejdovi uključeni",
+      "tradesOff": "Bez trejdova",
+      "afterDraft": "Transferi se otvaraju kad se draft završi.",
+      "noRound": "Trenutno nema kola za planiranje.",
+      "noTransfers": "Kolo {round} je bez transfera.",
+      "closed": "Planovi za kolo {round} su zaključani: obrada je u toku.",
+      "empty": "Još nemaš planove za kolo {round}.",
+      "createPlan": "Napravi plan",
+      "newPlan": "+ Novi plan",
+      "plan": "Plan {number}",
+      "meta": "{moves, plural, one {# transfer} few {# transfera} other {# transfera}} · obaveznih: {mandatory}",
+      "edit": "Uredi plan {number}",
+      "delete": "Obriši plan {number}",
+      "confirmDelete": "Obrisati plan {number}?",
+      "confirm": "Obriši",
+      "cancel": "Odustani",
+      "deleted": "Plan je obrisan",
+      "error": "Nešto nije u redu. Pokušaj ponovo.",
+      "mandatory": "obavezan",
+      "legend": "★ obavezan · planovi se probaju redom; važi prvi koji prođe.",
+      "round": "Kolo",
+      "coming": "Sledeće kolo",
+      "roundOption": "Kolo {number}",
+      "out": "Odlazi",
+      "in": "Dolazi",
+      "underWay": "Transferi idu samo između kola: otvaraju se kad se završi kolo {round}."
+    },
+    "report": {
+      "place": "Bio si {place}. od {teams} na redu (slabiji timovi idu prvi).",
+      "plan": {
+        "executed": "Plan {number}: prošao",
+        "failed": "Plan {number}: nije prošao",
+        "not_tried": "Plan {number}: nije proban",
+        "pending": "Plan {number}"
+      },
+      "move": {
+        "done": "izvršen",
+        "skipped": "preskočen",
+        "failed": "pao",
+        "not_tried": "nije probano",
+        "pending": ""
+      },
+      "reason": {
+        "taken": "uzeo ga je {team}",
+        "takenUnknown": "uzeo ga je drugi tim",
+        "not_on_roster": "više nije u tvom rosteru",
+        "budget": "nema dovoljno budžeta",
+        "positions": "pokvario bi pravilo pozicija",
+        "unavailable": "ne može da se kupi ovog kola"
+      },
+      "none": "Za ovo kolo nisi imao planove."
+    },
+    "editor": {
+      "mode": {
+        "lineup": "Postava",
+        "transfers": "Transferi",
+        "open": "Otvoreni",
+        "closed": "Zatvoreni"
+      },
+      "plan": "Plan {number}",
+      "newPlan": "+ Novi plan",
+      "new": "Novi plan",
+      "priority": "Prioritet",
+      "up": "Pomeri plan gore",
+      "down": "Pomeri plan dole",
+      "sell": "Prodaješ",
+      "buy": "Kupuješ",
+      "mandatory": "Obavezan",
+      "remove": "Ukloni transfer {number}",
+      "addTransfer": "+ Dodaj transfer",
+      "count": "{count} / {limit} transfera ovog kola",
+      "pickSell": "Koga prodaješ? Izaberi igrača iz rostera.",
+      "pickBuy": "Izaberi ko dolazi",
+      "choose": "Izaberi igrača",
+      "save": "Sačuvaj plan",
+      "saved": "Plan je sačuvan",
+      "delete": "Obriši plan",
+      "confirmDelete": "Obrisati ovaj plan?",
+      "cancel": "Odustani",
+      "checking": "Proveravam…",
+      "valid": "Plan je moguć u svim ishodima",
+      "invalid": "Plan nije moguć u svim ishodima",
+      "outcomeMandatory": "Prođu samo obavezni",
+      "outcomeAll": "Prođu svi",
+      "outcome": "Prođu transferi {moves}",
+      "budget": "Budžet {value} CR",
+      "positionsOk": "Pozicije ✓",
+      "positionsBad": "Pozicije ✗",
+      "noMandatory": "Nema obaveznog transfera: ovaj plan uvek prolazi, pa se planovi ispod njega nikad ne probaju.",
+      "after": "Tvoj tim ako plan prođe ceo",
+      "budgetNow": "Budžet {from} → {to} CR",
+      "state": {
+        "in": "dolazi",
+        "maybe": "možda",
+        "out": "odlazi"
+      },
+      "closed": "Planovi za ovo kolo su zaključani.",
+      "afterDraft": "Transferi se otvaraju kad se draft završi.",
+      "noTransfers": "Ovo kolo je bez transfera.",
+      "sellHint": "Izaberi igrača iz svog tima; zatim biraš ko dolazi umesto njega.",
+      "processingIn": "Obrada za",
+      "round": "Kolo {number}",
+      "market": {
+        "title": "Dolazi umesto: {name}",
+        "sale": "prodaja {value} CR",
+        "search": "Pretraži igrača…",
+        "budgetAfter": "budžet posle {value} CR",
+        "fpt": "{value} FPT",
+        "empty": "Nema igrača za taj izbor.",
+        "onlyFree": "Samo slobodni igrači",
+        "close": "Zatvori",
+        "available": "Za zamenu imaš {value} CR",
+        "picked": "Izabran",
+        "taken": "Zauzet",
+        "takenBy": "Ima ga tim {team}"
+      },
+      "action": {
+        "sell": "Prodaj",
+        "keep": "Zadrži",
+        "change": "Promeni",
+        "transfer": "Transfer",
+        "sellFor": "Prodaj za {amount}",
+        "transferFor": "Transfer za {amount}"
+      },
+      "insteadOf": "umesto {name}",
+      "courtLegend": "Prodaj igrača dugmetom u uglu kartice; isto dugme vraća transfer. Klik na karticu otvara igrača.",
+      "sixth": "6. igrač (100%)",
+      "bench": "Klupa (50%)",
+      "reserves": "Rezerve (0%)",
+      "form": "FORMA",
+      "coefficients": "P/I",
+      "header": {
+        "moves": "Prodaješ → kupuješ"
+      },
+      "star": {
+        "mandatory": "Obavezan",
+        "optional": "Neobavezan",
+        "makeMandatory": "Dodaj kao obavezan",
+        "makeOptional": "Ukloni kao obavezan"
+      },
+      "status": {
+        "invalid": "Plan ne može da se napravi",
+        "incomplete": "Izaberi ko dolazi za svaki transfer"
+      },
+      "stats": {
+        "budgetNow": "Budžet sada",
+        "worst": "Najgori ishod",
+        "positions": "Pozicije"
+      },
+      "note": {
+        "budget": "Ako prođu transferi {moves}, budžet je {value} CR.",
+        "positions": "Ako prođu transferi {moves}, roster izlazi iz pravila pozicija."
+      },
+      "legend": "★ obavezan · ☆ neobavezan",
+      "underWay": "Transferi idu samo između kola: otvaraju se kad se završi kolo {round}.",
+      "sellTitle": "Koga prodaješ?",
+      "sellFor": "{value} CR",
+      "positions": {
+        "guard": "Bek",
+        "forward": "Krilo",
+        "center": "Centar",
+        "coach": "Trener"
+      }
+    },
+    "league": {
+      "title": "Transferi",
+      "hint": "Izvršeni transferi, redom kojim su obrađeni. Planovi ostaju privatni.",
+      "round": "Kolo",
+      "order": "#",
+      "team": "Tim",
+      "moves": "Odlazi → dolazi",
+      "none": "bez transfera",
+      "empty": "Još nema obrađenih transfera.",
+      "place": "{order}.",
+      "earlierTitle": "Istorija transfera",
+      "earlierHint": "Kako su prošli tvoji planovi i šta je liga uradila",
+      "credits": "Krediti",
+      "mine": {
+        "executed": "Prošao tvoj plan {number}",
+        "none": "Nijedan tvoj plan nije prošao",
+        "noPlans": "Nisi imao planove za ovo kolo",
+        "failed": "plan {number} pao ({reason})",
+        "details": "Detalji"
+      },
+      "allTitle": "Svi transferi · {league}",
+      "allTeams": "Svi timovi",
+      "onlyMine": "Samo moji",
+      "noMatch": "Nema transfera za ove filtere.",
+      "recent": "Kolo {number} · šta je prošlo",
+      "seeAll": "Vidi sve",
+      "nobodyMoved": "Niko nije napravio transfer tog kola."
+    },
+    "guide": {
+      "open": "Kako rade planovi?",
+      "title": "Kako rade planovi transfera",
+      "close": "Razumem",
+      "intro": "U draft ligi svaki igrač pripada samo jednom timu. Zato se transferi ne izvršavaju odmah, nego svi zajedno, jednom po kolu, u vreme obrade pre početka kola.",
+      "order": {
+        "title": "Ko ide prvi",
+        "text": "Timovi idu od najslabijeg u tabeli naviše. Ako dva tima žele istog slobodnog igrača, dobija ga slabiji. Igrač koga neko proda u obradi postaje slobodan za timove posle njega."
+      },
+      "plans": {
+        "title": "Zato praviš planove",
+        "text": "Ne možeš da znaš šta će uraditi timovi ispred tebe, pa praviš do 5 planova poređanih po prioritetu. Probaju se redom i važi prvi koji prođe. Planovi ispod njega se ne probaju."
+      },
+      "mandatory": {
+        "title": "Obavezan ili neobavezan",
+        "text": "Plan prolazi samo ako prođu svi njegovi obavezni (★) transferi. Neobavezni se izvrše ako mogu; ako ne mogu, samo se preskoče. Ako jedan obavezni ne može da prođe, ceo plan pada i proba se sledeći."
+      },
+      "example": {
+        "title": "Primer",
+        "plan1": "Plan 1",
+        "plan2": "Plan 2",
+        "case1": "Larkin i Vezenkov su slobodni: plan 1 prolazi. Poirier dolazi ako je i on još slobodan; ako nije, Lessort ostaje.",
+        "case2": "Slabiji tim je uzeo Larkina: plan 1 pada (ništa iz njega se ne izvršava) i proba se plan 2: Wilbekin → James.",
+        "case3": "Ni James nije slobodan: tvoj tim u ovom kolu ostaje isti."
+      },
+      "check": {
+        "title": "Provera pri čuvanju",
+        "text": "Plan ne može da se sačuva ako bi u bilo kom ishodu budžet pao ispod nule ili roster izašao iz pravila pozicija (npr. prodaš beka, a kupiš centra)."
+      },
+      "after": {
+        "title": "Posle obrade",
+        "text": "Vidiš izveštaj: koji plan je prošao i zašto nešto nije. Ostali u ligi vide samo izvršene transfere, nikad tvoje planove."
+      },
+      "tip": "Savet: plan bez ijednog obaveznog transfera uvek prolazi, pa se planovi ispod njega nikad ne probaju."
+    },
+    "badge": {
+      "label": "U tvojim planovima transfera",
+      "line": "Plan {plan}: umesto njega {name}"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",
