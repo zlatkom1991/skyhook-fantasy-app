@@ -49,6 +49,10 @@ const FILES = [
   'features/notifications/types.ts',
   'features/notifications/match.ts',
   'features/notifications/view.ts',
+  'features/notifications/round-parts.ts',
+  'features/challenges/types.ts',
+  'features/challenges/views.ts',
+  'features/round-prompt/types.ts',
 ];
 
 const HEADER =

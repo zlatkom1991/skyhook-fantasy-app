@@ -3,6 +3,8 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
+import { HomeChallenges } from '@/components/challenges/home-challenges';
+import { Competitions } from '@/components/competitions';
 import { Wallet } from '@/components/currency';
 import { NotificationBell } from '@/components/notifications/bell';
 import { Screen } from '@/components/screen';
@@ -48,6 +50,9 @@ export default function HomeScreen() {
           </View>
         )}
       </Section>
+
+      <HomeChallenges />
+      <Competitions />
     </Screen>
   );
 }

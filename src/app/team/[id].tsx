@@ -7,7 +7,9 @@ import { useTranslations } from 'use-intl';
 
 import { DragLayer, useLineupDrag, type ViewHandle } from '@/components/lineup/drag';
 import { benchCardSize, LineupBench, LineupCourt } from '@/components/lineup/lineup-court';
+import { ChallengeChip } from '@/components/challenges/challenge-chip';
 import { LiveBar, TransfersSheet } from '@/components/lineup/live-bar';
+import { RoundPromptStrip } from '@/components/round-prompt/round-prompt';
 import { RoundPicker } from '@/components/lineup/round-picker';
 import { RoundView } from '@/components/lineup/round-view';
 import { CourtHeader, StatusBar } from '@/components/lineup/status-bar';
@@ -59,7 +61,13 @@ export default function TeamScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: team.data?.name ?? '' }} />
+      <Stack.Screen
+        options={{
+          title: team.data?.name ?? '',
+          // The round's challenges, across from the name (Classic teams).
+          headerRight: team.data?.format === 'points' ? () => <ChallengeChip /> : undefined,
+        }}
+      />
       {loading ? (
         <Center>
           <ActivityIndicator color={colors.muted} />
@@ -329,6 +337,8 @@ function Editor({
               onPickRound={() => setRoundsOpen(true)}
               onViewTransfers={() => setTransfersOpen(true)}
             />
+            {/* A later day's reminder of the round's duels. */}
+            {team.format === 'points' ? <RoundPromptStrip /> : null}
             {/* Between game days: who may still move. */}
             {round.status === 'locked' && !readOnly ? (
               <AppText tone="muted" size={12}>

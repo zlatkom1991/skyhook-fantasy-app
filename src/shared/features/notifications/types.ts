@@ -17,6 +17,7 @@ export type NotificationType =
   | 'challenge'
   | 'vip_reward'
   | 'duel_matched'
+  | 'duel_reminder'
   | 'duel_result'
   | 'duel_season'
   | 'cup_tie'

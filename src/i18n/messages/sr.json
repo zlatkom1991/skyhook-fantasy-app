@@ -1375,7 +1375,9 @@
         "title": "Izazov kola {round} je ispunjen:",
         "text": "dobio si {reward} Swish.",
         "textBonus": "{reward} Swish, plus {bonus} za {streak} kola zaredom.",
-        "action": "Moj učinak"
+        "action": "Moj učinak",
+        "titleMany": "Izazovi kola {round}, ispunjeno {done} od {of}:",
+        "textExtra": "{reward} Swish, plus bonus od {bonus}."
       },
       "vipReward": {
         "title": "{place}. mesto u VIP ligi, kolo {round}:",
@@ -1473,6 +1475,11 @@
         "title": "Poklon dobrodošlice: +{rings} Rings",
         "text": "Odigrao si 3 kola. {referrer} ti takođe zahvaljuje.",
         "action": "Tvoj novčanik"
+      },
+      "duelReminder": {
+        "title": "Kolo {round} se zaključava za {hours} h:",
+        "text": "još nemaš svoje duele. Možeš do {limit}, uz ulog od 0 do 100 Swish.",
+        "action": "Nađi duel"
       }
     },
     "settings": {
@@ -1587,6 +1594,10 @@
         "referral_welcome": {
           "label": "Poklon dobrodošlice",
           "hint": "Tvoji Rings za igru posle poziva"
+        },
+        "duel_reminder": {
+          "label": "Podsetnik za duele",
+          "hint": "Pred kolo, dok u njemu nemaš svoje duele. Isključuje i podsetnik na sajtu."
         }
       },
       "lead": {
@@ -1638,6 +1649,252 @@
       "box_ice": "Ledeni box",
       "box_neon": "Neonski box",
       "box_final_four_2027": "Fajnal for 2027 box"
+    }
+  },
+  "Challenges": {
+    "title": "Izazov kola {round}",
+    "fabClose": "Zatvori izazov kola",
+    "fabDone": "Ispunjen",
+    "fab": "Izazovi kola",
+    "fabLabel": "Izazovi kola {round}",
+    "close": "Zatvori",
+    "details": "Detalji",
+    "difficulty": {
+      "easy": "lak",
+      "medium": "srednji",
+      "hard": "težak"
+    },
+    "reward": "Nagrada",
+    "until": "Do početka",
+    "completion": "Ispunilo",
+    "swish": "{amount} Swish",
+    "progress": "Za sada",
+    "status": {
+      "live": "Kolo",
+      "liveShort": "uživo"
+    },
+    "streak": "{count, plural, =0 {Još nema niza} one {Niz: # kolo} few {Niz: # kola} other {Niz: # kola}}",
+    "streakEvery": "na svakih {every} zaredom",
+    "recentDone": "Kolo {round}: ispunjeno",
+    "recentMissed": "Kolo {round}: propušteno",
+    "recentNow": "Kolo {round}: sada",
+    "toLineup": "Otvori moju postavu",
+    "noTeam": "Napravi Classic tim da bi igrao izazove kola.",
+    "left": {
+      "days": "{days} d {hours} h",
+      "hours": "{hours} h {minutes} min",
+      "minutes": "{minutes} min"
+    },
+    "info": {
+      "label": "Kako rade izazovi kola",
+      "title": "Izazovi kola",
+      "what": "Svako kolo ima tri izazova odjednom: lak, srednji i težak. Svaki se računa posebno.",
+      "when": "Može ga ispuniti bilo koji tvoj Classic tim. Računa se kad se kolo završi, a stiže ti i obaveštenje.",
+      "rewards": "Lak donosi {easy} Swish, srednji {medium}, težak {hard}.",
+      "streak": "Na svakih {every} kola zaredom sa bar jednim ispunjenim dobijaš bonus od {bonus} Swish.",
+      "more": "Više u Playbooku",
+      "sweep": "Sva tri u istom kolu donose još {bonus} Swish."
+    },
+    "record": {
+      "title": "Izazovi kola",
+      "subtitle": "Ispunjeni, zarađen Swish i nizovi",
+      "none": "Još nema odigranih izazova.",
+      "done": "Ispunjeno",
+      "swish": "Zarađeno Swish",
+      "streak": "Trenutni niz",
+      "best": "Najduži niz",
+      "recent": "Poslednja kola",
+      "roundDone": "Kolo {round}: ispunjeno",
+      "roundMissed": "Kolo {round}: propušteno",
+      "roundDoneOf": "Kolo {round}: ispunjeno {done} od {of}"
+    },
+    "types": {
+      "captain_pir": {
+        "title": "Kapiten sa {n}+ PIR",
+        "description": "Tvoj kapiten u ovom kolu treba da ima bar {n} PIR."
+      },
+      "captain_best": {
+        "title": "Kapiten najbolji u postavi",
+        "description": "Tvoj kapiten ima najviše PIR-a u tvojoj postavi."
+      },
+      "team_points": {
+        "title": "{n}+ FPT u kolu",
+        "description": "Tvoj tim osvoji bar {n} fantasy poena."
+      },
+      "above_average": {
+        "title": "Iznad proseka",
+        "description": "Tvoj tim osvoji više od proseka svih timova u kolu."
+      },
+      "top_percent": {
+        "title": "Top {n}% kola",
+        "description": "Završi među top {n}% svih timova u kolu."
+      },
+      "trait_max": {
+        "title": "Trait karta sa {n}+",
+        "description": "Jedna tvoja trait karta donese bar {n} poena."
+      },
+      "trait_hits": {
+        "title": "{n} trait karte sa 10+",
+        "description": "{n} tvoje trait karte donesu po 10 ili više poena."
+      },
+      "trait_total": {
+        "title": "Trait karte ukupno {n}+",
+        "description": "Tvoje trait karte zajedno donesu bar {n} poena."
+      },
+      "sixth_man_pir": {
+        "title": "Šesti igrač sa {n}+ PIR",
+        "description": "Tvoj šesti igrač ima bar {n} PIR."
+      },
+      "coach_points": {
+        "title": "Trener sa {n}+ poena",
+        "description": "Tvoj trener donese bar {n} poena."
+      },
+      "tactic_points": {
+        "title": "Taktika donese +{n}",
+        "description": "Taktika tvog trenera donese bar {n} poena."
+      },
+      "coach_away_win": {
+        "title": "Trener pobedi u gostima",
+        "description": "Klub tvog trenera pobedi na gostovanju."
+      },
+      "starter_threes": {
+        "title": "Starteri {n}+ trojki",
+        "description": "Tvojih pet startera zajedno da bar {n} trojki."
+      },
+      "starter_assists": {
+        "title": "Starteri {n}+ asistencija",
+        "description": "Tvojih pet startera zajedno ima bar {n} asistencija."
+      },
+      "starter_rebounds": {
+        "title": "Starteri {n}+ skokova",
+        "description": "Tvojih pet startera zajedno uhvati bar {n} skokova."
+      },
+      "starter_defense": {
+        "title": "{n}+ ukradenih i blokada",
+        "description": "Tvojih pet startera zajedno ima bar {n} ukradenih lopti i blokada."
+      },
+      "all_starters_10": {
+        "title": "Svi starteri 10+ PIR",
+        "description": "Svaki od tvojih pet startera ima bar 10 PIR."
+      },
+      "no_starter_below_5": {
+        "title": "Nijedan starter ispod 5 PIR",
+        "description": "Nijedan od tvojih pet startera nema manje od 5 PIR."
+      },
+      "same_club_win": {
+        "title": "3 iz jednog kluba i pobeda",
+        "description": "Tri igrača jednog kluba u tvojoj postavi, a taj klub pobedi."
+      },
+      "new_signing_pir": {
+        "title": "Pojačanje sa {n}+ PIR",
+        "description": "Igrač kupljen pred ovo kolo ima bar {n} PIR."
+      }
+    },
+    "cardTitle": "Izazovi kola",
+    "streakLabel": "Niz",
+    "streakRounds": "{count, plural, one {# kolo} few {# kola} other {# kola}}",
+    "lastRounds": "Poslednja kola",
+    "signInToPlay": "Prijavi se i igraj",
+    "roundShort": "Kolo {round}",
+    "bonusLabel": "Bonus za niz",
+    "bonusIn": "{count, plural, one {Još # kolo zaredom} few {Još # kola zaredom} other {Još # kola zaredom}} do bonusa",
+    "home": {
+      "reward": "Nagrada",
+      "doneBy": "Ispunilo",
+      "ofManagers": "menadžera",
+      "yourProgress": "Tvoj napredak",
+      "yourStreak": "Tvoj niz",
+      "bonusIn": "za {count, plural, one {# kolo} few {# kola} other {# kola}}",
+      "bonusEvery": "Bonus · {every} zaredom"
+    },
+    "titleMany": "Izazovi kola {round}",
+    "tabsLabel": "Izazovi po težini",
+    "chip": "Izazovi {done}/{of}",
+    "chipLabel": "Izazovi kola {round}: ispunjeno {done} od {of}",
+    "sweepShort": "Sva tri u kolu",
+    "recentDoneOf": "Kolo {round}: ispunjeno {done} od {of}"
+  },
+  "RoundPrompt": {
+    "title": "Kolo {round}",
+    "locksIn": "zaključava se za {left}",
+    "close": "Zatvori",
+    "intro": "Pred svako kolo ovde vidiš izazove kola i svoje duele.",
+    "challenges": {
+      "title": "Izazovi kola",
+      "text": "Važe za svaki tvoj Classic tim. Ništa ne moraš da prijaviš. Svaki ispunjen donosi Swish, a {every} kola zaredom bonus."
+    },
+    "duels": {
+      "title": "Dueli · {used} od {limit}",
+      "rival": "Rival kola stiže sam pri zaključavanju. Svoje duele biraš ti, uz ulog od 0 do 100 Swish.",
+      "some": "U ovom kolu imaš {used} od {limit} duela.",
+      "go": "Nađi duel"
+    },
+    "notNow": "Ne za ovo kolo",
+    "strip": {
+      "text": "{used} od {limit} duela u kolu {round}. Ostalo je {left}.",
+      "go": "Duel",
+      "close": "Sakrij"
+    }
+  },
+  "AppNav": {
+    "explore": "Istraži",
+    "competitions": "Takmičenja",
+    "brandName": "SkyHook",
+    "brandSubtitle": "Fantasy",
+    "gameCenter": "Game Center",
+    "scoutingReport": "Statistika",
+    "frontOffice": "Fantasy trendovi",
+    "logout": "Odjavi se",
+    "managerRole": "Menadžer",
+    "viewProfile": "Tvoj profil",
+    "store": "Prodavnica",
+    "adminPanel": "Admin panel",
+    "playbook": "Playbook",
+    "signIn": "Prijavi se",
+    "menu": "Meni",
+    "openMenu": "Otvori meni",
+    "closeMenu": "Zatvori meni",
+    "logoutConfirm": {
+      "title": "Odjaviti se?",
+      "text": "Moraćeš ponovo da se prijaviš da bi upravljao timovima.",
+      "stay": "Ostani prijavljen",
+      "confirm": "Odjavi se"
+    },
+    "draftRoom": "Draft room",
+    "yourPick": "Ti biraš",
+    "games": "Utakmice",
+    "clubs": "Klubovi",
+    "live": "Uživo",
+    "patrons": "Mecene",
+    "builder": "Fantasy Builder",
+    "offers": {
+      "vip": "VIP",
+      "vipPrice": "$2.99 / mes",
+      "vipText": "Bez reklama, +2 tima po modu, 300 Rings mesečno",
+      "ringsShort": "Rings",
+      "noAds": "Bez reklama"
+    },
+    "vipLeague": "VIP liga",
+    "userMenu": "Meni naloga",
+    "wallet": "Novčanik",
+    "theme": "Tema",
+    "themes": {
+      "standard": "Standardna",
+      "gold": "Crno-zlatna (beta)"
+    },
+    "vipEyebrow": "VIP",
+    "vipRank": "Ti si #{rank}",
+    "vipTeams": "{count, plural, one {# tim} few {# tima} other {# timova}} · nagrade svako kolo",
+    "players": "Igrači",
+    "duels": "Dueli",
+    "cup": "SkyHook Kup",
+    "miniLeagues": "Mini lige",
+    "invite": "Pozovi prijatelje",
+    "hints": {
+      "any": "Postoji takmičenje u koje možeš da uđeš",
+      "duels": "U ovom kolu još nemaš svoje duele",
+      "mini_leagues": "Možeš da uđeš u mini ligu",
+      "cup": "Sačuvaj postavu da uđeš u Kup"
     }
   },
   "App": {

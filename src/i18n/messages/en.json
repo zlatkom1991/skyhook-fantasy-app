@@ -1375,7 +1375,9 @@
         "title": "Round {round} challenge done:",
         "text": "you got {reward} Swish.",
         "textBonus": "{reward} Swish, plus {bonus} for {streak} rounds in a row.",
-        "action": "My record"
+        "action": "My record",
+        "titleMany": "Round {round} challenges, {done} of {of} done:",
+        "textExtra": "{reward} Swish, plus a {bonus} bonus."
       },
       "vipReward": {
         "title": "Place {place} in the VIP League, round {round}:",
@@ -1473,6 +1475,11 @@
         "title": "Welcome gift: +{rings} Rings",
         "text": "You played 3 rounds. {referrer} says thanks too.",
         "action": "Your wallet"
+      },
+      "duelReminder": {
+        "title": "Round {round} locks in {hours} h:",
+        "text": "you have no duels of your own yet. Up to {limit}, any stake from 0 to 100 Swish.",
+        "action": "Find a duel"
       }
     },
     "settings": {
@@ -1587,6 +1594,10 @@
         "referral_welcome": {
           "label": "Welcome gift",
           "hint": "Your Rings for playing after an invite"
+        },
+        "duel_reminder": {
+          "label": "Duel reminder",
+          "hint": "Before a round, while you have no duels in it. Also turns off the reminder on the site."
         }
       },
       "lead": {
@@ -1638,6 +1649,252 @@
       "box_ice": "Ice box",
       "box_neon": "Neon box",
       "box_final_four_2027": "Final Four 2027 box"
+    }
+  },
+  "Challenges": {
+    "title": "Round {round} challenge",
+    "fabClose": "Close the round challenge",
+    "fabDone": "Done",
+    "fab": "Round challenges",
+    "fabLabel": "Round {round} challenges",
+    "close": "Close",
+    "details": "Details",
+    "difficulty": {
+      "easy": "easy",
+      "medium": "medium",
+      "hard": "hard"
+    },
+    "reward": "Reward",
+    "until": "Round starts in",
+    "completion": "Done by",
+    "swish": "{amount} Swish",
+    "progress": "So far",
+    "status": {
+      "live": "Round",
+      "liveShort": "live"
+    },
+    "streak": "{count, plural, =0 {No streak yet} one {Streak: # round} other {Streak: # rounds}}",
+    "streakEvery": "every {every} in a row",
+    "recentDone": "Round {round}: done",
+    "recentMissed": "Round {round}: missed",
+    "recentNow": "Round {round}: now",
+    "toLineup": "Open my lineup",
+    "noTeam": "Make a Classic team to play the round challenges.",
+    "left": {
+      "days": "{days} d {hours} h",
+      "hours": "{hours} h {minutes} min",
+      "minutes": "{minutes} min"
+    },
+    "info": {
+      "label": "How round challenges work",
+      "title": "Round challenges",
+      "what": "Every round has three challenges at once: an easy, a medium and a hard one. Each counts on its own.",
+      "when": "Any of your Classic teams can do it. It's counted when the round is finished, and you get a notification.",
+      "rewards": "An easy one brings {easy} Swish, a medium {medium}, a hard {hard}.",
+      "streak": "Every {every} rounds in a row with at least one done bring a bonus of {bonus} Swish.",
+      "more": "More in the Playbook",
+      "sweep": "All three in the same round bring {bonus} Swish more."
+    },
+    "record": {
+      "title": "Round challenges",
+      "subtitle": "Done, Swish earned and streaks",
+      "none": "No round challenges played yet.",
+      "done": "Done",
+      "swish": "Swish earned",
+      "streak": "Streak now",
+      "best": "Best streak",
+      "recent": "Last rounds",
+      "roundDone": "Round {round}: done",
+      "roundMissed": "Round {round}: missed",
+      "roundDoneOf": "Round {round}: {done} of {of} done"
+    },
+    "types": {
+      "captain_pir": {
+        "title": "Captain with {n}+ PIR",
+        "description": "Your captain needs at least {n} PIR this round."
+      },
+      "captain_best": {
+        "title": "Captain is your best",
+        "description": "Your captain scores the most PIR in your lineup."
+      },
+      "team_points": {
+        "title": "{n}+ FPT in the round",
+        "description": "Your team scores at least {n} fantasy points."
+      },
+      "above_average": {
+        "title": "Beat the average",
+        "description": "Your team scores more than the average of all teams this round."
+      },
+      "top_percent": {
+        "title": "Top {n}% of the round",
+        "description": "Finish in the top {n}% of all teams this round."
+      },
+      "trait_max": {
+        "title": "A trait card with {n}+",
+        "description": "One of your trait cards brings at least {n} points."
+      },
+      "trait_hits": {
+        "title": "{n} trait cards with 10+",
+        "description": "{n} of your trait cards bring 10 or more points each."
+      },
+      "trait_total": {
+        "title": "Trait cards {n}+ together",
+        "description": "Your trait cards bring at least {n} points together."
+      },
+      "sixth_man_pir": {
+        "title": "Sixth man with {n}+ PIR",
+        "description": "Your sixth man has at least {n} PIR."
+      },
+      "coach_points": {
+        "title": "Coach with {n}+ points",
+        "description": "Your coach brings at least {n} points."
+      },
+      "tactic_points": {
+        "title": "Tactic pays +{n}",
+        "description": "Your coach's tactic brings at least {n} points."
+      },
+      "coach_away_win": {
+        "title": "Coach wins away",
+        "description": "Your coach's club wins its away game."
+      },
+      "starter_threes": {
+        "title": "Starters with {n}+ threes",
+        "description": "Your five starters make at least {n} threes together."
+      },
+      "starter_assists": {
+        "title": "Starters with {n}+ assists",
+        "description": "Your five starters have at least {n} assists together."
+      },
+      "starter_rebounds": {
+        "title": "Starters with {n}+ rebounds",
+        "description": "Your five starters grab at least {n} rebounds together."
+      },
+      "starter_defense": {
+        "title": "{n}+ steals and blocks",
+        "description": "Your five starters have at least {n} steals and blocks together."
+      },
+      "all_starters_10": {
+        "title": "All starters 10+ PIR",
+        "description": "Each of your five starters has at least 10 PIR."
+      },
+      "no_starter_below_5": {
+        "title": "No starter below 5 PIR",
+        "description": "None of your five starters has less than 5 PIR."
+      },
+      "same_club_win": {
+        "title": "3 from one club, and it wins",
+        "description": "Three players of one club in your lineup, and that club wins."
+      },
+      "new_signing_pir": {
+        "title": "New signing with {n}+ PIR",
+        "description": "A player you bought before this round has at least {n} PIR."
+      }
+    },
+    "cardTitle": "Round challenges",
+    "streakLabel": "Streak",
+    "streakRounds": "{count, plural, one {# round} other {# rounds}}",
+    "lastRounds": "Last rounds",
+    "signInToPlay": "Sign in to play",
+    "roundShort": "Round {round}",
+    "bonusLabel": "Streak bonus",
+    "bonusIn": "{count, plural, one {# more round in a row} other {# more rounds in a row}} to the bonus",
+    "home": {
+      "reward": "Reward",
+      "doneBy": "Done by",
+      "ofManagers": "of managers",
+      "yourProgress": "Your progress",
+      "yourStreak": "Your streak",
+      "bonusIn": "in {count, plural, one {# round} other {# rounds}}",
+      "bonusEvery": "Bonus · {every} in a row"
+    },
+    "titleMany": "Round {round} challenges",
+    "tabsLabel": "Challenges by difficulty",
+    "chip": "Challenges {done}/{of}",
+    "chipLabel": "Round {round} challenges: {done} of {of} done",
+    "sweepShort": "All three in the round",
+    "recentDoneOf": "Round {round}: {done} of {of} done"
+  },
+  "RoundPrompt": {
+    "title": "Round {round}",
+    "locksIn": "locks in {left}",
+    "close": "Close",
+    "intro": "Before every round you see its challenges and your duels here.",
+    "challenges": {
+      "title": "Round challenges",
+      "text": "They count for every Classic team of yours. Nothing to sign up for. Each one done pays Swish, and {every} rounds in a row bring a bonus."
+    },
+    "duels": {
+      "title": "Duels · {used} of {limit}",
+      "rival": "Your rival of the round comes on its own at the lock. Your own duels you pick, with a stake from 0 to 100 Swish.",
+      "some": "You have {used} of {limit} duels this round.",
+      "go": "Find a duel"
+    },
+    "notNow": "Not this round",
+    "strip": {
+      "text": "{used} of {limit} duels in round {round}. {left} left.",
+      "go": "Duel",
+      "close": "Hide"
+    }
+  },
+  "AppNav": {
+    "explore": "Explore",
+    "competitions": "Competitions",
+    "brandName": "SkyHook",
+    "brandSubtitle": "Fantasy",
+    "gameCenter": "Game Center",
+    "scoutingReport": "Stats",
+    "frontOffice": "Fantasy Trends",
+    "logout": "Log out",
+    "managerRole": "Manager",
+    "viewProfile": "Your profile",
+    "store": "Store",
+    "adminPanel": "Admin panel",
+    "playbook": "Playbook",
+    "signIn": "Sign in",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "logoutConfirm": {
+      "title": "Log out?",
+      "text": "You'll need to sign in again to manage your teams.",
+      "stay": "Stay signed in",
+      "confirm": "Log out"
+    },
+    "draftRoom": "Draft room",
+    "yourPick": "Your pick",
+    "games": "Games",
+    "clubs": "Clubs",
+    "live": "Live",
+    "patrons": "Patrons",
+    "builder": "Fantasy Builder",
+    "offers": {
+      "vip": "VIP",
+      "vipPrice": "$2.99 / mo",
+      "vipText": "No ads, +2 teams per mode, 300 Rings a month",
+      "ringsShort": "Rings",
+      "noAds": "No ads"
+    },
+    "vipLeague": "VIP League",
+    "userMenu": "Account menu",
+    "wallet": "Wallet",
+    "theme": "Theme",
+    "themes": {
+      "standard": "Standard",
+      "gold": "Black & gold (beta)"
+    },
+    "vipEyebrow": "VIP",
+    "vipRank": "You're #{rank}",
+    "vipTeams": "{count, plural, one {# team} other {# teams}} · prizes every round",
+    "players": "Players",
+    "duels": "Duels",
+    "cup": "SkyHook Cup",
+    "miniLeagues": "Mini leagues",
+    "invite": "Invite friends",
+    "hints": {
+      "any": "There is a competition you can get into",
+      "duels": "No duels of yours this round yet",
+      "mini_leagues": "You can join a mini league",
+      "cup": "Save a lineup to get into the Cup"
     }
   },
   "App": {

@@ -1,6 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useLocale, useTranslations } from 'use-intl';
@@ -14,7 +13,7 @@ import {
   type NotificationParts,
   type NotificationTone,
 } from '@/shared/features/notifications/view';
-import { SITE_URL } from '@/lib/config';
+import { useOpenSite } from '@/lib/site';
 import { colors } from '@/lib/theme';
 
 const ICONS: Record<NotificationIcon, ComponentProps<typeof Ionicons>['name']> = {
@@ -91,15 +90,14 @@ function useAgo(): (date: Date, now: Date) => string {
  * rest (the Cup, a mini league, the wallet) on the site.
  */
 function useFollow(): (href: string) => void {
-  const locale = useLocale();
+  const openSite = useOpenSite();
   return (href) => {
     const team = href.match(/^\/team\/(\d+)/);
     if (team) {
       router.push({ pathname: '/team/[id]', params: { id: team[1] } });
       return;
     }
-    const prefix = locale === 'en' ? '' : `/${locale}`;
-    WebBrowser.openBrowserAsync(`${SITE_URL}${prefix}${href === '/' ? '' : href}`).catch(() => {});
+    openSite(href);
   };
 }
 

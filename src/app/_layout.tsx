@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Provider } from 'react-redux';
 import { IntlProvider, useTranslations } from 'use-intl';
 
+import { RoundPromptSheet } from '@/components/round-prompt/round-prompt';
 import { AppText, Button } from '@/components/ui';
 import { useGetMeQuery } from '@/features/auth/authApi';
 import { useRestoreSession, useToken } from '@/features/auth/use-session';
@@ -99,6 +100,8 @@ function Root() {
             </Stack.Protected>
           </Stack>
         )}
+        {/* Before a round, once: its challenges and your duels. */}
+        {signedIn && !onboarding && !unreachable ? <RoundPromptSheet /> : null}
       </ThemeProvider>
     </IntlProvider>
   );

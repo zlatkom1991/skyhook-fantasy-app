@@ -2,6 +2,7 @@
 // here: change the site, then run npm run shared.
 
 import { matchOf, type MatchView, type Translate } from './match';
+import { challengeParts, duelReminderParts } from './round-parts';
 import type { AppNotification } from './types';
 import { listPlayerName } from '@/shared/features/players/player-name';
 
@@ -180,20 +181,9 @@ function baseParts(
         },
       };
     case 'challenge':
-      return {
-        title: t('challenge.title', { round: num(data.round) }),
-        text:
-          num(data.bonus) > 0
-            ? t('challenge.textBonus', {
-                reward: num(data.reward),
-                bonus: num(data.bonus),
-                streak: num(data.streak),
-              })
-            : t('challenge.text', { reward: num(data.reward) }),
-        icon: 'star',
-        tone: 'blue',
-        action: { label: t('challenge.action'), href: '/profile' },
-      };
+      return challengeParts(data, t);
+    case 'duel_reminder':
+      return duelReminderParts(data, t);
     case 'vip_reward':
       return {
         title: t('vipReward.title', {
