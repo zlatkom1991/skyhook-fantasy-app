@@ -19,6 +19,7 @@ import { RoundPromptSheet } from '@/components/round-prompt/round-prompt';
 import { AppText, Button } from '@/components/ui';
 import { useGetMeQuery } from '@/features/auth/authApi';
 import { useRestoreSession, useToken } from '@/features/auth/use-session';
+import { PushHost } from '@/features/push/use-push';
 import { deviceLocale, isLocale, MESSAGES, type Locale } from '@/i18n/locale';
 import { store } from '@/lib/store/store';
 import { colors } from '@/lib/theme';
@@ -102,6 +103,8 @@ function Root() {
         )}
         {/* Before a round, once: its challenges and your duels. */}
         {signedIn && !onboarding && !unreachable ? <RoundPromptSheet /> : null}
+        {/* Push: this phone's token, and where a tap on one goes. */}
+        {signedIn && !unreachable ? <PushHost /> : null}
       </ThemeProvider>
     </IntlProvider>
   );

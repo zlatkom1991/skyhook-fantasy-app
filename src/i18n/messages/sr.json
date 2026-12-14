@@ -1943,6 +1943,18 @@
       "close": "Zatvori",
       "buyFor": "Kupi za {amount}",
       "budget": "Budžet {amount} CR"
+    },
+    "push": {
+      "title": "Uključi obaveštenja",
+      "text": "Podsetnik pred zaključavanje kola, tvoj red u draftu, rezultati i dueli, čim se dese.",
+      "enable": "Uključi",
+      "later": "Ne sada",
+      "row": "Push obaveštenja",
+      "on": "Uključena",
+      "off": "Isključena u podešavanjima telefona",
+      "openSettings": "Otvori podešavanja",
+      "unavailable": "Rade u aplikaciji iz prodavnice, ne u ovoj verziji",
+      "offNow": "Isključena"
     }
   }
 }

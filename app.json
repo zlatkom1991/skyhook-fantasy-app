@@ -32,7 +32,13 @@
         }
       ],
       "expo-secure-store",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "color": "#E9CC7A"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

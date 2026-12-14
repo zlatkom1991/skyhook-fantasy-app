@@ -1943,6 +1943,18 @@
       "close": "Close",
       "buyFor": "Buy for {amount}",
       "budget": "Budget {amount} CR"
+    },
+    "push": {
+      "title": "Turn on notifications",
+      "text": "Your round lock reminder, your draft pick, results and duels, as they happen.",
+      "enable": "Turn on",
+      "later": "Not now",
+      "row": "Push notifications",
+      "on": "On",
+      "off": "Off in your phone’s settings",
+      "openSettings": "Open settings",
+      "unavailable": "Works in the store app, not in this build",
+      "offNow": "Off"
     }
   }
 }

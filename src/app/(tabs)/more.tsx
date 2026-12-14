@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
+import { PushRow } from '@/components/push-row';
 import { Screen } from '@/components/screen';
 import { AppText, Button, Section } from '@/components/ui';
 import { useGetMeQuery, useUpdateLocaleMutation } from '@/features/auth/authApi';
@@ -67,6 +68,8 @@ export default function MoreScreen() {
           })}
         </View>
       </Section>
+
+      <PushRow />
 
       <Button label={t('signOut')} onPress={signOut} loading={signingOut} variant="danger" style={styles.signOut} />
     </Screen>

@@ -5,6 +5,7 @@ import { useTranslations } from 'use-intl';
 
 import { HomeChallenges } from '@/components/challenges/home-challenges';
 import { Competitions } from '@/components/competitions';
+import { PushCard } from '@/components/push-card';
 import { Wallet } from '@/components/currency';
 import { NotificationBell } from '@/components/notifications/bell';
 import { Screen } from '@/components/screen';
@@ -38,6 +39,8 @@ export default function HomeScreen() {
         </View>
         {user ? <Wallet swish={user.wallet.swish} rings={user.wallet.rings} /> : null}
       </View>
+
+      <PushCard />
 
       <Section title={t('teams')} meta={round ? t('round', { number: round.round_number }) : undefined}>
         {teams.data && teams.data.length === 0 ? (

@@ -9,6 +9,8 @@ import { tokenChanged } from '@/lib/store/session';
 import { useAppDispatch, useAppSelector } from '@/lib/store/store';
 import { useExchangeCodeMutation, useLogoutMutation } from './authApi';
 import { readToken, saveToken } from './token';
+import { useForgetDeviceMutation } from '@/features/push/pushApi';
+import { savedPushToken, savePushToken } from '@/features/push/push';
 import type { OAuthProvider } from './types';
 
 /** Reads the kept token once, at start. */
@@ -70,8 +72,17 @@ export function useSignIn() {
 export function useSignOut() {
   const dispatch = useAppDispatch();
   const [logout, { isLoading }] = useLogoutMutation();
+  const [forgetDevice] = useForgetDeviceMutation();
 
   const signOut = useCallback(async () => {
+    // This phone's push goes with the session.
+    const pushed = await savedPushToken();
+    if (pushed) {
+      await forgetDevice(pushed)
+        .unwrap()
+        .catch(() => {});
+      await savePushToken(null);
+    }
     try {
       await logout().unwrap();
     } catch {
@@ -80,7 +91,7 @@ export function useSignOut() {
     await saveToken(null);
     dispatch(tokenChanged(null));
     dispatch(api.util.resetApiState());
-  }, [dispatch, logout]);
+  }, [dispatch, logout, forgetDevice]);
 
   return { signOut, signingOut: isLoading };
 }
