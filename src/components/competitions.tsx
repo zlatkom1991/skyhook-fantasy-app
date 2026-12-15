@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl';
 
 import { AppText, Section } from '@/components/ui';
 import { useGetNavHintsQuery, type NavHints } from '@/features/navigation/navHintsApi';
-import { useOpenSite } from '@/lib/site';
+import { useFollow } from '@/lib/site';
 import { colors, radius } from '@/lib/theme';
 
 const ITEMS: { key: keyof NavHints; label: string; href: string; icon: ComponentProps<typeof Ionicons>['name'] }[] = [
@@ -16,13 +16,13 @@ const ITEMS: { key: keyof NavHints; label: string; href: string; icon: Component
 ];
 
 /**
- * The competitions (the site's nav group): duels, the Cup, mini leagues,
- * each on the site, a gold dot (and why) while the manager could get in
+ * The competitions (the site's nav group): duels here in the app, the
+ * Cup and mini leagues on the site, a gold dot (and why) while the manager could get in
  * and isn't.
  */
 export function Competitions() {
   const t = useTranslations('AppNav');
-  const openSite = useOpenSite();
+  const follow = useFollow();
   const { data: hints, refetch } = useGetNavHintsQuery();
   useFocusEffect(
     useCallback(() => {
@@ -40,7 +40,7 @@ export function Competitions() {
               key={item.key}
               accessibilityRole="link"
               accessibilityHint={hinted ? t(`hints.${item.key}`) : undefined}
-              onPress={() => openSite(item.href)}
+              onPress={() => follow(item.href)}
               style={({ pressed }) => [
                 styles.row,
                 { backgroundColor: index % 2 ? colors.rowAlt : colors.row },
@@ -56,7 +56,11 @@ export function Competitions() {
                 ) : null}
               </View>
               {hinted ? <View style={styles.dot} /> : null}
-              <Ionicons name="open-outline" size={15} color="rgba(255,255,255,0.35)" />
+              <Ionicons
+                name={item.key === 'duels' ? 'chevron-forward' : 'open-outline'}
+                size={15}
+                color="rgba(255,255,255,0.35)"
+              />
             </Pressable>
           );
         })}

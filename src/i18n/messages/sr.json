@@ -1897,6 +1897,230 @@
       "cup": "Sačuvaj postavu da uđeš u Kup"
     }
   },
+  "Duels": {
+    "eyebrow": "Kolo {round} · Jedan na jedan",
+    "eyebrowNoRound": "Jedan na jedan",
+    "title": "Dueli",
+    "lead": "Tvoj tim protiv jednog menadžera, za jedno kolo. Uloži Swish ili igraj besplatno, osvajaj bodove divizije i penji se od Bronze do Legend.",
+    "noRound": "Trenutno nema kola za duele. Dueli se otvaraju sa sledećim kolom.",
+    "pills": {
+      "points": "{points} / {next} bod.",
+      "pointsTop": "{points} bod.",
+      "used": "<b>{used} od {max}</b> duela ovog kola",
+      "locksIn": "Zaključava se za",
+      "live": "Kolo uživo",
+      "finished": "Kolo završeno"
+    },
+    "find": "Nađi protivnika",
+    "openBoard": "Otvoreni dueli",
+    "locked": "Kolo {round} je zaključano",
+    "cards": {
+      "division": "Tvoja divizija",
+      "pointsValue": "{points} bodova",
+      "toNext": "Do {division}",
+      "toNextHint": "{points} / {next} · oko {wins, plural, one {# pobeda} few {# pobede} other {# pobeda}}",
+      "top": "Najviša divizija",
+      "record": "Rekord sezone",
+      "streak": "Niz: {streak} · najbolji {best}",
+      "swish": "Swish iz duela",
+      "swishHint": "Ove sezone, ulozi i dobici",
+      "pts": "bod."
+    },
+    "divisions": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold",
+      "platinum": "Platinum",
+      "diamond": "Diamond",
+      "legend": "Legend"
+    },
+    "round": {
+      "title": "Dueli kola {round}",
+      "used": "{used} od {max} iskorišćeno · rival je besplatan",
+      "none": "Još nema duela ovog kola. Nađi protivnika ili postavi duel na tablu.",
+      "rivalSoon": "Tvoj rival kola se određuje pri zaključavanju."
+    },
+    "kinds": {
+      "quick": "Brzi duel",
+      "open": "Otvoren duel",
+      "rival": "Rival kola"
+    },
+    "card": {
+      "vs": "VS",
+      "noStake": "Bez uloga",
+      "waitingQuick": "Traži se protivnik na ovom ulogu",
+      "waitingOpen": "Na tabli · čeka da ga neko prihvati",
+      "pointsLine": "Pobeda +{win} · nerešeno +{draw} · poraz −{loss} bod.",
+      "locksIn": "Zaključava se za",
+      "live": "Uživo",
+      "leadBy": "Vodiš za {points}",
+      "behindBy": "Zaostaješ {points}",
+      "level": "Izjednačeno",
+      "notTaken": "Nije prihvaćen",
+      "refunded": "Niko ga nije prihvatio do zaključavanja",
+      "stakeBack": "{stake} Swish vraćeno",
+      "won": "Pobeda",
+      "lost": "Poraz",
+      "drawn": "Nerešeno",
+      "pot": "+{swish} Swish",
+      "lostStake": "−{swish} Swish",
+      "stakeBackShort": "ulog vraćen",
+      "pts": "{points} bod.",
+      "withdraw": "Povuci",
+      "yourTeam": "{team}"
+    },
+    "board": {
+      "title": "Otvoreni dueli",
+      "hint": "Bilo ko može da ga prihvati do zaključavanja",
+      "allStakes": "Svi ulozi",
+      "noStake": "Bez uloga",
+      "stake": "{stake} Swish",
+      "manager": "Menadžer",
+      "team": "Tim",
+      "division": "Divizija",
+      "points": "Bodovi",
+      "stakeCol": "Ulog",
+      "take": "Prihvati",
+      "locked": "Zaključano",
+      "empty": "Nema otvorenih duela na ovom ulogu."
+    },
+    "ladder": {
+      "title": "Divizije",
+      "hint": "Bodovi te nikad ne spuštaju u nižu diviziju. Nagrade se isplaćuju na kraju sezone.",
+      "range": "{from}–{to} bod.",
+      "legend": "Top 100 menadžera",
+      "reward": "{swish} Swish",
+      "noReward": "Bez nagrade",
+      "here": "Ti si ovde",
+      "from": "{from}+ bod."
+    },
+    "pick": {
+      "title": "Koji tim igra?",
+      "quick": "Brzi duel · {stake}",
+      "open": "Na tabli · {stake}",
+      "take": "Prihvati duel: {manager} · {stake}",
+      "stake": "ulog {stake} Swish",
+      "noStake": "bez uloga",
+      "teamLine": "{points} FPT ove sezone",
+      "duels": "{count, plural, =0 {Nema duela ovog kola} one {# duel ovog kola} few {# duela ovog kola} other {# duela ovog kola}}",
+      "note": "Tim može da igra više duela u kolu; računa se sastav pri zaključavanju.",
+      "confirm": "Uđi u duel",
+      "cancel": "Otkaži",
+      "noTeams": "Dueli se igraju Classic timom. Prvo napravi jedan."
+    },
+    "done": {
+      "queued": "Tražimo protivnika…",
+      "matched": "Upareno: igraš protiv {manager}.",
+      "open": "Tvoj duel je na tabli.",
+      "taken": "Prihvatio si duel: {manager}.",
+      "withdrawn": "Povučeno, ulog je vraćen."
+    },
+    "errors": {
+      "closed": "Dueli za ovo kolo su zatvoreni.",
+      "limit": "Nemaš više duela ovog kola.",
+      "team": "Dueli se igraju jednim od tvojih Classic timova.",
+      "stake": "Izaberi ulog 0, 25, 50 ili 100.",
+      "taken": "Taj duel više nije otvoren.",
+      "own": "To je tvoj duel.",
+      "already": "Sa ovim menadžerom već igraš ovog kola.",
+      "insufficient_funds": "Nemaš dovoljno Swish-a za ovaj ulog.",
+      "generic": "Nije uspelo. Pokušaj ponovo."
+    },
+    "explainer": {
+      "eyebrow": "Kako funkcionišu dueli",
+      "welcome": "Dobro došao u duele",
+      "title": "Tvoj tim protiv jednog menadžera, za jedno kolo",
+      "lead": "Bez novog sastava: odlučuje tim koji već igraš. Pobeđuje veći rezultat kola.",
+      "steps": [
+        {
+          "title": "1. Izaberi tim i ulog",
+          "text": "Bilo koji tvoj Classic tim. Igraj besplatno ili uloži 25, 50 ili 100 Swish."
+        },
+        {
+          "title": "2. Dobij protivnika",
+          "text": "Brzi duel te uparuje sa nekim tvog nivoa, ili prihvati duel sa table. Svako kolo dobijaš i besplatnog rivala."
+        },
+        {
+          "title": "3. Kolo odlučuje",
+          "text": "Prati uživo. Kad se kolo završi, pobeđuje veći rezultat. Boosteri se ne računaju: gleda se kolo bez njih."
+        },
+        {
+          "title": "4. Osvoji ulog i penji se",
+          "text": "Pobednik nosi oba uloga. Pobeda +{win}, nerešeno +{draw}, poraz −{loss} bodova divizije. Tokom sezone nikad ne padaš u nižu diviziju."
+        }
+      ],
+      "ladder": "Divizije",
+      "top": "Top 100",
+      "once": "Prikazuje se jednom. Vraća ga (i).",
+      "look": "Pogledaj stranicu",
+      "findFirst": "Nađi prvi duel",
+      "gotIt": "Razumem",
+      "toDuels": "Idi na duele",
+      "playbook": "Više u Playbooku →"
+    },
+    "home": {
+      "title": "Dueli",
+      "guestSub": "Jedan na jedan, svako kolo",
+      "guestLead": "Tvoj tim protiv jednog menadžera za jedno kolo. Uloži Swish ili igraj besplatno, osvajaj bodove divizije i penji se od Bronze do Legend.",
+      "signIn": "Prijavi se za duele",
+      "round": "Kolo {round}",
+      "noRound": "Između kola",
+      "noRoundLead": "Dueli se otvaraju sa sledećim kolom. Uz njega stiže i tvoj rival kola.",
+      "pts": "{points} bod.",
+      "thisRound": "Ovo kolo",
+      "used": "{used} od {max}",
+      "board": "Tabla",
+      "open": "{count} otvoreno",
+      "season": "Sezona",
+      "find": "Nađi duel",
+      "openBoard": "Tabla duela",
+      "drawn": "Izvlači se na zaključavanju",
+      "rival": "Rival",
+      "nearLevel": "Tvog nivoa",
+      "noRival": "Nema ovog kola",
+      "noTeam": "Dueli se igraju Classic timom. Napravi ga i svako kolo dobijaš rivala.",
+      "toDuels": "Rival kola: idi na duele",
+      "view": "Idi na duele",
+      "divisionPoints": "{division} · {points} bod.",
+      "nextAt": "{division} na {points}",
+      "toGo": "još {left}"
+    },
+    "season": {
+      "title": "Tvoja sezona",
+      "rank": "#{rank}",
+      "info": "Kako rade dueli"
+    },
+    "newDuel": {
+      "title": "Novi duel",
+      "left": "Ostalo {left} od {max} ovog kola",
+      "full": "Nema više duela ovog kola",
+      "stake": "Ulog",
+      "how": "Kako",
+      "quickTitle": "Nađi mi protivnika",
+      "quickText": "Uparujemo te sa menadžerom tvog nivoa na ovom ulogu. Nema nikog? Čekaš u redu do zaključavanja.",
+      "waiting": "{count, plural, =0 {Još niko ne čeka na ovom ulogu} one {# čeka na ovom ulogu} few {# čekaju na ovom ulogu} other {# čeka na ovom ulogu}}",
+      "boardTitle": "Postavi na tablu",
+      "boardText": "Tvoj duel ide u Otvorene duele. Bilo ko može da ga prihvati do zaključavanja, na bilo kom nivou.",
+      "onBoard": "{count, plural, =0 {Još nema duela na tabli} one {# duel na tabli} few {# duela na tabli} other {# duela na tabli}}",
+      "find": "Nađi protivnika",
+      "post": "Postavi na tablu",
+      "winPays": "Pobeda donosi",
+      "pointsOnly": "Samo bodovi",
+      "points": "Pobeda / poraz",
+      "pointsValue": "+{win} / −{loss} bod.",
+      "balance": "Tvoje stanje",
+      "duelsLeft": "Preostalo duela",
+      "note": "Bez protivnika do zaključavanja, ili nerešeno: ulog se vraća.",
+      "closed": "Dueli se ponovo otvaraju sa sledećim kolom."
+    },
+    "list": {
+      "waitingQuick": "Čeka protivnika na ovom ulogu",
+      "waitingOpen": "Na tabli, čeka da ga neko prihvati",
+      "drawn": "Određuje se pri zaključavanju",
+      "nearLevel": "Tvog nivoa",
+      "rival": "Rival"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",

@@ -1897,6 +1897,230 @@
       "cup": "Save a lineup to get into the Cup"
     }
   },
+  "Duels": {
+    "eyebrow": "Round {round} · One on one",
+    "eyebrowNoRound": "One on one",
+    "title": "Duels",
+    "lead": "Your team against one manager for one round. Stake Swish or play for free, win division points and climb from Bronze to Legend.",
+    "noRound": "No round to duel in right now. Duels open with the next round.",
+    "pills": {
+      "points": "{points} / {next} pts",
+      "pointsTop": "{points} pts",
+      "used": "<b>{used} of {max}</b> duels this round",
+      "locksIn": "Locks in",
+      "live": "Round live",
+      "finished": "Round finished"
+    },
+    "find": "Find an opponent",
+    "openBoard": "Open duels",
+    "locked": "Round {round} is locked",
+    "cards": {
+      "division": "Your division",
+      "pointsValue": "{points} points",
+      "toNext": "To {division}",
+      "toNextHint": "{points} / {next} · about {wins, plural, one {# win} other {# wins}}",
+      "top": "Top division",
+      "record": "Season record",
+      "streak": "Streak: {streak} · best {best}",
+      "swish": "Swish from duels",
+      "swishHint": "This season, stakes in and out",
+      "pts": "pts"
+    },
+    "divisions": {
+      "bronze": "Bronze",
+      "silver": "Silver",
+      "gold": "Gold",
+      "platinum": "Platinum",
+      "diamond": "Diamond",
+      "legend": "Legend"
+    },
+    "round": {
+      "title": "Round {round} duels",
+      "used": "{used} of {max} used · the rival comes free",
+      "none": "No duels yet this round. Find an opponent, or put one on the board.",
+      "rivalSoon": "Your rival of the round is paired at the lock."
+    },
+    "kinds": {
+      "quick": "Quick duel",
+      "open": "Open duel",
+      "rival": "Rival of the round"
+    },
+    "card": {
+      "vs": "VS",
+      "noStake": "No stake",
+      "waitingQuick": "Looking for an opponent at this stake",
+      "waitingOpen": "On the board · waiting for someone to take it",
+      "pointsLine": "Win +{win} · draw +{draw} · lose −{loss} pts",
+      "locksIn": "Locks in",
+      "live": "Live",
+      "leadBy": "You lead by {points}",
+      "behindBy": "Behind by {points}",
+      "level": "Level",
+      "notTaken": "Not taken",
+      "refunded": "Nobody took it by the lock",
+      "stakeBack": "{stake} Swish back",
+      "won": "Won",
+      "lost": "Lost",
+      "drawn": "Draw",
+      "pot": "+{swish} Swish",
+      "lostStake": "−{swish} Swish",
+      "stakeBackShort": "stake back",
+      "pts": "{points} pts",
+      "withdraw": "Withdraw",
+      "yourTeam": "{team}"
+    },
+    "board": {
+      "title": "Open duels",
+      "hint": "Anyone can take one until the lock",
+      "allStakes": "All stakes",
+      "noStake": "No stake",
+      "stake": "{stake} Swish",
+      "manager": "Manager",
+      "team": "Team",
+      "division": "Division",
+      "points": "Points",
+      "stakeCol": "Stake",
+      "take": "Take it",
+      "locked": "Locked",
+      "empty": "No open duels at this stake."
+    },
+    "ladder": {
+      "title": "Divisions",
+      "hint": "Points never drop you a division. Rewards are paid when the season ends.",
+      "range": "{from}–{to} pts",
+      "legend": "Top 100 managers",
+      "reward": "{swish} Swish",
+      "noReward": "No reward",
+      "here": "You are here",
+      "from": "{from}+ pts"
+    },
+    "pick": {
+      "title": "Which team plays?",
+      "quick": "Quick duel · {stake}",
+      "open": "On the board · {stake}",
+      "take": "Take {manager}'s duel · {stake}",
+      "stake": "stake {stake} Swish",
+      "noStake": "no stake",
+      "teamLine": "{points} FPT this season",
+      "duels": "{count, plural, =0 {No duels this round} one {# duel this round} other {# duels this round}}",
+      "note": "A team can play several duels in a round; its lineup at the lock is what counts.",
+      "confirm": "Enter the duel",
+      "cancel": "Cancel",
+      "noTeams": "Duels are played with a Classic team. Make one first."
+    },
+    "done": {
+      "queued": "Looking for an opponent…",
+      "matched": "Matched: you meet {manager}.",
+      "open": "Your duel is on the board.",
+      "taken": "You took {manager}'s duel.",
+      "withdrawn": "Withdrawn, the stake is back."
+    },
+    "errors": {
+      "closed": "Duels for this round are closed.",
+      "limit": "No duels left this round.",
+      "team": "Duels are played with one of your Classic teams.",
+      "stake": "Pick a stake of 0, 25, 50 or 100.",
+      "taken": "That duel is no longer open.",
+      "own": "That's your own duel.",
+      "already": "You already meet this manager this round.",
+      "insufficient_funds": "Not enough Swish for this stake.",
+      "generic": "Couldn't do that. Try again."
+    },
+    "explainer": {
+      "eyebrow": "How duels work",
+      "welcome": "Welcome to Duels",
+      "title": "Your team against one manager, for one round",
+      "lead": "No new lineup: the team you already play decides it. The higher round score wins.",
+      "steps": [
+        {
+          "title": "1. Pick a team and a stake",
+          "text": "Any of your Classic teams. Play for free or stake 25, 50 or 100 Swish."
+        },
+        {
+          "title": "2. Get an opponent",
+          "text": "A quick duel matches you with someone near your level, or take one from the open board. You also get a free rival every round."
+        },
+        {
+          "title": "3. The round decides",
+          "text": "Follow it live. When the round is final, the higher score wins. Boosters don't count: it's the round without them."
+        },
+        {
+          "title": "4. Win the pot and climb",
+          "text": "The winner takes both stakes. A win +{win}, a draw +{draw}, a loss −{loss} division points. You never drop a division during the season."
+        }
+      ],
+      "ladder": "Divisions",
+      "top": "Top 100",
+      "once": "Shown once. The (i) brings it back.",
+      "look": "Look around",
+      "findFirst": "Find my first duel",
+      "gotIt": "Got it",
+      "toDuels": "Go to duels",
+      "playbook": "More in the Playbook →"
+    },
+    "home": {
+      "title": "Duels",
+      "guestSub": "One on one, every round",
+      "guestLead": "Your team against one manager for one round. Stake Swish or play for free, win division points and climb from Bronze to Legend.",
+      "signIn": "Sign in to duel",
+      "round": "Round {round}",
+      "noRound": "Between rounds",
+      "noRoundLead": "Duels open with the next round. Your rival of the round comes with it.",
+      "pts": "{points} pts",
+      "thisRound": "This round",
+      "used": "{used} of {max}",
+      "board": "Board",
+      "open": "{count} open",
+      "season": "Season",
+      "find": "Find a duel",
+      "openBoard": "Open board",
+      "drawn": "Drawn at the lock",
+      "rival": "Rival",
+      "nearLevel": "Near your level",
+      "noRival": "None this round",
+      "noTeam": "Duels are played with a Classic team. Make one and you get a rival every round.",
+      "toDuels": "Rival of the round: go to duels",
+      "view": "Go to duels",
+      "divisionPoints": "{division} · {points} pts",
+      "nextAt": "{division} at {points}",
+      "toGo": "{left} to go"
+    },
+    "season": {
+      "title": "Your season",
+      "rank": "#{rank}",
+      "info": "How duels work"
+    },
+    "newDuel": {
+      "title": "New duel",
+      "left": "{left} of {max} left this round",
+      "full": "No duels left this round",
+      "stake": "Stake",
+      "how": "How",
+      "quickTitle": "Find me an opponent",
+      "quickText": "We pair you with a manager near your level at this stake. Nobody yet? You wait in line until the lock.",
+      "waiting": "{count, plural, =0 {Nobody waiting at this stake yet} one {# waiting at this stake} other {# waiting at this stake}}",
+      "boardTitle": "Put it on the board",
+      "boardText": "Your duel goes up under Open duels. Anyone can take it until the lock, at any level.",
+      "onBoard": "{count, plural, =0 {No duels on the board yet} one {# duel on the board now} other {# duels on the board now}}",
+      "find": "Find an opponent",
+      "post": "Post to the board",
+      "winPays": "A win pays",
+      "pointsOnly": "Points only",
+      "points": "Win / lose",
+      "pointsValue": "+{win} / −{loss} pts",
+      "balance": "Your balance",
+      "duelsLeft": "Duels left",
+      "note": "Not matched or not taken by the lock, or a draw: the stake comes back.",
+      "closed": "Duels open again with the next round."
+    },
+    "list": {
+      "waitingQuick": "Waiting for an opponent at this stake",
+      "waitingOpen": "On the board, waiting for someone to take it",
+      "drawn": "Drawn at the lock",
+      "nearLevel": "Near your level",
+      "rival": "Rival"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",

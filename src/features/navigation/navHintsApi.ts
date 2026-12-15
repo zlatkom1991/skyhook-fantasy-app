@@ -8,6 +8,8 @@ export const navHintsApi = api.injectEndpoints({
     getNavHints: builder.query<NavHints, void>({
       query: () => '/me/nav-hints',
       transformResponse: (response: { data: NavHints }) => response.data,
+      // Entering a duel (which reloads who's signed in) can end a hint.
+      providesTags: ['User', 'Duels'],
     }),
   }),
 });

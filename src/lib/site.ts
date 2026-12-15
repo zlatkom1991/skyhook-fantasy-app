@@ -1,4 +1,5 @@
 import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { useLocale } from 'use-intl';
 
 import { SITE_URL } from '@/lib/config';
@@ -9,5 +10,25 @@ export function useOpenSite(): (href: string) => void {
   return (href) => {
     const prefix = locale === 'en' ? '' : `/${locale}`;
     WebBrowser.openBrowserAsync(`${SITE_URL}${prefix}${href === '/' ? '' : href}`).catch(() => {});
+  };
+}
+
+/**
+ * Where a link of the site's leads: what the app shows itself (a team,
+ * duels) opens here, the rest on the site.
+ */
+export function useFollow(): (href: string) => void {
+  const openSite = useOpenSite();
+  return (href) => {
+    const team = href.match(/^\/team\/(\d+)/);
+    if (team) {
+      router.push({ pathname: '/team/[id]', params: { id: team[1] } });
+      return;
+    }
+    if (/^\/duels(?:[?#]|$)/.test(href)) {
+      router.push('/duels');
+      return;
+    }
+    openSite(href);
   };
 }

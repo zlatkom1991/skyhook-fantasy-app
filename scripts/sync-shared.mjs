@@ -53,6 +53,9 @@ const FILES = [
   'features/challenges/types.ts',
   'features/challenges/views.ts',
   'features/round-prompt/types.ts',
+  'features/profile/types.ts',
+  'features/duels/types.ts',
+  'features/duels/divisions.ts',
 ];
 
 const HEADER =

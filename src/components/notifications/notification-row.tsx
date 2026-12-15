@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useLocale, useTranslations } from 'use-intl';
@@ -13,7 +12,7 @@ import {
   type NotificationParts,
   type NotificationTone,
 } from '@/shared/features/notifications/view';
-import { useOpenSite } from '@/lib/site';
+import { useFollow } from '@/lib/site';
 import { colors } from '@/lib/theme';
 
 const ICONS: Record<NotificationIcon, ComponentProps<typeof Ionicons>['name']> = {
@@ -82,22 +81,6 @@ function useAgo(): (date: Date, now: Date) => string {
       if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit);
     }
     return format.format(0, 'minute');
-  };
-}
-
-/**
- * Where a notification leads: a team's own page here in the app, the
- * rest (the Cup, a mini league, the wallet) on the site.
- */
-function useFollow(): (href: string) => void {
-  const openSite = useOpenSite();
-  return (href) => {
-    const team = href.match(/^\/team\/(\d+)/);
-    if (team) {
-      router.push({ pathname: '/team/[id]', params: { id: team[1] } });
-      return;
-    }
-    openSite(href);
   };
 }
 

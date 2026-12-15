@@ -15,7 +15,7 @@ import {
 } from '@/features/round-prompt/roundPromptApi';
 import { challengeViews } from '@/shared/features/challenges/views';
 import type { RoundPrompt } from '@/shared/features/round-prompt/types';
-import { useOpenSite } from '@/lib/site';
+import { useFollow } from '@/lib/site';
 import { colors, radius } from '@/lib/theme';
 
 // A moment after the screen is in, so it doesn't land on a loading one.
@@ -63,7 +63,7 @@ function PromptBody({ prompt, onClose }: { prompt: RoundPrompt; onClose: () => v
   const text = useChallengeText();
   const { data: round } = useGetCurrentChallengeQuery();
   const [snooze, { isLoading: snoozing }] = useSnoozeRoundPromptMutation();
-  const openSite = useOpenSite();
+  const follow = useFollow();
   const { used, limit, remind } = prompt.duels;
 
   return (
@@ -131,7 +131,7 @@ function PromptBody({ prompt, onClose }: { prompt: RoundPrompt; onClose: () => v
             label={t('duels.go')}
             onPress={() => {
               onClose();
-              openSite('/duels');
+              follow('/duels');
             }}
             style={{ backgroundColor: GOLD }}
             textStyle={{ color: '#17130a' }}
@@ -167,7 +167,7 @@ export function RoundPromptStrip() {
   const t = useTranslations('RoundPrompt.strip');
   const { data } = useGetRoundPromptQuery();
   const [seen] = useMarkRoundPromptSeenMutation();
-  const openSite = useOpenSite();
+  const follow = useFollow();
   const [shown, setShown] = useState<RoundPrompt | null>(null);
   const [closed, setClosed] = useState(false);
   const left = useTimeLeft(shown?.round.locks_at ?? null);
@@ -185,7 +185,7 @@ export function RoundPromptStrip() {
       <AppText size={13} style={{ flex: 1 }}>
         {t('text', { used: shown.duels.used, limit: shown.duels.limit, round: shown.round.number, left: left ?? '' })}
       </AppText>
-      <Pressable accessibilityRole="link" onPress={() => openSite('/duels')} hitSlop={8}>
+      <Pressable accessibilityRole="link" onPress={() => follow('/duels')} hitSlop={8}>
         <AppText weight="bold" size={13} style={{ textDecorationLine: 'underline' }}>
           {t('go')}
         </AppText>
