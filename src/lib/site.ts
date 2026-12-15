@@ -15,7 +15,7 @@ export function useOpenSite(): (href: string) => void {
 
 /**
  * Where a link of the site's leads: what the app shows itself (a team,
- * a league, duels) opens here, the rest on the site.
+ * a league, duels, mini leagues) opens here, the rest on the site.
  */
 export function useFollow(): (href: string) => void {
   const openSite = useOpenSite();
@@ -28,6 +28,12 @@ export function useFollow(): (href: string) => void {
     const league = href.match(/^\/leagues\/(\d+)(?:[?#]|$)/);
     if (league) {
       router.push({ pathname: '/leagues/[id]', params: { id: league[1] } });
+      return;
+    }
+    const mini = href.match(/^\/mini-leagues(?:\/(\d+))?(?:[?#]|$)/);
+    if (mini) {
+      if (mini[1]) router.push({ pathname: '/mini-leagues/[id]', params: { id: mini[1] } });
+      else router.push('/mini-leagues');
       return;
     }
     if (/^\/duels(?:[?#]|$)/.test(href)) {

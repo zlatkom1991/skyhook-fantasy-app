@@ -2457,6 +2457,179 @@
     },
     "teamsCount": "{count, plural, one {# team} other {# teams}}"
   },
+  "MiniLeagues": {
+    "eyebrow": "Mini leagues",
+    "eyebrowRound": "Round {round}",
+    "eyebrowLeague": "Mini league",
+    "eyebrowFrom": "Mini league · from Round {round}",
+    "title": "Mini leagues",
+    "intro": "Four managers, everyone twice. The winner takes the trophy.",
+    "more": "While your mini league runs",
+    "introLive": "{line}. The table moves live while games are on.",
+    "introOver": "It's over. {champion} won it.",
+    "notFound": "This mini league doesn't exist.",
+    "number": "Mini league #{number}",
+    "open": "Open",
+    "vs": "vs",
+    "over": "Finished",
+    "legLine": "{half, select, return {Round {leg} of {legs} · return legs} other {Round {leg} of {legs}}}",
+    "roundShort": "Round {round}",
+    "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+    "form": {
+      "W": "Won",
+      "D": "Drawn",
+      "L": "Lost",
+      "short": {
+        "W": "W",
+        "D": "D",
+        "L": "L"
+      }
+    },
+    "table": {
+      "title": "Table",
+      "team": "Team",
+      "played": "P",
+      "record": "W-D-L",
+      "fpt": "FPT",
+      "form": "Form",
+      "points": "Pts",
+      "swish": "Swish"
+    },
+    "join": {
+      "title": "Play a mini league",
+      "titleIn": "Your spot",
+      "slots": "{used} of {slots} in use",
+      "team": "Team",
+      "status": "Status",
+      "waiting": "Waiting for the draw",
+      "playing": "Playing #{number}",
+      "playAgain": "Play again with new rivals",
+      "playAgainAfter": "Play again after each one",
+      "againOn": "You'll be back in line when it ends.",
+      "againOff": "This one is your last for now.",
+      "leave": "Leave the line",
+      "left": "You left the line.",
+      "another": "Play a second one at the same time",
+      "cta": "Join the next draw",
+      "joined": "You're in line for the next draw.",
+      "drawLine": "{count, plural, =0 {Nobody is waiting yet.} other {{n} waiting.}} The next draw is right after Round {round} ends.",
+      "noDraws": "No more draws this season. Too few rounds are left for a full mini league.",
+      "noTeam": "Mini leagues are played with a Classic team. Make one to get in line.",
+      "makeTeam": "Make a Classic team",
+      "vip": "<link>VIP</link> managers can play two at once.",
+      "errors": {
+        "none": "There are no mini leagues right now.",
+        "team": "Pick one of your Classic teams.",
+        "full": "You have no free spot right now.",
+        "playing": "A mini league is played to its end. Turn off play again instead.",
+        "entry": "That isn't your spot.",
+        "generic": "That didn't work. Try again."
+      }
+    },
+    "empty": {
+      "title": "Your mini league",
+      "text": "Get in line and you're drawn with three other managers after the next round. Six rounds, everyone twice, your round FPT against theirs.",
+      "waitingTitle": "You're in line",
+      "waitingText": "The draw is right after Round {round} ends, and your mini league starts in Round {starts}. {count, plural, one {# manager is} other {{n} managers are}} waiting.",
+      "facts": {
+        "managers": {
+          "value": "4",
+          "label": "managers"
+        },
+        "rounds": {
+          "value": "6",
+          "label": "rounds"
+        },
+        "points": {
+          "value": "3 · 1 · 0",
+          "label": "win, draw, loss"
+        }
+      }
+    },
+    "record": {
+      "title": "Your record",
+      "won": "Mini leagues won",
+      "of": "{won} of {played}"
+    },
+    "champions": {
+      "title": "Recent champions",
+      "line": "{manager} · {points} pts · #{number}"
+    },
+    "prizes": {
+      "title": "Prizes",
+      "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "trophy": "Mini league trophy",
+      "trophyRoom": "In your trophy room",
+      "swish": "{swish} Swish",
+      "ties": "Ties: points, then the score between the tied teams, then total FPT."
+    },
+    "schedule": {
+      "title": "Schedule",
+      "meta": "Each pair twice",
+      "round": "R{round}",
+      "leg": "Leg {leg}"
+    },
+    "guide": {
+      "button": "How it works",
+      "title": "How mini leagues work",
+      "steps": {
+        "join": {
+          "title": "Get in line",
+          "text": "Join with one of your Classic teams. Play again is on, so you go on to the next one by yourself."
+        },
+        "draw": {
+          "title": "The draw",
+          "text": "Right after every round, everyone waiting is drawn at random into groups of four."
+        },
+        "play": {
+          "title": "Six rounds",
+          "text": "Everyone plays everyone twice. Your round FPT against your rival's, with your captain, cards and boosters."
+        },
+        "win": {
+          "title": "Points and prizes",
+          "text": "3 points for a win, 1 for a draw. The winner gets the trophy and 200 Swish. Second gets 75, third 25."
+        },
+        "again": {
+          "title": "Again, with new rivals",
+          "text": "When it ends, you're drawn into a new one with new rivals. Turn off play again to stop."
+        }
+      }
+    },
+    "home": {
+      "guestMeta": "A trophy every six rounds",
+      "guestTitle": "Four managers, everyone twice",
+      "guestLead": "Get drawn into a group of four. Six rounds, your round FPT against your rival's. Win it for a trophy and Swish.",
+      "fWinner": "Winner gets",
+      "fPlaces": "2nd and 3rd",
+      "fManagers": "Managers",
+      "fRounds": "Rounds",
+      "fPlace": "Your place",
+      "ofFour": "of 4",
+      "fPoints": "Points",
+      "fEnds": "Ends after",
+      "noMatch": "Your next meeting is drawn already. Open the mini league for the schedule.",
+      "drawAfter": "Next draw after Round {round}",
+      "waitingTitle": "You're in line",
+      "joinTitle": "Play a mini league",
+      "waitingLead": "The draw is right after Round {round}, and you start in Round {starts}.",
+      "joinLead": "Get in line before Round {round} ends to be in the next draw.",
+      "noTeamLead": "Mini leagues are played with a Classic team. Make one to get in line.",
+      "fWaiting": "Waiting now",
+      "fStarts": "Next one starts",
+      "fWon": "Mini leagues won",
+      "ofPlayed": "of {count}",
+      "toLeague": "Open my mini league",
+      "toHub": "Open mini leagues",
+      "toJoin": "Join the next draw",
+      "signIn": "Sign in to play"
+    },
+    "hero": {
+      "place": "You: <b>{place}</b> · {points} pts",
+      "inLine": "In line · draw after <b>Round {round}</b>",
+      "waiting": "<b>{n}</b> waiting for the next draw",
+      "winner": "Winner: <b>+{swish} Swish</b> and the trophy"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",

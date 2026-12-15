@@ -2457,6 +2457,179 @@
     },
     "teamsCount": "{count, plural, one {# tim} few {# tima} other {# timova}}"
   },
+  "MiniLeagues": {
+    "eyebrow": "Mini lige",
+    "eyebrowRound": "{round}. kolo",
+    "eyebrowLeague": "Mini liga",
+    "eyebrowFrom": "Mini liga · od {round}. kola",
+    "title": "Mini lige",
+    "intro": "Četiri menadžera, svako sa svakim dva puta. Pobednik nosi pehar.",
+    "more": "Dok traje tvoja mini liga",
+    "introLive": "{line}. Tabela se menja uživo dok traju utakmice.",
+    "introOver": "Gotovo je. Osvojio je {champion}.",
+    "notFound": "Ova mini liga ne postoji.",
+    "number": "Mini liga #{number}",
+    "open": "Otvori",
+    "vs": "vs",
+    "over": "Završena",
+    "legLine": "{half, select, return {Kolo {leg} od {legs} · revanš} other {Kolo {leg} od {legs}}}",
+    "roundShort": "{round}. kolo",
+    "place": "{place}.",
+    "form": {
+      "W": "Pobeda",
+      "D": "Nerešeno",
+      "L": "Poraz",
+      "short": {
+        "W": "P",
+        "D": "N",
+        "L": "I"
+      }
+    },
+    "table": {
+      "title": "Tabela",
+      "team": "Tim",
+      "played": "O",
+      "record": "P-N-I",
+      "fpt": "FPT",
+      "form": "Forma",
+      "points": "Bod",
+      "swish": "Swish"
+    },
+    "join": {
+      "title": "Igraj mini ligu",
+      "titleIn": "Tvoje mesto",
+      "slots": "{used} od {slots} zauzeto",
+      "team": "Tim",
+      "status": "Status",
+      "waiting": "Čeka izvlačenje",
+      "playing": "Igra #{number}",
+      "playAgain": "Igraj ponovo sa novim rivalima",
+      "playAgainAfter": "Igraj ponovo posle svake",
+      "againOn": "Kad se završi, opet si u redu.",
+      "againOff": "Ovo ti je zasad poslednja.",
+      "leave": "Izađi iz reda",
+      "left": "Izašao si iz reda.",
+      "another": "Igraj i drugu u isto vreme",
+      "cta": "Uđi u sledeće izvlačenje",
+      "joined": "U redu si za sledeće izvlačenje.",
+      "drawLine": "{count, plural, =0 {Još niko ne čeka.} one {{n} čeka.} other {{n} čeka.}} Sledeće izvlačenje je odmah posle {round}. kola.",
+      "noDraws": "Ove sezone nema više izvlačenja. Ostalo je premalo kola za celu mini ligu.",
+      "noTeam": "Mini lige se igraju sa Classic timom. Napravi ga da uđeš u red.",
+      "makeTeam": "Napravi Classic tim",
+      "vip": "<link>VIP</link> menadžeri mogu da igraju dve odjednom.",
+      "errors": {
+        "none": "Trenutno nema mini liga.",
+        "team": "Izaberi neki od svojih Classic timova.",
+        "full": "Trenutno nemaš slobodno mesto.",
+        "playing": "Mini liga se igra do kraja. Umesto toga isključi igraj ponovo.",
+        "entry": "To nije tvoje mesto.",
+        "generic": "Nije uspelo. Pokušaj ponovo."
+      }
+    },
+    "empty": {
+      "title": "Tvoja mini liga",
+      "text": "Uđi u red i posle sledećeg kola te izvlačimo sa još tri menadžera. Šest kola, svako sa svakim dva puta, tvoj FPT kola protiv njihovog.",
+      "waitingTitle": "U redu si",
+      "waitingText": "Izvlačenje je odmah posle {round}. kola, a tvoja mini liga kreće u {starts}. kolu. {count, plural, one {Čeka # menadžer} few {Čekaju {n} menadžera} other {Čeka {n} menadžera}}.",
+      "facts": {
+        "managers": {
+          "value": "4",
+          "label": "menadžera"
+        },
+        "rounds": {
+          "value": "6",
+          "label": "kola"
+        },
+        "points": {
+          "value": "3 · 1 · 0",
+          "label": "pobeda, nerešeno, poraz"
+        }
+      }
+    },
+    "record": {
+      "title": "Tvoj učinak",
+      "won": "Osvojene mini lige",
+      "of": "{won} od {played}"
+    },
+    "champions": {
+      "title": "Nedavni šampioni",
+      "line": "{manager} · {points} bod. · #{number}"
+    },
+    "prizes": {
+      "title": "Nagrade",
+      "place": "{place}.",
+      "trophy": "Pehar mini lige",
+      "trophyRoom": "U tvojoj sobi trofeja",
+      "swish": "{swish} Swish",
+      "ties": "Kod istog broja bodova: međusobni skor izjednačenih, pa ukupni FPT."
+    },
+    "schedule": {
+      "title": "Raspored",
+      "meta": "Svaki par dva puta",
+      "round": "{round}. k.",
+      "leg": "{leg}. od 6"
+    },
+    "guide": {
+      "button": "Kako radi",
+      "title": "Kako rade mini lige",
+      "steps": {
+        "join": {
+          "title": "Uđi u red",
+          "text": "Prijavi se sa nekim od svojih Classic timova. Igraj ponovo je uključeno, pa sam prelaziš u sledeću."
+        },
+        "draw": {
+          "title": "Izvlačenje",
+          "text": "Odmah posle svakog kola, svi koji čekaju se nasumično dele u grupe po četiri."
+        },
+        "play": {
+          "title": "Šest kola",
+          "text": "Svako igra sa svakim dva puta. Tvoj FPT kola protiv rivalovog, sa kapitenom, kartama i boosterima."
+        },
+        "win": {
+          "title": "Bodovi i nagrade",
+          "text": "Pobeda 3 boda, nerešeno 1. Pobednik dobija pehar i 200 Swish. Drugi dobija 75, treći 25."
+        },
+        "again": {
+          "title": "Opet, sa novim rivalima",
+          "text": "Kad se završi, izvlačiš se u novu sa novim rivalima. Isključi igraj ponovo da staneš."
+        }
+      }
+    },
+    "home": {
+      "guestMeta": "Pehar na svakih šest kola",
+      "guestTitle": "Četiri menadžera, svako sa svakim dva puta",
+      "guestLead": "Izvlačiš se u grupu od četiri. Šest kola, tvoj FPT kola protiv rivalovog. Pobedi i osvoji pehar i Swish.",
+      "fWinner": "Pobednik dobija",
+      "fPlaces": "2. i 3. mesto",
+      "fManagers": "Menadžera",
+      "fRounds": "Kola",
+      "fPlace": "Tvoje mesto",
+      "ofFour": "od 4",
+      "fPoints": "Bodovi",
+      "fEnds": "Završava se",
+      "noMatch": "Tvoj sledeći meč je već izvučen. Otvori mini ligu za raspored.",
+      "drawAfter": "Sledeće izvlačenje posle {round}. kola",
+      "waitingTitle": "U redu si",
+      "joinTitle": "Igraj mini ligu",
+      "waitingLead": "Izvlačenje je odmah posle {round}. kola, a kreće se u {starts}. kolu.",
+      "joinLead": "Uđi u red pre kraja {round}. kola da budeš u sledećem izvlačenju.",
+      "noTeamLead": "Mini lige se igraju sa Classic timom. Napravi ga da uđeš u red.",
+      "fWaiting": "Trenutno čeka",
+      "fStarts": "Sledeća kreće",
+      "fWon": "Osvojene mini lige",
+      "ofPlayed": "od {count}",
+      "toLeague": "Otvori moju mini ligu",
+      "toHub": "Otvori mini lige",
+      "toJoin": "Uđi u sledeće izvlačenje",
+      "signIn": "Prijavi se da igraš"
+    },
+    "hero": {
+      "place": "Ti: <b>{place}</b> · {points} bod.",
+      "inLine": "U redu · izvlačenje posle <b>{round}. kola</b>",
+      "waiting": "<b>{n}</b> čeka sledeće izvlačenje",
+      "winner": "Pobednik: <b>+{swish} Swish</b> i pehar"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",
