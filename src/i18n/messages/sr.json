@@ -2630,6 +2630,275 @@
       "winner": "Pobednik: <b>+{swish} Swish</b> i pehar"
     }
   },
+  "Cup": {
+    "eyebrow": "Sezona 2026/27 · kup na ispadanje",
+    "title": "SkyHook Kup",
+    "lead": "Svi menadžeri su u Kupu. Jedan protivnik po kolu, dalje ide veći rezultat kola, poraženi ispada. Od {round}. kola dok ne ostane jedan.",
+    "none": "Ove sezone još nema Kupa.",
+    "pills": {
+      "draw": "Žreb kad se zaključa <b>{round}. kolo</b>",
+      "in": "<b>{n}</b> {count, plural, one {menadžer} few {menadžera} other {menadžera}} u Kupu",
+      "locksIn": "Zaključava se za",
+      "gameRound": "kolo igre {round}",
+      "left": "Ostalo: <b>{n}</b>",
+      "live": "Kolo uživo",
+      "champion": "Šampion: {manager}",
+      "over": "Kup je završen"
+    },
+    "toEntry": "Tvoj ulazak",
+    "whyNot": "Zašto ne?",
+    "toTie": "Tvoj meč",
+    "toRewards": "Nagrade",
+    "toBracket": "Žreb",
+    "firstPrize": "Prva nagrada je među najboljih 128. Do tada se svaka pobeda računa za medalju „Kup ratnik“.",
+    "notDrawn": "Nisi u ovom Kupu",
+    "notDrawnHint": "Žreb je obavljen: Kup igraju oni koji su bili u njemu na žrebu. Dueli se igraju svako kolo.",
+    "stages": {
+      "champion": "Šampion",
+      "final": "Finale",
+      "finalFour": "Final Four",
+      "quarter": "Četvrtfinale",
+      "last16": "Osmina finala",
+      "round": "{round}. kolo Kupa"
+    },
+    "entry": {
+      "inTitle": "U Kupu si",
+      "inHint": "Nema prijave: igra tvoj najbolji Classic tim, osim ako ne izabereš drugi",
+      "in": "U Kupu",
+      "outTitle": "Nisi u ovom Kupu",
+      "outHint": "U Kupu je svaki menadžer sa Classic timom koji je igrao u poslednje vreme",
+      "classic": "Classic tim",
+      "teams": "{count, plural, one {# tim} few {# tima} other {# timova}}",
+      "noTeam": "Još nema",
+      "played": "Igrao skoro",
+      "rounds": "kola {from}–{to}",
+      "everyone": "Otvoren za sve",
+      "notPlayed": "✗ nijedno od kola {from}–{to}",
+      "locks": "Tim se zaključava",
+      "atDraw": "na zaključavanju {round}. kola",
+      "pickLabel": "Tim za Kup",
+      "teamLine": "{points} FPT ove sezone",
+      "best": "tvoj najbolji",
+      "plays": "Igra u Kupu",
+      "pick": "Izaberi",
+      "picked": "Taj tim igra Kup.",
+      "byeLikely": "Slobodan u 1. kolu Kupa: verovatno",
+      "byeUnlikely": "Igraš 1. kolo Kupa",
+      "byeHint": "Najboljih {cut} po poenima u sezoni preskače 1. kolo, pa u 2. kolu ostaje tačno {half}. Sada si #{rank}; granica se računa na žrebu.",
+      "you": "ti #{rank}",
+      "cut": "granica #{cut}",
+      "howNoTeam": "Napravi Classic tim i sačuvaj sastav pre zaključavanja {round}. kola da bi bio u Kupu.",
+      "howInactive": "Sačuvaj sastav pre zaključavanja {round}. kola i tvoj tim ga igra: to se računa. Posle žreba je kasno za ovu sezonu.",
+      "makeTeam": "Napravi tim",
+      "setLineup": "Postavi sastav",
+      "toDuels": "Idi na duele",
+      "errors": {
+        "closed": "Žreb je obavljen: tvoj tim je zaključan.",
+        "team": "Kup se igra jednim od tvojih Classic timova.",
+        "generic": "Nije uspelo. Pokušaj ponovo."
+      }
+    },
+    "tie": {
+      "title": "Tvoj meč · {stage}",
+      "hint": "Kolo igre {round} · dalje ide veći rezultat kola, boosteri se ne računaju",
+      "vs": "VS",
+      "bye": "Slobodan si: tvoja sezona te vodi pravo dalje.",
+      "live": "Uživo",
+      "level": "Nerešeno",
+      "leadBy": "Vodiš za {points}",
+      "behindBy": "Zaostaješ {points}",
+      "tiebreak": "Nerešeno? Odlučuju poeni kapitena",
+      "locksIn": "Zaključava se za",
+      "won": "Dobijeni mečevi",
+      "winIt": "Pobeda vodi u",
+      "toChampion": "titulu"
+    },
+    "path": {
+      "title": "Tvoj put",
+      "bye": "Slobodan, najbolje sezone",
+      "now": "Sada",
+      "won": "Pobeda",
+      "lost": "Poraz"
+    },
+    "out": {
+      "title": "Ispao si u {round}. kolu Kupa",
+      "paid": "{swish} Swish za tvoj put kroz Kup je u novčaniku. {won, plural, =0 {Nijedan dobijen meč} one {# dobijen meč} few {# dobijena meča} other {# dobijenih mečeva}} ove sezone.",
+      "none": "{won, plural, =0 {Nijedan dobijen meč} one {# dobijen meč} few {# dobijena meča} other {# dobijenih mečeva}} ove sezone, svaki se računa za medalju „Kup ratnik“. Dueli se igraju svako kolo."
+    },
+    "rewards": {
+      "title": "Nagrade",
+      "hint": "Swish po fazi do koje stigneš, isplata kad ispadneš",
+      "next": "sledeće",
+      "podium": {
+        "champion": "Šampion",
+        "finalist": "Finalista",
+        "final_four": "Final Four"
+      },
+      "extra": {
+        "champion": "Trofej šampiona, bedž i okvir avatara ove sezone",
+        "finalist": "Trofej finaliste",
+        "final_four": "Final Four trofej"
+      },
+      "quarter": "Četvrtfinale",
+      "last": "Najboljih {count}",
+      "medal": "Medalja „Kup ratnik“",
+      "medalHint": "Za sve: 3 / 10 / 25 dobijenih mečeva u Kupu kroz sve sezone donose 100 / 250 / 500 Swish i bedž."
+    },
+    "bracket": {
+      "title": "Najboljih osam",
+      "hint": "Četvrtfinale, Final Four i finale",
+      "bye": "Slobodan",
+      "round": "K{round}",
+      "champion": "Šampion",
+      "crowned": "Šampion sezone",
+      "after": "Posle {round}. kola",
+      "later": "Još u Kupu: {left}. Žreb se prikazuje od četvrtfinala ({round}. kolo).",
+      "pending": "Žreb je pri zaključavanju {round}. kola. Bracket se popunjava kad počne četvrtfinale."
+    },
+    "timeline": {
+      "title": "Tok Kupa",
+      "hint": "{rounds, plural, one {# kolo Kupa} few {# kola Kupa} other {# kola Kupa}} za {n} {count, plural, one {menadžera} few {menadžera} other {menadžera}}. Broj kola zavisi od broja učesnika.",
+      "drawWhen": "Zaključavanje {round}. kola",
+      "round": "{round}. kolo",
+      "rounds": "Kola {from}–{to}",
+      "steps": {
+        "draw": {
+          "title": "Žreb",
+          "text": "Parovi i slobodni, uz objavljen seed"
+        },
+        "first": {
+          "title": "1. kolo Kupa",
+          "text": "Najboljih {byes} ga preskače",
+          "all": "Svi ga igraju"
+        },
+        "middle": {
+          "title": "Kola Kupa",
+          "text": "Jedno kolo, jedan meč"
+        },
+        "last": {
+          "title": "Završnica",
+          "text": "Šampion posle finala"
+        }
+      }
+    },
+    "rules": {
+      "title": "Kako funkcioniše",
+      "everyone": "<b>Svi su u Kupu.</b> Svaki menadžer sa Classic timom koji je igrao bar jedno od 3 kola pre žreba.",
+      "oneTeam": "<b>Jedan tim po menadžeru.</b> Tvoj najbolji Classic tim po poenima u sezoni, ili drugi tvoj koji izabereš do žreba. Posle toga je zaključan.",
+      "draw": "<b>Žreb na zaključavanju {round}. kola.</b> Nasumični parovi uz objavljen seed; Kup kreće u {start}. kolu.",
+      "byes": "<b>Slobodni samo u 1. kolu Kupa.</b> Najbolji po poenima u sezoni ga preskaču, pa u 2. kolu ostaje tačno stepen dvojke.",
+      "tie": "<b>Jedno kolo, jedan meč.</b> Dalje ide veći rezultat kola, <b>bez boostera</b>. Nerešeno: poeni kapitena, pa poeni u sezoni, pa seed.",
+      "rewards": "<b>Nagrade po fazi.</b> Od 100 Swish za najboljih 128 do 10.000 za šampiona; trofeji za Final Four.",
+      "seed": "Seed žreba: {seed}"
+    },
+    "championTag": "Šampion Kupa",
+    "hero": {
+      "entry": "Tvoj ulazak",
+      "in": "U Kupu si",
+      "notIn": "Nisi u Kupu",
+      "why": {
+        "no_team": "Još nemaš Classic tim",
+        "inactive": "Nisi skoro čuvao sastav",
+        "not_drawn": "Nisi u ovogodišnjem žrebu"
+      },
+      "pickUntil": "Drugi tim možeš da izabereš do žreba",
+      "bye": "Slobodan u 1. kolu Kupa",
+      "likely": "Verovatno",
+      "unlikely": "Igraš ga",
+      "byeHint": "Ti si #{rank} · najboljih {cut} ga preskače",
+      "theCup": "Kup",
+      "rounds": "{count, plural, one {# kolo} few {# kola} other {# kola}}",
+      "roundsHint": "Od {from}. kola do finala u {to}. kolu",
+      "firstPrize": "Prva nagrada",
+      "firstPrizeHint": "{swish} Swish, do {top} za šampiona",
+      "run": "Tvoj put",
+      "paid": "{swish} Swish za tvoj put",
+      "noPrize": "Svaki dobijen meč se računa za medalju",
+      "stage": "Tvoja faza",
+      "byeNow": "Slobodan ovog kola",
+      "vs": "Protiv: {manager}",
+      "left": "Još u Kupu",
+      "of": "od {count}",
+      "outlasted": "{share}% Kupa je ispalo",
+      "won": "Dobijeni mečevi",
+      "wonHint": "{won, plural, =0 {Još nijedan} one {# ove sezone} few {# ove sezone} other {# ove sezone}}",
+      "next": "Sledeća faza",
+      "title": "Titula",
+      "nextHint": "{swish} Swish ako stigneš do nje",
+      "medal": "Kup ratnik",
+      "noMedal": "Još bez medalje",
+      "tiers": {
+        "1": "Bronza",
+        "2": "Srebro",
+        "3": "Zlato"
+      },
+      "medalHint": "{won} od {need} mečeva do sledećeg nivoa",
+      "medalTop": "Najviši nivo",
+      "noByes": "Nema slobodnih",
+      "noByesHint": "Svi igraju 1. kolo Kupa"
+    },
+    "home": {
+      "info": "Kako funkcioniše Kup",
+      "toCup": "Kup",
+      "guestTitle": "Svi menadžeri su u Kupu",
+      "guestLead": "Jedan protivnik po kolu, dalje ide veći rezultat kola, poraženi ispada. Poslednji preostali osvaja 10.000 Swish i trofej.",
+      "drawIn": "Žreb za",
+      "withTeam": "Sa timom {team}; drugi možeš da izabereš do zaključavanja {round}. kola.",
+      "byeLikely": "Slobodan u 1. kolu Kupa: verovatno (#{rank} od {count})",
+      "byeNo": "Igraš 1. kolo Kupa (#{rank} od {count})",
+      "roundAt": "Kolo igre {round}",
+      "left": "Ostalo: {count}",
+      "over": "Kup je završen",
+      "youReached": "Stigao si do: {stage}",
+      "nextSeason": "Sledeći Kup je naredne sezone; dueli se igraju svako kolo.",
+      "outLine": "{won, plural, =0 {Nijedan dobijen meč} one {# dobijen meč} few {# dobijena meča} other {# dobijenih mečeva}} ove sezone. U Kupu je još {left}.",
+      "follow": "Prati Kup",
+      "stages": "Faze i nagrade",
+      "colManager": "Menadžer",
+      "colTeam": "Tim",
+      "colPts": "Poeni",
+      "pay": {
+        "winner": "Pobednik",
+        "final": "Finale",
+        "finalFour": "Final Four",
+        "quarter": "Četvrtfinale",
+        "last": "Najboljih {count}"
+      },
+      "signIn": "Prijavi se i igraj",
+      "fNext": "Pobedom u",
+      "fPays": "Pobeda donosi",
+      "fLeft": "Još u igri",
+      "fWon": "Dobijenih mečeva",
+      "fDraw": "Žreb za",
+      "fEntered": "Prijavljeno",
+      "fWinner": "Pobednik dobija",
+      "fFrom": "Nagrade od",
+      "fReached": "Stigao si do",
+      "fPaid": "Isplaćeno",
+      "ofCount": "od {count}",
+      "fEveryone": "Svaki menadžer",
+      "fEveryoneTail": "po jedan tim",
+      "steps": {
+        "rounds": "Kola",
+        "last128": "T128",
+        "last16": "T16",
+        "quarter": "ČF",
+        "finalFour": "F4",
+        "final": "Finale",
+        "winner": "Pobednik"
+      },
+      "pathLabel": "Tvoj put kroz Kup"
+    },
+    "mine": {
+      "title": "Tvoj Kup",
+      "beforeDraw": "Pre žreba",
+      "over": "Kup je završen",
+      "out": "Ispao u {round}. kolu Kupa"
+    },
+    "guide": {
+      "label": "O Kupu"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Početna",

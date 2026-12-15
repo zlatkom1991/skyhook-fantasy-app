@@ -2630,6 +2630,275 @@
       "winner": "Winner: <b>+{swish} Swish</b> and the trophy"
     }
   },
+  "Cup": {
+    "eyebrow": "Season 2026/27 · knockout",
+    "title": "SkyHook Cup",
+    "lead": "Every manager is in. One opponent each round, the higher round score goes through, the loser is out. From round {round} until one is left.",
+    "none": "No Cup this season yet.",
+    "pills": {
+      "draw": "Draw when <b>round {round}</b> locks",
+      "in": "<b>{n}</b> {count, plural, one {manager} other {managers}} in",
+      "locksIn": "Locks in",
+      "gameRound": "game round {round}",
+      "left": "<b>{n}</b> left",
+      "live": "Round live",
+      "champion": "Champion: {manager}",
+      "over": "The Cup is over"
+    },
+    "toEntry": "Your entry",
+    "whyNot": "Why not?",
+    "toTie": "Your tie",
+    "toRewards": "Rewards",
+    "toBracket": "The bracket",
+    "firstPrize": "The first prize comes in the last 128. Until then every win counts for the Cup Warrior medal.",
+    "notDrawn": "You're not in this Cup",
+    "notDrawnHint": "The draw is made: the Cup is for those who were in at the draw. Duels run every round.",
+    "stages": {
+      "champion": "Champion",
+      "final": "Final",
+      "finalFour": "Final Four",
+      "quarter": "Quarter-final",
+      "last16": "Last 16",
+      "round": "Cup round {round}"
+    },
+    "entry": {
+      "inTitle": "You're in the Cup",
+      "inHint": "Nothing to sign up for: your best Classic team plays, unless you pick another",
+      "in": "In",
+      "outTitle": "You're not in this Cup",
+      "outHint": "Every manager with a Classic team that played lately is in",
+      "classic": "Classic team",
+      "teams": "{count, plural, one {# team} other {# teams}}",
+      "noTeam": "None yet",
+      "played": "Played lately",
+      "rounds": "rounds {from}–{to}",
+      "everyone": "Open to all",
+      "notPlayed": "✗ none of rounds {from}–{to}",
+      "locks": "Team locks",
+      "atDraw": "at round {round}'s lock",
+      "pickLabel": "Team for the Cup",
+      "teamLine": "{points} FPT this season",
+      "best": "your best",
+      "plays": "Plays in the Cup",
+      "pick": "Pick",
+      "picked": "That team plays the Cup.",
+      "byeLikely": "Bye in Cup round 1: likely",
+      "byeUnlikely": "You play Cup round 1",
+      "byeHint": "The best {cut} by season points skip round 1, so round 2 is exactly {half}. You're #{rank} now; the cut is taken at the draw.",
+      "you": "you #{rank}",
+      "cut": "cut #{cut}",
+      "howNoTeam": "Make a Classic team and save a lineup before round {round} locks to be in.",
+      "howInactive": "Save a lineup before round {round} locks and your team plays it: that counts. After the draw it's too late for this season.",
+      "makeTeam": "Make a team",
+      "setLineup": "Set my lineup",
+      "toDuels": "Go to duels",
+      "errors": {
+        "closed": "The draw is made: your team is set.",
+        "team": "The Cup is played with one of your Classic teams.",
+        "generic": "That didn't work. Try again."
+      }
+    },
+    "tie": {
+      "title": "Your tie · {stage}",
+      "hint": "Game round {round} · the higher round score goes through, boosters don't count",
+      "vs": "VS",
+      "bye": "A bye: your season puts you straight through this round.",
+      "live": "Live",
+      "level": "Level",
+      "leadBy": "You lead by {points}",
+      "behindBy": "Behind by {points}",
+      "tiebreak": "Level? The captain's points decide",
+      "locksIn": "Locks in",
+      "won": "Ties won",
+      "winIt": "Win it for",
+      "toChampion": "the title"
+    },
+    "path": {
+      "title": "Your path",
+      "bye": "Bye, best seasons",
+      "now": "Now",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "out": {
+      "title": "Out in Cup round {round}",
+      "paid": "{swish} Swish for your run is in your wallet. {won, plural, =0 {No ties won} one {# tie won} other {# ties won}} this season.",
+      "none": "{won, plural, =0 {No ties won} one {# tie won} other {# ties won}} this season, each one counts for the Cup Warrior medal. Duels run every round."
+    },
+    "rewards": {
+      "title": "Rewards",
+      "hint": "Swish by the stage you reach, paid when you go out",
+      "next": "next",
+      "podium": {
+        "champion": "Champion",
+        "finalist": "Finalist",
+        "final_four": "Final Four"
+      },
+      "extra": {
+        "champion": "Champion trophy, badge and this season's avatar frame",
+        "finalist": "Finalist trophy",
+        "final_four": "Final Four trophy"
+      },
+      "quarter": "Quarter-final",
+      "last": "Last {count}",
+      "medal": "Cup Warrior medal",
+      "medalHint": "For everyone: 3 / 10 / 25 Cup ties won over all seasons pay 100 / 250 / 500 Swish and a badge."
+    },
+    "bracket": {
+      "title": "The last eight",
+      "hint": "The quarter-finals, the Final Four and the Final",
+      "bye": "Bye",
+      "round": "R{round}",
+      "champion": "Champion",
+      "crowned": "Champion of the season",
+      "after": "After round {round}",
+      "later": "{left} still in. The bracket opens with the quarter-finals (round {round}).",
+      "pending": "The draw is at round {round}’s lock. The bracket fills in when the quarter-finals start."
+    },
+    "timeline": {
+      "title": "The Cup's way",
+      "hint": "{rounds, plural, one {# Cup round} other {# Cup rounds}} for {n} {count, plural, one {manager} other {managers}}. The count follows how many are in.",
+      "drawWhen": "Round {round} lock",
+      "round": "Round {round}",
+      "rounds": "Rounds {from}–{to}",
+      "steps": {
+        "draw": {
+          "title": "The draw",
+          "text": "Pairs and byes, with a published seed"
+        },
+        "first": {
+          "title": "Cup round 1",
+          "text": "The best {byes} skip it",
+          "all": "Everyone plays it"
+        },
+        "middle": {
+          "title": "The rounds",
+          "text": "One round, one tie"
+        },
+        "last": {
+          "title": "The final stages",
+          "text": "The champion after the Final"
+        }
+      }
+    },
+    "rules": {
+      "title": "How it works",
+      "everyone": "<b>Everyone is in.</b> Every manager with a Classic team that played one of the 3 rounds before the draw.",
+      "oneTeam": "<b>One team each.</b> Your best Classic team by season points, or another of yours picked until the draw. Then it's set.",
+      "draw": "<b>The draw at round {round}'s lock.</b> Random pairs with a published seed; the Cup starts in round {start}.",
+      "byes": "<b>Byes in Cup round 1 only.</b> The best by season points skip it, so round 2 is exactly a power of two.",
+      "tie": "<b>One round, one tie.</b> The higher round score goes through, <b>boosters left out</b>. Level: the captain's points, then season points, then the seed.",
+      "rewards": "<b>Rewards by stage.</b> From 100 Swish for the last 128 to 10,000 for the champion; trophies for the Final Four.",
+      "seed": "The draw's seed: {seed}"
+    },
+    "championTag": "Cup champion",
+    "hero": {
+      "entry": "Your entry",
+      "in": "You're in",
+      "notIn": "Not in",
+      "why": {
+        "no_team": "No Classic team yet",
+        "inactive": "No lineup saved lately",
+        "not_drawn": "Not in this year's draw"
+      },
+      "pickUntil": "Pick another team until the draw",
+      "bye": "Bye in Cup round 1",
+      "likely": "Likely",
+      "unlikely": "You play it",
+      "byeHint": "You're #{rank} · the best {cut} skip it",
+      "theCup": "The Cup",
+      "rounds": "{count, plural, one {# round} other {# rounds}}",
+      "roundsHint": "Round {from} to the Final in round {to}",
+      "firstPrize": "First prize",
+      "firstPrizeHint": "{swish} Swish, up to {top} for the champion",
+      "run": "Your run",
+      "paid": "{swish} Swish for your run",
+      "noPrize": "Every tie won counts for the medal",
+      "stage": "Your stage",
+      "byeNow": "A bye this round",
+      "vs": "Against {manager}",
+      "left": "Still in",
+      "of": "of {count}",
+      "outlasted": "{share}% of the Cup is out",
+      "won": "Ties won",
+      "wonHint": "{won, plural, =0 {None yet} one {# this season} other {# this season}}",
+      "next": "Next stage",
+      "title": "The title",
+      "nextHint": "{swish} Swish if you get there",
+      "medal": "Cup Warrior",
+      "noMedal": "No medal yet",
+      "tiers": {
+        "1": "Bronze",
+        "2": "Silver",
+        "3": "Gold"
+      },
+      "medalHint": "{won} of {need} ties for the next tier",
+      "medalTop": "The top tier",
+      "noByes": "No byes",
+      "noByesHint": "Everyone plays Cup round 1"
+    },
+    "home": {
+      "info": "How the Cup works",
+      "toCup": "The Cup",
+      "guestTitle": "Every manager is in",
+      "guestLead": "One opponent each round, the higher round score goes through, the loser is out. The last one standing wins 10,000 Swish and the trophy.",
+      "drawIn": "Draw in",
+      "withTeam": "With {team}; pick another until round {round} locks.",
+      "byeLikely": "Bye in Cup round 1: likely (#{rank} of {count})",
+      "byeNo": "You play Cup round 1 (#{rank} of {count})",
+      "roundAt": "Game round {round}",
+      "left": "{count} left",
+      "over": "The Cup is over",
+      "youReached": "You reached: {stage}",
+      "nextSeason": "The next Cup comes next season; duels run every round.",
+      "outLine": "{won, plural, =0 {No ties won} one {# tie won} other {# ties won}} this season. {left} still in.",
+      "follow": "Follow the Cup",
+      "stages": "Stages and rewards",
+      "colManager": "Manager",
+      "colTeam": "Team",
+      "colPts": "Pts",
+      "pay": {
+        "winner": "Winner",
+        "final": "Final",
+        "finalFour": "Final Four",
+        "quarter": "Quarters",
+        "last": "Last {count}"
+      },
+      "signIn": "Sign in to play",
+      "fNext": "Win and reach",
+      "fPays": "A win pays",
+      "fLeft": "Still in",
+      "fWon": "Ties won",
+      "fDraw": "Draw in",
+      "fEntered": "Entered",
+      "fWinner": "Winner gets",
+      "fFrom": "Prizes from",
+      "fReached": "You reached",
+      "fPaid": "Paid out",
+      "ofCount": "of {count}",
+      "fEveryone": "Every manager",
+      "fEveryoneTail": "one team each",
+      "steps": {
+        "rounds": "Rounds",
+        "last128": "L128",
+        "last16": "L16",
+        "quarter": "QF",
+        "finalFour": "F4",
+        "final": "Final",
+        "winner": "Winner"
+      },
+      "pathLabel": "Your way through the Cup"
+    },
+    "mine": {
+      "title": "Your Cup",
+      "beforeDraw": "Before the draw",
+      "over": "Cup over",
+      "out": "Out in Cup round {round}"
+    },
+    "guide": {
+      "label": "About the Cup"
+    }
+  },
   "App": {
     "tabs": {
       "home": "Home",

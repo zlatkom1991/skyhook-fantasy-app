@@ -9,7 +9,7 @@ export const navHintsApi = api.injectEndpoints({
       query: () => '/me/nav-hints',
       transformResponse: (response: { data: NavHints }) => response.data,
       // Entering a duel (which reloads who's signed in) can end a hint.
-      providesTags: ['User', 'Duels', 'MiniLeagues'],
+      providesTags: ['User', 'Duels', 'MiniLeagues', 'Cup'],
     }),
   }),
 });

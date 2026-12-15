@@ -16,9 +16,8 @@ const ITEMS: { key: keyof NavHints; label: string; href: string; icon: Component
 ];
 
 /**
- * The competitions (the site's nav group): duels and mini leagues here
- * in the app, the Cup on the site, a gold dot (and why) while the manager could get in
- * and isn't.
+ * The competitions (the site's nav group), each here in the app, a gold
+ * dot (and why) while the manager could get in and isn't.
  */
 export function Competitions() {
   const t = useTranslations('AppNav');
@@ -57,7 +56,7 @@ export function Competitions() {
               </View>
               {hinted ? <View style={styles.dot} /> : null}
               <Ionicons
-                name={item.key !== 'cup' ? 'chevron-forward' : 'open-outline'}
+                name="chevron-forward"
                 size={15}
                 color="rgba(255,255,255,0.35)"
               />
