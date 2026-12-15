@@ -93,6 +93,8 @@ function Root() {
               />
               <Stack.Screen name="notifications" options={pushedHeader} />
               <Stack.Screen name="duels" options={pushedHeader} />
+              <Stack.Screen name="leagues/index" options={pushedHeader} />
+              <Stack.Screen name="leagues/[id]" options={pushedHeader} />
             </Stack.Protected>
             <Stack.Protected guard={signedIn && onboarding}>
               <Stack.Screen name="onboarding" />

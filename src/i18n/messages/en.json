@@ -1061,7 +1061,65 @@
           "loss": "Loss × (lowest first)"
         }
       }
-    }
+    },
+    "overview": {
+      "view": "Show",
+      "leagues": "Leagues",
+      "season": "Season",
+      "rounds": "Rounds",
+      "league": "League",
+      "place": "Place",
+      "teams": "Teams",
+      "move": "Move",
+      "teamsCount": "{count, plural, one {# team} other {# teams}}",
+      "mainMeta": "Joined automatically",
+      "yourLeagues": "Your leagues",
+      "leaguesCount": "{count, plural, =0 {None yet} one {# league} other {# leagues}}",
+      "newLeague": "New",
+      "roundsPlayed": "{count, plural, =0 {No rounds yet} one {# round played} other {# rounds played}}",
+      "points": "Points",
+      "globalPlace": "Global place",
+      "ofTeams": "#{rank} of {teams}",
+      "perRound": "Per round",
+      "bestRound": "Best round",
+      "worstRound": "Worst round",
+      "roundPoints": "{points} · R{number}",
+      "captainPoints": "Captain points",
+      "traitPoints": "Trait card points",
+      "coachPoints": "Coach points",
+      "transfers": "Transfers made",
+      "latestFirst": "Latest first",
+      "all": "All",
+      "fewer": "Fewer",
+      "noRounds": "No finished rounds yet.",
+      "round": "Round",
+      "pts": "Pts",
+      "global": "Global",
+      "avg": "Avg",
+      "diff": "+/−",
+      "roundShort": "Round {number}"
+    },
+    "leagueRow": {
+      "rank": "Rank",
+      "teams": "Teams",
+      "public": "Public",
+      "private": "Private",
+      "country": "Country",
+      "vip": "VIP",
+      "vipName": "VIP League"
+    },
+    "joinLeagueDialog": {
+      "formatShort": {
+        "season": "Classic",
+        "h2h": "H2H",
+        "superstar": "Superstar",
+        "draft": "Draft",
+        "auction_draft": "Auction",
+        "total": "Total"
+      }
+    },
+    "mainLeagues": "Main Leagues",
+    "noMainLeagues": "This team isn't in a global league yet."
   },
   "Transfers": {
     "short": {
@@ -2121,6 +2179,284 @@
       "rival": "Rival"
     }
   },
+  "League": {
+    "notFound": "League not found",
+    "empty": "No teams in this league yet.",
+    "global": "Global",
+    "public": "Public",
+    "private": "Private",
+    "owner": "by {username}",
+    "teams": "Teams",
+    "myRank": "Your rank",
+    "lastRound": "Last round",
+    "roundShort": "R{number}",
+    "standings": "Standings",
+    "standingsHint": "By season points; your team on blue.",
+    "columns": {
+      "team": "Team",
+      "round": "R{number}",
+      "roundNone": "Round",
+      "total": "Total",
+      "form": "Form",
+      "lastRound": "Last",
+      "manager": "Manager"
+    },
+    "standingsRoundHint": "Round {number} on its own; your team on blue.",
+    "myPosition": "Your position",
+    "view": "Table view",
+    "views": {
+      "total": "Total",
+      "round": "By round"
+    },
+    "pickRound": "Pick a round",
+    "roundLabel": "Round {number}",
+    "searchPlaceholder": "Search team or manager…",
+    "pageSummary": "{from}–{to} of {total} teams",
+    "h2h": {
+      "standings": "H2H table",
+      "standingsHint": "A point per win; fantasy points break ties.",
+      "matchups": "Matchups",
+      "matchupsHint": "Each round's pairs and scores; your match on blue.",
+      "matchupsUpcomingHint": "Who meets next. Pairings are set when the round starts.",
+      "pickRound": "Pick a round",
+      "roundLabel": "Round {number}",
+      "roundOption": {
+        "upcoming": "Round {number} · upcoming",
+        "locked": "Round {number} · live",
+        "finalized": "Round {number}"
+      },
+      "bye": "Bye",
+      "vs": "vs",
+      "empty": "No teams yet.",
+      "noMatchups": "No matchups for this round.",
+      "record": "{wins}-{draws}-{losses}",
+      "columns": {
+        "team": "Team",
+        "record": "W-D-L",
+        "fpt": "FPT",
+        "points": "Pts"
+      },
+      "matchupsLive": "Matchups · live",
+      "otherRounds": "Other rounds",
+      "pointPerWin": "A point per win",
+      "tieBreak": "Fantasy points break ties."
+    },
+    "country": "Country",
+    "draftSettings": {
+      "steps": {
+        "league": "League",
+        "basics": "Basics",
+        "roster": "Roster & budget",
+        "cards": "Traits & boosters",
+        "transfers": "Transfers & trades",
+        "draft": "Draft"
+      },
+      "scoring": {
+        "label": "Scoring",
+        "total": "Total points",
+        "totalHint": "Points add up across the season. The highest total wins.",
+        "h2h": "Head-to-Head",
+        "h2hHint": "Face another manager each round. Wins make the table."
+      },
+      "maxTeams": {
+        "label": "Teams in the league",
+        "hint": "From 4 to 20, as many as the EuroLeague has."
+      },
+      "playoffs": {
+        "label": "Playoffs",
+        "hint": "Only the best teams play on after the regular season; the rest are out.",
+        "none": "No playoffs",
+        "top": "Top {count}"
+      },
+      "budget": {
+        "label": "Budget",
+        "hint": "Every draft pick costs its price from it, and transfers use it after.",
+        "value": "{value} CR",
+        "unit": "CR"
+      },
+      "rosterSize": {
+        "10": "10 players",
+        "13": "13 players",
+        "label": "Roster",
+        "10Hint": "2 centers, 4 forwards, 4 guards.",
+        "13Hint": "Plus a reserve per position (3C / 5F / 5G). Reserves don't score."
+      },
+      "coach": {
+        "label": "Head coach",
+        "yes": "With a coach",
+        "yesHint": "Drafted like a player, one per team.",
+        "no": "Without a coach",
+        "noHint": "Players only."
+      },
+      "traits": {
+        "label": "Trait cards",
+        "hint": "The ones managers can place on their players."
+      },
+      "boosters": {
+        "label": "Season boosters",
+        "hint": "How many of each a team gets for the season. 0 turns it off.",
+        "needsCoach": "Needs a coach",
+        "about": "What {name} does"
+      },
+      "transfersPerRound": {
+        "label": "Transfers per round"
+      },
+      "noTransferRounds": {
+        "label": "Rounds without transfers",
+        "hint": "Nobody can make a transfer before these rounds."
+      },
+      "unlimitedRounds": {
+        "label": "Rounds with unlimited transfers",
+        "hint": "No limit before these rounds; the budget still applies."
+      },
+      "processing": {
+        "label": "Transfers processed",
+        "hint": "All requests are processed once, this long before the round starts.",
+        "option": "{hours}h before"
+      },
+      "trades": {
+        "label": "Trades between managers",
+        "hint": "A trade counts once the other manager accepts it.",
+        "yes": "Allowed",
+        "no": "Off"
+      },
+      "tradeDeadline": {
+        "label": "Last round for trades"
+      },
+      "pickHours": {
+        "label": "Time per pick",
+        "hint": "When it runs out, the pick is made from the manager's wish list.",
+        "option": "{hours}h"
+      },
+      "nightPause": {
+        "label": "Night pause",
+        "hint": "Central European time.",
+        "yes": "Clock stops 00–08h",
+        "no": "Clock always runs"
+      },
+      "roundLabel": "Round {number}",
+      "roundShort": "R{number}",
+      "summary": {
+        "none": "None",
+        "copies": "{name} ×{count}",
+        "roster": "{size} ({C}C / {F}F / {G}G)",
+        "tradesUntil": "Until round {number}"
+      },
+      "errors": {
+        "roundsOverlap": "A round can't both close and open transfers.",
+        "playoffsTooMany": "The playoffs must leave some teams out."
+      },
+      "roundUnit": "Round"
+    },
+    "createDraft": {
+      "title": "Create draft league",
+      "stepOf": "Step {step} of {total}",
+      "back": "Back",
+      "next": "Next",
+      "privateHint": "Only managers with the invite code can join.",
+      "publicHint": "Anyone can find it and join.",
+      "inviteHint": "Share the invite code with the managers you want in the draft.",
+      "toLeague": "Go to the league",
+      "teamNameLabel": "Your team's name",
+      "teamNameTaken": "Your team's name was taken in the meantime. Change it and create the league again."
+    },
+    "editDraft": {
+      "title": "League rules",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Rules saved.",
+      "genericError": "Something went wrong. Try again."
+    },
+    "lobby": {
+      "members": "Managers",
+      "membersHint": "{count} of {max} teams",
+      "rules": "League rules",
+      "rulesHint": "Set by the admin; they can change them until the draft starts.",
+      "editRules": "Edit rules"
+    },
+    "draftBoard": "Draft board",
+    "vip": "VIP",
+    "vipRewards": "Each round:",
+    "vipPlace": "{place}.",
+    "vipName": "VIP League",
+    "hero": {
+      "kind": {
+        "vip": "VIP League",
+        "global": "Global league",
+        "country": "{country} league",
+        "public": "Public league",
+        "private": "Private league"
+      },
+      "about": {
+        "vip": "Every VIP manager's Classic teams, against each other, all season.",
+        "h2h": "A new opponent every round. The bigger score wins.",
+        "season": "Season points decide the table, round after round.",
+        "draft": "Every player belongs to one team only. Draft them, then play the season."
+      },
+      "format": {
+        "season": "Classic",
+        "h2h": "Head-to-Head",
+        "superstar": "Superstar",
+        "draft": "Draft",
+        "auction_draft": "Auction draft",
+        "total": "Total"
+      },
+      "teams": "{count, plural, one {team} other {teams}}",
+      "you": "You:",
+      "yourPlace": "Your place",
+      "pts": "pts",
+      "fpt": "FPT",
+      "fptValue": "{value} FPT",
+      "top": "Top of the table",
+      "behind": "{points} pts behind #1",
+      "winsBehind": "{count, plural, =0 {Level on wins with #{rank}} one {# win behind #{rank}} other {# wins behind #{rank}}}",
+      "noTeam": "No team of yours in it",
+      "prizes": "Round prizes",
+      "prizesHint": "Paid every round",
+      "place": "{place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "thisRound": "This round",
+      "vs": "vs",
+      "bye": "a bye",
+      "pairsSet": "Pairs set at the lock",
+      "round": "Round {number}",
+      "vsAverage": "{diff} on the league's average",
+      "average": "League average {value} FPT",
+      "leader": "Leader",
+      "ahead": "{points} ahead of you",
+      "nextRound": "Next round",
+      "locksIn": "Locks in",
+      "underWay": "Under way",
+      "setLineup": "Set lineup"
+    },
+    "standingsLiveHint": "Round {number} is under way: places are provisional, with its points so far. Your team on blue.",
+    "roundLiveLabel": "Round {number} · live",
+    "facts": {
+      "title": "This league",
+      "kind": {
+        "season": "Season points",
+        "h2h": "Head to head",
+        "draft": "Draft"
+      },
+      "teams": "Teams",
+      "ofMax": "{teams} of {max}",
+      "yourPlace": "Your place",
+      "toLeader": "To the leader",
+      "leader": "Leader",
+      "leaderPoints": "Leader's points",
+      "roundAverage": "R{number} average",
+      "average": "Round average",
+      "invite": "Invite code",
+      "youLead": "You lead",
+      "copy": "Copy",
+      "copied": "Copied",
+      "share": "Share link",
+      "shareText": "Join my league {league} on SkyHook Fantasy. The invite code is {code}.",
+      "record": "Record",
+      "points": "Points",
+      "pointsBehind": "{points} pts behind"
+    },
+    "teamsCount": "{count, plural, one {# team} other {# teams}}"
+  },
   "App": {
     "tabs": {
       "home": "Home",
@@ -2166,7 +2502,8 @@
       "overBudget": "You're over budget. Sell someone or pick a cheaper player.",
       "close": "Close",
       "buyFor": "Buy for {amount}",
-      "budget": "Budget {amount} CR"
+      "budget": "Budget {amount} CR",
+      "leagues": "Leagues"
     },
     "push": {
       "title": "Turn on notifications",
@@ -2179,6 +2516,10 @@
       "openSettings": "Open settings",
       "unavailable": "Works in the store app, not in this build",
       "offNow": "Off"
+    },
+    "leagues": {
+      "title": "Leagues",
+      "joinOrCreate": "Join or create a league on the site"
     }
   }
 }

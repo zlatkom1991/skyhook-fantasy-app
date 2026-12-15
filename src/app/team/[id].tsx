@@ -1,4 +1,5 @@
-import { Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, RefreshControl, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -64,8 +65,15 @@ export default function TeamScreen() {
       <Stack.Screen
         options={{
           title: team.data?.name ?? '',
-          // The round's challenges, across from the name (Classic teams).
-          headerRight: team.data?.format === 'points' ? () => <ChallengeChip /> : undefined,
+          // Its leagues, and the round's challenges (Classic teams), across from the name.
+          headerRight: team.data
+            ? () => (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  {team.data?.format === 'points' ? <ChallengeChip /> : null}
+                  <LeaguesButton team={team.data!} label={t('leagues')} />
+                </View>
+              )
+            : undefined,
         }}
       />
       {loading ? (
@@ -587,6 +595,28 @@ function useNow() {
   return now;
 }
 
+/**
+ * The team's leagues from its header: a draft team's one league straight
+ * away, a Classic team's list (its places in each).
+ */
+function LeaguesButton({ team, label }: { team: TeamDetail; label: string }) {
+  const only = team.format !== 'points' && team.leagues?.length === 1 ? team.leagues[0] : null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      onPress={() =>
+        only
+          ? router.push({ pathname: '/leagues/[id]', params: { id: only.id, team: team.id } })
+          : router.push({ pathname: '/leagues', params: { team: team.id } })
+      }
+      style={({ pressed }) => [styles.leagues, pressed && { opacity: 0.7 }]}>
+      <Ionicons name="trophy-outline" size={16} color={colors.foreground} />
+    </Pressable>
+  );
+}
+
 function Center({ children }: { children: React.ReactNode }) {
   return <View style={styles.center}>{children}</View>;
 }
@@ -598,6 +628,16 @@ function apiMessage(error: unknown): string | null {
 }
 
 const styles = StyleSheet.create({
+  leagues: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   pad: { paddingHorizontal: 16, paddingBottom: 12, gap: 8 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   bar: {

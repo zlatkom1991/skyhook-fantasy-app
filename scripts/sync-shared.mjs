@@ -56,6 +56,8 @@ const FILES = [
   'features/profile/types.ts',
   'features/duels/types.ts',
   'features/duels/divisions.ts',
+  'features/leagues/types.ts',
+  'features/leagues/draft-settings.ts',
 ];
 
 const HEADER =

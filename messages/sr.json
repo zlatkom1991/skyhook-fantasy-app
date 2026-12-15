@@ -44,7 +44,8 @@
       "overBudget": "Prešao si budžet. Prodaj nekog ili izaberi jeftinijeg igrača.",
       "close": "Zatvori",
       "buyFor": "Kupi za {amount}",
-      "budget": "Budžet {amount} CR"
+      "budget": "Budžet {amount} CR",
+      "leagues": "Lige"
     },
     "push": {
       "title": "Uključi obaveštenja",
@@ -57,6 +58,10 @@
       "openSettings": "Otvori podešavanja",
       "unavailable": "Rade u aplikaciji iz prodavnice, ne u ovoj verziji",
       "offNow": "Isključena"
+    },
+    "leagues": {
+      "title": "Lige",
+      "joinOrCreate": "Pridruži se ligi ili napravi novu na sajtu"
     }
   }
 }

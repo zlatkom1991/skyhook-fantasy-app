@@ -1061,7 +1061,65 @@
           "loss": "Poraz × (od najmanjeg)"
         }
       }
-    }
+    },
+    "overview": {
+      "view": "Prikaži",
+      "leagues": "Lige",
+      "season": "Sezona",
+      "rounds": "Kola",
+      "league": "Liga",
+      "place": "Mesto",
+      "teams": "Timova",
+      "move": "Pomak",
+      "teamsCount": "{count, plural, one {# tim} few {# tima} other {# timova}}",
+      "mainMeta": "Automatski si u njima",
+      "yourLeagues": "Tvoje lige",
+      "leaguesCount": "{count, plural, =0 {Još nijedna} one {# liga} few {# lige} other {# liga}}",
+      "newLeague": "Nova",
+      "roundsPlayed": "{count, plural, =0 {Još nijedno kolo} one {# odigrano kolo} few {# odigrana kola} other {# odigranih kola}}",
+      "points": "Poeni",
+      "globalPlace": "Globalno mesto",
+      "ofTeams": "#{rank} od {teams}",
+      "perRound": "Po kolu",
+      "bestRound": "Najbolje kolo",
+      "worstRound": "Najslabije kolo",
+      "roundPoints": "{points} · K{number}",
+      "captainPoints": "Poeni kapitena",
+      "traitPoints": "Poeni trait kartica",
+      "coachPoints": "Poeni trenera",
+      "transfers": "Transfera",
+      "latestFirst": "Najnovije prvo",
+      "all": "Sva",
+      "fewer": "Manje",
+      "noRounds": "Još nema završenih kola.",
+      "round": "Kolo",
+      "pts": "Poeni",
+      "global": "Globalno",
+      "avg": "Prosek",
+      "diff": "+/−",
+      "roundShort": "Kolo {number}"
+    },
+    "leagueRow": {
+      "rank": "Rang",
+      "teams": "Timova",
+      "public": "Javna",
+      "private": "Privatna",
+      "country": "Državna",
+      "vip": "VIP",
+      "vipName": "VIP liga"
+    },
+    "joinLeagueDialog": {
+      "formatShort": {
+        "season": "Classic",
+        "h2h": "H2H",
+        "superstar": "Superstar",
+        "draft": "Draft",
+        "auction_draft": "Aukcija",
+        "total": "Ukupno"
+      }
+    },
+    "mainLeagues": "Glavne lige",
+    "noMainLeagues": "Ovaj tim još nije u globalnoj ligi."
   },
   "Transfers": {
     "short": {
@@ -2121,6 +2179,284 @@
       "rival": "Rival"
     }
   },
+  "League": {
+    "notFound": "Liga nije pronađena",
+    "empty": "U ovoj ligi još nema timova.",
+    "global": "Globalna",
+    "public": "Javna",
+    "private": "Privatna",
+    "owner": "vlasnik {username}",
+    "teams": "Timova",
+    "myRank": "Tvoj rang",
+    "lastRound": "Poslednje kolo",
+    "roundShort": "K{number}",
+    "standings": "Tabela",
+    "standingsHint": "Po poenima u sezoni; tvoj tim je u plavom.",
+    "columns": {
+      "team": "Tim",
+      "round": "K{number}",
+      "roundNone": "Kolo",
+      "total": "Ukupno",
+      "form": "Forma",
+      "lastRound": "Posl.",
+      "manager": "Menadžer"
+    },
+    "standingsRoundHint": "Samo kolo {number}; tvoj tim je u plavom.",
+    "myPosition": "Tvoja pozicija",
+    "view": "Prikaz tabele",
+    "views": {
+      "total": "Ukupno",
+      "round": "Po kolu"
+    },
+    "pickRound": "Izaberi kolo",
+    "roundLabel": "Kolo {number}",
+    "searchPlaceholder": "Pretraži tim ili menadžera…",
+    "pageSummary": "{from}–{to} od {total} timova",
+    "h2h": {
+      "standings": "H2H tabela",
+      "standingsHint": "Bod za pobedu; fantasy poeni odlučuju kod izjednačenja.",
+      "matchups": "Parovi",
+      "matchupsHint": "Parovi i rezultati po kolu; tvoj meč je u plavom.",
+      "matchupsUpcomingHint": "Ko s kim igra sledeće. Parovi se fiksiraju kad kolo počne.",
+      "pickRound": "Izaberi kolo",
+      "roundLabel": "Kolo {number}",
+      "roundOption": {
+        "upcoming": "Kolo {number} · predstoji",
+        "locked": "Kolo {number} · uživo",
+        "finalized": "Kolo {number}"
+      },
+      "bye": "Slobodan",
+      "vs": "vs",
+      "empty": "Još nema timova.",
+      "noMatchups": "Nema parova za ovo kolo.",
+      "record": "{wins}-{draws}-{losses}",
+      "columns": {
+        "team": "Tim",
+        "record": "P-N-I",
+        "fpt": "FPT",
+        "points": "Bod"
+      },
+      "matchupsLive": "Parovi · uživo",
+      "otherRounds": "Ostala kola",
+      "pointPerWin": "Bod za pobedu",
+      "tieBreak": "Kod istog broja bodova odlučuju fantasy poeni."
+    },
+    "country": "Državna",
+    "draftSettings": {
+      "steps": {
+        "league": "Liga",
+        "basics": "Osnovno",
+        "roster": "Roster i budžet",
+        "cards": "Traitovi i boosteri",
+        "transfers": "Transferi i trejdovi",
+        "draft": "Draft"
+      },
+      "scoring": {
+        "label": "Bodovanje",
+        "total": "Ukupni poeni",
+        "totalHint": "Poeni se sabiraju kroz sezonu. Pobeđuje najveći zbir.",
+        "h2h": "Head-to-Head",
+        "h2hHint": "Svako kolo duel sa drugim menadžerom. Tabela se pravi po pobedama."
+      },
+      "maxTeams": {
+        "label": "Broj timova u ligi",
+        "hint": "Od 4 do 20, koliko i timova u Evroligi."
+      },
+      "playoffs": {
+        "label": "Plej-of",
+        "hint": "Posle regularnog dela nastavljaju samo najbolji timovi, ostali su ispali.",
+        "none": "Bez plej-ofa",
+        "top": "Najboljih {count}"
+      },
+      "budget": {
+        "label": "Budžet",
+        "hint": "Svaki pick u draftu plaća svoju cenu iz njega, a posle se njime rade transferi.",
+        "value": "{value} CR",
+        "unit": "CR"
+      },
+      "rosterSize": {
+        "10": "10 igrača",
+        "13": "13 igrača",
+        "label": "Roster",
+        "10Hint": "2 centra, 4 krila, 4 beka.",
+        "13Hint": "Plus rezerva po poziciji (3C / 5F / 5G). Rezerve ne donose poene."
+      },
+      "coach": {
+        "label": "Trener",
+        "yes": "Sa trenerom",
+        "yesHint": "Bira se u draftu kao igrač, jedan po timu.",
+        "no": "Bez trenera",
+        "noHint": "Samo igrači."
+      },
+      "traits": {
+        "label": "Trait kartice",
+        "hint": "One koje menadžeri mogu da stave na igrače."
+      },
+      "boosters": {
+        "label": "Sezonski boosteri",
+        "hint": "Koliko komada svakog tim dobija za sezonu. 0 ga isključuje.",
+        "needsCoach": "Traži trenera",
+        "about": "Šta radi {name}"
+      },
+      "transfersPerRound": {
+        "label": "Transfera po kolu"
+      },
+      "noTransferRounds": {
+        "label": "Kola bez transfera",
+        "hint": "Pred ovim kolima niko ne može da radi transfere."
+      },
+      "unlimitedRounds": {
+        "label": "Kola sa neograničenim transferima",
+        "hint": "Pred ovim kolima nema limita; budžet i dalje važi."
+      },
+      "processing": {
+        "label": "Obrada transfera",
+        "hint": "Svi zahtevi se obrađuju jednom, ovoliko pre početka kola.",
+        "option": "{hours}h pre"
+      },
+      "trades": {
+        "label": "Trejdovi između menadžera",
+        "hint": "Trejd važi čim ga drugi menadžer prihvati.",
+        "yes": "Dozvoljeni",
+        "no": "Isključeni"
+      },
+      "tradeDeadline": {
+        "label": "Poslednje kolo za trejdove"
+      },
+      "pickHours": {
+        "label": "Vreme po picku",
+        "hint": "Kad istekne, pick se bira sa liste želja menadžera.",
+        "option": "{hours}h"
+      },
+      "nightPause": {
+        "label": "Noćna pauza",
+        "hint": "Srednjoevropsko vreme.",
+        "yes": "Tajmer staje 00–08h",
+        "no": "Tajmer uvek teče"
+      },
+      "roundLabel": "Kolo {number}",
+      "roundShort": "K{number}",
+      "summary": {
+        "none": "Nema",
+        "copies": "{name} ×{count}",
+        "roster": "{size} ({C}C / {F}F / {G}G)",
+        "tradesUntil": "Do {number}. kola"
+      },
+      "errors": {
+        "roundsOverlap": "Kolo ne može istovremeno da zatvori i otvori transfere.",
+        "playoffsTooMany": "Plej-of mora da ostavi neke timove van."
+      },
+      "roundUnit": "Kolo"
+    },
+    "createDraft": {
+      "title": "Napravi draft ligu",
+      "stepOf": "Korak {step} od {total}",
+      "back": "Nazad",
+      "next": "Dalje",
+      "privateHint": "Mogu da uđu samo menadžeri sa invite kodom.",
+      "publicHint": "Svako može da je nađe i uđe.",
+      "inviteHint": "Podeli invite kod sa menadžerima koje želiš u draftu.",
+      "toLeague": "Idi u ligu",
+      "teamNameLabel": "Ime tvog tima",
+      "teamNameTaken": "Ime tvog tima je u međuvremenu zauzeto. Promeni ga i ponovo napravi ligu."
+    },
+    "editDraft": {
+      "title": "Pravila lige",
+      "save": "Sačuvaj",
+      "cancel": "Otkaži",
+      "saved": "Pravila su sačuvana.",
+      "genericError": "Nešto nije u redu. Pokušaj ponovo."
+    },
+    "lobby": {
+      "members": "Menadžeri",
+      "membersHint": "{count} od {max} timova",
+      "rules": "Pravila lige",
+      "rulesHint": "Postavlja ih admin i može da ih menja dok draft ne počne.",
+      "editRules": "Izmeni pravila"
+    },
+    "draftBoard": "Tabla drafta",
+    "vip": "VIP",
+    "vipRewards": "Svako kolo:",
+    "vipPlace": "{place}.",
+    "vipName": "VIP liga",
+    "hero": {
+      "kind": {
+        "vip": "VIP liga",
+        "global": "Globalna liga",
+        "country": "Liga: {country}",
+        "public": "Javna liga",
+        "private": "Privatna liga"
+      },
+      "about": {
+        "vip": "Classic timovi svih VIP menadžera, jedni protiv drugih, cele sezone.",
+        "h2h": "Svako kolo novi protivnik. Pobeđuje veći rezultat.",
+        "season": "Poeni u sezoni određuju tabelu, kolo po kolo.",
+        "draft": "Svaki igrač pripada samo jednom timu. Izaberi ih na draftu, pa igraj sezonu."
+      },
+      "format": {
+        "season": "Classic",
+        "h2h": "Head-to-Head",
+        "superstar": "Superstar",
+        "draft": "Draft",
+        "auction_draft": "Aukcijski draft",
+        "total": "Ukupno"
+      },
+      "teams": "{count, plural, one {tim} few {tima} other {timova}}",
+      "you": "Ti:",
+      "yourPlace": "Tvoje mesto",
+      "pts": "poena",
+      "fpt": "FPT",
+      "fptValue": "{value} FPT",
+      "top": "Prvo mesto na tabeli",
+      "behind": "{points} poena iza prvog",
+      "winsBehind": "{count, plural, =0 {Isto pobeda kao #{rank}} one {# pobeda iza #{rank}} few {# pobede iza #{rank}} other {# pobeda iza #{rank}}}",
+      "noTeam": "Nemaš tim u ovoj ligi",
+      "prizes": "Nagrade kola",
+      "prizesHint": "Isplaćuju se svako kolo",
+      "place": "{place}.",
+      "thisRound": "Ovo kolo",
+      "vs": "protiv",
+      "bye": "slobodan",
+      "pairsSet": "Parovi se određuju na zaključavanju",
+      "round": "Kolo {number}",
+      "vsAverage": "{diff} u odnosu na prosek lige",
+      "average": "Prosek lige {value} FPT",
+      "leader": "Lider",
+      "ahead": "{points} ispred tebe",
+      "nextRound": "Sledeće kolo",
+      "locksIn": "Zaključava se za",
+      "underWay": "U toku",
+      "setLineup": "Postavi sastav"
+    },
+    "standingsLiveHint": "Kolo {number} je u toku: mesta su privremena, sa poenima do sada. Tvoj tim je u plavom.",
+    "roundLiveLabel": "Kolo {number} · uživo",
+    "facts": {
+      "title": "Ova liga",
+      "kind": {
+        "season": "Poeni u sezoni",
+        "h2h": "Jedan na jedan",
+        "draft": "Draft"
+      },
+      "teams": "Timova",
+      "ofMax": "{teams} od {max}",
+      "yourPlace": "Tvoje mesto",
+      "toLeader": "Do lidera",
+      "leader": "Lider",
+      "leaderPoints": "Poeni lidera",
+      "roundAverage": "Prosek K{number}",
+      "average": "Prosek kola",
+      "invite": "Pozivni kod",
+      "youLead": "Ti vodiš",
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "share": "Podeli",
+      "shareText": "Uđi u moju ligu {league} na SkyHook Fantasy. Pozivni kod je {code}.",
+      "record": "Skor",
+      "points": "Bodovi",
+      "pointsBehind": "{points} bodova iza"
+    },
+    "teamsCount": "{count, plural, one {# tim} few {# tima} other {# timova}}"
+  },
   "App": {
     "tabs": {
       "home": "Početna",
@@ -2166,7 +2502,8 @@
       "overBudget": "Prešao si budžet. Prodaj nekog ili izaberi jeftinijeg igrača.",
       "close": "Zatvori",
       "buyFor": "Kupi za {amount}",
-      "budget": "Budžet {amount} CR"
+      "budget": "Budžet {amount} CR",
+      "leagues": "Lige"
     },
     "push": {
       "title": "Uključi obaveštenja",
@@ -2179,6 +2516,10 @@
       "openSettings": "Otvori podešavanja",
       "unavailable": "Rade u aplikaciji iz prodavnice, ne u ovoj verziji",
       "offNow": "Isključena"
+    },
+    "leagues": {
+      "title": "Lige",
+      "joinOrCreate": "Pridruži se ligi ili napravi novu na sajtu"
     }
   }
 }
