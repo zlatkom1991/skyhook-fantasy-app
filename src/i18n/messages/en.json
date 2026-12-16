@@ -2583,7 +2583,7 @@
         },
         "play": {
           "title": "Six rounds",
-          "text": "Everyone plays everyone twice. Your round FPT against your rival's, with your captain, cards and boosters."
+          "text": "Everyone plays everyone twice. Your round FPT against your rival's, with your captain and cards. Boosters don't count."
         },
         "win": {
           "title": "Points and prizes",

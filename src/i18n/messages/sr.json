@@ -2583,7 +2583,7 @@
         },
         "play": {
           "title": "Šest kola",
-          "text": "Svako igra sa svakim dva puta. Tvoj FPT kola protiv rivalovog, sa kapitenom, kartama i boosterima."
+          "text": "Svako igra sa svakim dva puta. Tvoj FPT kola protiv rivalovog, sa kapitenom i kartama. Boosteri se ne računaju."
         },
         "win": {
           "title": "Bodovi i nagrade",
