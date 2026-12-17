@@ -1,4 +1,6 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslations } from 'use-intl';
 
@@ -14,6 +16,7 @@ const LANGUAGE_NAMES: Record<string, string> = { en: 'English', sr: 'Srpski' };
 
 export default function MoreScreen() {
   const t = useTranslations('App.more');
+  const tSettings = useTranslations('Notifications.settings');
   const { data: user } = useGetMeQuery();
   const [updateLocale] = useUpdateLocaleMutation();
   const { signOut, signingOut } = useSignOut();
@@ -69,6 +72,17 @@ export default function MoreScreen() {
         </View>
       </Section>
 
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/notification-settings')}
+        style={({ pressed }) => [styles.link, pressed && { opacity: 0.7 }]}>
+        <Ionicons name="notifications-outline" size={18} color="rgba(255,255,255,0.75)" />
+        <AppText weight="semibold" style={{ flex: 1 }}>
+          {tSettings('title')}
+        </AppText>
+        <Ionicons name="chevron-forward" size={15} color="rgba(255,255,255,0.35)" />
+      </Pressable>
+
       <PushRow />
 
       <Button label={t('signOut')} onPress={signOut} loading={signingOut} variant="danger" style={styles.signOut} />
@@ -77,6 +91,15 @@ export default function MoreScreen() {
 }
 
 const styles = StyleSheet.create({
+  link: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 15,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+  },
   profile: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   avatar: { width: 56, height: 56, borderRadius: 28 },
   avatarEmpty: { backgroundColor: colors.highlight, alignItems: 'center', justifyContent: 'center' },

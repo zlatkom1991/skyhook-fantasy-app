@@ -92,6 +92,7 @@ function Root() {
                 options={pushedHeader}
               />
               <Stack.Screen name="notifications" options={pushedHeader} />
+              <Stack.Screen name="notification-settings" options={pushedHeader} />
               <Stack.Screen name="duels" options={pushedHeader} />
               <Stack.Screen name="cup" options={pushedHeader} />
               <Stack.Screen name="leagues/index" options={pushedHeader} />

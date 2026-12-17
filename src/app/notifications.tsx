@@ -1,4 +1,5 @@
-import { Stack } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, SectionList, StyleSheet, View } from 'react-native';
 import { useNow, useTranslations } from 'use-intl';
@@ -24,6 +25,7 @@ type Entry = { row: AppNotification; parts: NotificationParts };
  */
 export default function NotificationsScreen() {
   const t = useTranslations('Notifications');
+  const tSettings = useTranslations('Notifications.settings');
   const [category, setCategory] = useState<NotificationCategory | null>(null);
   const [before, setBefore] = useState<number | null>(null);
   const { data, isLoading, isFetching, refetch } = useGetNotificationsQuery(
@@ -59,7 +61,20 @@ export default function NotificationsScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Stack.Screen options={{ title: t('title') }} />
+      <Stack.Screen
+        options={{
+          title: t('title'),
+          headerRight: () => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={tSettings('title')}
+              hitSlop={10}
+              onPress={() => router.push('/notification-settings')}>
+              <Ionicons name="settings-outline" size={21} color={colors.foreground} />
+            </Pressable>
+          ),
+        }}
+      />
       <View style={styles.tabsWrap}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
           {TABS.map((key) => {

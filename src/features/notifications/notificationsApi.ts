@@ -1,4 +1,9 @@
-import type { NotificationCategory, NotificationPage } from '@/shared/features/notifications/types';
+import type {
+  NotificationCategory,
+  NotificationPage,
+  NotificationSettings,
+  NotificationSettingsChanges,
+} from '@/shared/features/notifications/types';
 import { api } from '@/lib/store/api';
 
 export type NotificationListArgs = {
@@ -34,6 +39,34 @@ export const notificationsApi = api.injectEndpoints({
       keepUnusedDataFor: 30,
       providesTags: ['Notifications'],
     }),
+    // Where each kind goes (in the app, email, push), the round reminder, quiet hours.
+    getNotificationSettings: builder.query<NotificationSettings, void>({
+      query: () => '/me/notification-settings',
+      transformResponse: (response: { data: NotificationSettings }) => response.data,
+      providesTags: ['NotificationSettings'],
+    }),
+    updateNotificationSettings: builder.mutation<NotificationSettings, NotificationSettingsChanges>({
+      query: (body) => ({ url: '/me/notification-settings', method: 'PUT', body }),
+      transformResponse: (response: { data: NotificationSettings }) => response.data,
+      // Shown at once; the server's answer replaces it (or it's undone).
+      async onQueryStarted(changes, { dispatch, queryFulfilled }) {
+        const patch = dispatch(
+          notificationsApi.util.updateQueryData('getNotificationSettings', undefined, (draft) => {
+            for (const [type, channels] of Object.entries(changes.types ?? {})) {
+              Object.assign(draft.types[type as keyof typeof draft.types], channels);
+            }
+            if (changes.lead_hours !== undefined) draft.lead_hours = changes.lead_hours;
+            if (changes.quiet !== undefined) draft.quiet = changes.quiet;
+          }),
+        );
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(notificationsApi.util.upsertQueryData('getNotificationSettings', undefined, data));
+        } catch {
+          patch.undo();
+        }
+      },
+    }),
     markAllNotificationsRead: builder.mutation<void, void>({
       query: () => ({ url: '/me/notifications/read', method: 'POST' }),
       // The bell at 0 at once; the list keeps showing what was new.
@@ -49,5 +82,10 @@ export const notificationsApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetNotificationCountQuery, useGetNotificationsQuery, useMarkAllNotificationsReadMutation } =
-  notificationsApi;
+export const {
+  useGetNotificationCountQuery,
+  useGetNotificationsQuery,
+  useMarkAllNotificationsReadMutation,
+  useGetNotificationSettingsQuery,
+  useUpdateNotificationSettingsMutation,
+} = notificationsApi;
